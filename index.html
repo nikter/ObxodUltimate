@@ -1,1343 +1,605 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OBXOD ULTIMATE — DPI Bypass & WinDivert Suite</title>
-  <meta name="description" content="Универсальный инструмент обхода замедлений и блокировок YouTube 4K, Discord Voice RTC и игр на Windows 10/11." />
-
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Obxod Ultimate 2.0 — скачать для Linux и Windows</title>
+  <meta name="description" content="Простая программа с окном для обхода блокировок YouTube, Discord, Roblox и Telegram на Linux и Windows 10/11." />
+  <link rel="icon" href="assets/media/icon.png" />
   <style>
-    /* ==========================================================================
-       1. ПЕРЕМЕННЫЕ И БАЗОВЫЕ СТИЛИ
-       ========================================================================== */
     :root {
-      --bg-root: #080A10;
-      --bg-panel: #0E131F;
-      --bg-card: #141A29;
-      --bg-card-hover: #181F33;
-      --border-default: #1A2234;
-      --border-glow: #6366F1;
-      --border-cyan: #38BDF8;
-      
-      --accent-cyan: #38BDF8;
-      --accent-indigo: #6366F1;
-      --accent-purple: #8B5CF6;
-      --accent-violet: #9333EA;
-      
-      --status-online: #00E676;
-      --status-warn: #F59E0B;
-      --status-error: #EF4444;
-
-      --text-white: #FFFFFF;
-      --text-sub: #7A889B;
-      --text-muted: #526074;
-      
-      --font-main: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', Consolas, monospace;
-      --container-w: 1200px;
+      --bg: #0f1216;
+      --surface: #161b22;
+      --surface-2: #1c222b;
+      --line: #2b323d;
+      --text: #e6edf3;
+      --muted: #9aa4b2;
+      --blue: #3b82f6;
+      --blue-hover: #2563eb;
+      --green: #22c55e;
+      --code-bg: #0b0e12;
+      --radius: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg-root);
-      color: var(--text-white);
-      font-family: var(--font-main);
-      overflow-x: hidden;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.5;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
     }
 
-    /* Фоновые градиенты и сетка */
-    .bg-glow {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-      background: 
-        radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 85% 35%, rgba(56, 189, 248, 0.10) 0%, transparent 50%),
-        radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
-    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     .container {
-      width: 100%;
-      max-width: var(--container-w);
+      max-width: 920px;
       margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
+      padding: 0 20px;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* ==========================================================================
-       2. НАВИГАЦИОННАЯ ПАНЕЛЬ (HEADER)
-       ========================================================================== */
-    header {
+    /* Top bar */
+    nav {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(8, 10, 16, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(26, 34, 52, 0.6);
-      padding: 16px 0;
+      z-index: 10;
     }
-
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
+      height: 60px;
     }
-
-    .brand-logo {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .logo-icon {
-      width: 38px;
-      height: 38px;
-      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 16px rgba(99, 102, 241, 0.4);
-      color: #FFFFFF;
-      font-size: 20px;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      color: #FFFFFF;
-    }
-
-    .brand-ver {
-      font-size: 10.5px;
-      font-family: var(--font-mono);
+      gap: 10px;
       font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.8px;
+      color: var(--text);
+      font-size: 15px;
     }
-
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+    }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      list-style: none;
+      gap: 18px;
+      font-size: 14px;
     }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
 
-    .nav-link {
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ver-line {
+      display: inline-block;
       font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: var(--text-sub);
-      transition: color 0.2s ease;
-      text-transform: uppercase;
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 18px;
     }
-
-    .nav-link:hover {
-      color: var(--accent-cyan);
+    h1 {
+      margin: 0 0 14px;
+      font-size: 36px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      max-width: 720px;
     }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .subtitle {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 650px;
     }
-
-    .star-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-default);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .star-btn:hover {
-      border-color: var(--accent-indigo);
-      background: var(--bg-card-hover);
-    }
-
-    .star-btn span.star-icon {
-      color: #F59E0B;
-    }
-
-    .btn-download-nav {
-      background: linear-gradient(135deg, #6366F1, #4F46E5);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      padding: 9px 18px;
-      border-radius: 8px;
-      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.45);
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-download-nav:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.65);
-    }
-
-    /* ==========================================================================
-       3. HERO SECTION (ГЛАВНЫЙ БЛОК И ВИДЖЕТ)
-       ========================================================================== */
-    .hero-section {
-      padding: 56px 0 70px 0;
-      position: relative;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    /* Левая колонка Hero */
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--accent-cyan);
-      margin-bottom: 24px;
-      text-transform: uppercase;
-    }
-
-    .hero-pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-cyan);
-      box-shadow: 0 0 8px var(--accent-cyan);
-    }
-
-    .hero-title {
-      font-size: 50px;
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -1px;
-      margin-bottom: 20px;
-    }
-
-    .hero-title .title-white {
-      color: #FFFFFF;
-      display: block;
-    }
-
-    .hero-title .title-gradient-1 {
-      background: linear-gradient(90deg, #6366F1, #38BDF8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: block;
-    }
-
-    .hero-title .title-gradient-2 {
-      background: linear-gradient(90deg, #38BDF8, #00E676);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: block;
-    }
-
-    .hero-desc {
-      font-size: 15px;
-      color: var(--text-sub);
-      line-height: 1.65;
-      margin-bottom: 32px;
-      max-width: 540px;
-    }
-
-    .hero-btn-group {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 38px;
+      gap: 10px;
+      align-items: center;
     }
-
-    .btn-hero-primary {
-      background: #FFFFFF;
-      color: #080A10;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 13px 24px;
-      border-radius: 10px;
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: 0 6px 24px rgba(255, 255, 255, 0.2);
-      transition: all 0.2s ease;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-hero-primary:hover {
-      background: #F0F4F8;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(255, 255, 255, 0.35);
-    }
-
-    .btn-hero-secondary {
-      background: var(--bg-card);
-      color: #FFFFFF;
-      border: 1px solid var(--border-default);
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 8px;
       font-size: 14px;
-      font-weight: 700;
-      padding: 13px 24px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
       cursor: pointer;
     }
-
-    .btn-hero-secondary:hover {
-      border-color: var(--accent-indigo);
-      background: var(--bg-card-hover);
-      transform: translateY(-2px);
+    .btn:hover {
+      background: var(--surface-2);
+      text-decoration: none;
     }
-
-    .hero-features-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
     }
-
-    .mini-feature-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-default);
-      border-radius: 12px;
-      padding: 14px 16px;
-      transition: border-color 0.2s ease;
-    }
-
-    .mini-feature-card:hover {
-      border-color: var(--border-glow);
-    }
-
-    .mf-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .mf-icon {
-      font-size: 14px;
-    }
-
-    .mf-title {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: #FFFFFF;
-    }
-
-    .mf-desc {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      line-height: 1.45;
-    }
-
-    /* Правая колонка: Интерактивный макет приложения */
-    .app-preview-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-default);
-      border-radius: 18px;
-      padding: 20px 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(99, 102, 241, 0.12);
-      position: relative;
-    }
-
-    .app-preview-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
-
-    .window-dots {
-      display: flex;
-      gap: 7px;
-    }
-
-    .w-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-    .w-dot.red { background: #EF4444; }
-    .w-dot.yellow { background: #F59E0B; }
-    .w-dot.green { background: #10B981; }
-
-    .app-title-badge {
-      font-size: 10.5px;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 1px;
-    }
-
-    /* Реактор статуса */
-    .reactor-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 10px 0 24px 0;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .reactor-orbit {
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: all 0.3s ease;
-    }
-
-    .reactor-orbit::before {
-      content: '';
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      border: 1px dashed rgba(99, 102, 241, 0.25);
-      animation: spin 20s linear infinite;
-    }
-
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
-    }
-
-    .reactor-core {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #181D33 40%, #0E131F 100%);
-      border: 2px solid var(--accent-indigo);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 35px rgba(99, 102, 241, 0.45), inset 0 0 15px rgba(56, 189, 248, 0.2);
-      transition: all 0.3s ease;
-    }
-
-    .reactor-icon {
-      font-size: 26px;
-      color: var(--accent-cyan);
-      margin-bottom: 2px;
-      filter: drop-shadow(0 0 8px var(--accent-cyan));
-    }
-
-    .status-badge-running {
-      background: var(--status-online);
-      color: #000000;
-      font-size: 9.5px;
-      font-weight: 900;
-      letter-spacing: 1.2px;
-      padding: 3px 10px;
-      border-radius: 20px;
-      margin-top: 4px;
-      box-shadow: 0 0 12px rgba(0, 230, 118, 0.6);
-      transition: all 0.2s ease;
-    }
-
-    .reactor-container.stopped .reactor-core {
-      border-color: #2A344A;
-      box-shadow: none;
-      background: #141A29;
-    }
-    .reactor-container.stopped .reactor-icon {
-      color: var(--text-muted);
-      filter: none;
-    }
-    .reactor-container.stopped .status-badge-running {
-      background: #3A455A;
-      color: #A0ABC0;
-      box-shadow: none;
-    }
-
-    /* Метрики в макете */
-    .metrics-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .metric-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-default);
-      border-radius: 10px;
-      padding: 12px 16px;
-    }
-
-    .metric-lbl {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .metric-val {
-      font-size: 22px;
-      font-weight: 900;
-      color: #FFFFFF;
-      display: flex;
-      align-items: baseline;
-      gap: 4px;
-    }
-
-    .metric-unit {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-sub);
-    }
-
-    .metric-val.green {
-      color: var(--status-online);
-    }
-
-    /* Полоска прогресса снизу макета */
-    .mockup-progress-bar {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .prog-segment {
-      height: 4px;
-      flex: 1;
-      background: #1A2234;
-      border-radius: 2px;
-    }
-
-    .prog-segment.active {
-      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
-    }
-
-    /* Плашка Cyber Arcade внутри макета */
-    .arcade-banner-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-default);
-      border-radius: 10px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: border-color 0.2s ease;
-    }
-
-    .arcade-banner-box:hover {
-      border-color: #F59E0B;
-    }
-
-    .arcade-text-col {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .arcade-tag {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #F59E0B;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .arcade-sub {
-      font-size: 11px;
-      font-weight: 700;
-      color: #FFFFFF;
-    }
-
-    .arcade-icons {
-      font-size: 18px;
-      display: flex;
-      gap: 6px;
-      opacity: 0.85;
-    }
-
-    /* ==========================================================================
-       4. СЕКЦИЯ ВОЗМОЖНОСТЕЙ (FEATURES)
-       ========================================================================== */
-    .features-section {
-      padding: 70px 0;
-      border-top: 1px solid var(--border-default);
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 50px auto;
-    }
-
-    .section-pill {
-      display: inline-block;
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      color: var(--accent-cyan);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      padding: 5px 12px;
-      border-radius: 20px;
-      margin-bottom: 14px;
-      text-transform: uppercase;
-    }
-
-    .section-title {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      margin-bottom: 12px;
-    }
-
-    .section-sub {
-      font-size: 14px;
-      color: var(--text-sub);
-      line-height: 1.6;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
-    }
-
-    .feature-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-default);
-      border-radius: 14px;
-      padding: 24px;
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .feature-card:hover {
-      border-color: var(--border-glow);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .fc-icon-wrapper {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-default);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      margin-bottom: 16px;
-      color: var(--accent-cyan);
-    }
-
-    .fc-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: #FFFFFF;
-    }
-
-    .fc-desc {
+    .btn-primary:hover { background: var(--blue-hover); }
+    .hero-note {
+      margin-top: 14px;
       font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.55;
+      color: var(--muted);
     }
 
-    /* ==========================================================================
-       5. АРХИТЕКТУРА И СТРАТЕГИИ
-       ========================================================================== */
-    .arch-section {
-      padding: 70px 0;
-      border-top: 1px solid var(--border-default);
-      background: rgba(14, 19, 31, 0.4);
+    /* Sections */
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: -0.015em;
+    }
+    .sec-lead {
+      margin: 0 0 22px;
+      color: var(--muted);
     }
 
-    .arch-grid {
+    /* Comparison table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: var(--surface-2);
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    th.ours { color: var(--text); }
+    td.label { font-weight: 600; width: 28%; }
+    td.old { color: var(--muted); width: 34%; }
+    td.ours { width: 38%; }
+
+    /* Features list */
+    .features {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      align-items: center;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
-
-    .code-terminal-card {
-      background: #06080C;
-      border: 1px solid var(--border-default);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
-    }
-
-    .terminal-topbar {
-      background: #0C0F17;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid var(--border-default);
-    }
-
-    .terminal-body {
+    .feat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 18px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 1.65;
-      color: #94A3B8;
-      max-height: 320px;
-      overflow-y: auto;
+    }
+    .feat h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+    .feat p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
     }
 
-    .terminal-body span.cmd { color: #38BDF8; font-weight: bold; }
-    .terminal-body span.flag { color: #818CF8; }
-    .terminal-body span.val { color: #34D399; }
-    .terminal-body span.comm { color: #475569; }
-
-    .strat-bullets {
-      list-style: none;
+    /* Install tabs */
+    .tabs {
       display: flex;
-      flex-direction: column;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--surface-2);
+      border-color: var(--blue);
+      color: var(--text);
+    }
+    .tab-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .tab-panel.active { display: block; }
+    .tab-panel p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .tab-panel ol { margin: 0; padding-left: 20px; font-size: 14.5px; }
+    .tab-panel li { margin-bottom: 6px; }
+    .code-box {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 86px 14px 14px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    .code-box pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e6edf3;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      font-size: 12px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--surface-2); }
+    .dl-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
     }
 
-    .strat-bullet {
+    /* Steps */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .steps li {
       display: flex;
       gap: 14px;
       align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 14.5px;
     }
-
-    .sb-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--accent-indigo);
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent-cyan);
-      flex-shrink: 0;
-    }
-
-    .sb-content h4 {
-      font-size: 15px;
-      font-weight: 800;
-      color: #FFFFFF;
-      margin-bottom: 4px;
-    }
-
-    .sb-content p {
       font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.5;
-    }
-
-    /* ==========================================================================
-       6. ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ (FAQ)
-       ========================================================================== */
-    .faq-section {
-      padding: 70px 0 90px 0;
-      border-top: 1px solid var(--border-default);
-    }
-
-    .faq-accordion {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .faq-item {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-default);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-
-    .faq-item.open {
-      border-color: var(--accent-indigo);
-    }
-
-    .faq-question {
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 14.5px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text);
+    }
+
+    /* FAQ */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    summary {
       cursor: pointer;
-      user-select: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .faq-toggle-icon {
-      font-size: 16px;
-      color: var(--accent-cyan);
-      transition: transform 0.2s ease;
-    }
-
-    .faq-item.open .faq-toggle-icon {
-      transform: rotate(180deg);
-    }
-
-    .faq-answer {
-      display: none;
-      padding: 0 20px 18px 20px;
-      font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.6;
-      border-top: 1px solid rgba(26, 34, 52, 0.4);
-      padding-top: 12px;
-    }
-
-    .faq-item.open .faq-answer {
-      display: block;
-    }
-
-    /* ==========================================================================
-       7. ПОДВАЛ (FOOTER)
-       ========================================================================== */
     footer {
-      margin-top: auto;
-      border-top: 1px solid var(--border-default);
-      background: #05060A;
-      padding: 20px 0;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 13px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .footer-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .footer-sep {
-      color: #1A2234;
-    }
-
-    .footer-right {
-      color: var(--text-muted);
-      font-size: 11px;
-    }
-
-    .footer-right a {
-      color: var(--accent-cyan);
-      text-decoration: underline;
-    }
-
-    /* ==========================================================================
-       8. АДАПТИВНОСТЬ (RESPONSIVE)
-       ========================================================================== */
-    @media (max-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-      .arch-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-title {
-        font-size: 38px;
-      }
-      .nav-links {
-        display: none; /* скрываем меню на планшетах/мобильных */
-      }
-    }
-
-    @media (max-width: 600px) {
-      .hero-title {
-        font-size: 32px;
-      }
-      .hero-features-row {
-        grid-template-columns: 1fr;
-      }
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+    @media (max-width: 680px) {
+      h1 { font-size: 28px; }
+      .features { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 36px 0 28px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="bg-glow"></div>
-
-  <!-- ШАПКА / NAVBAR -->
-  <header>
-    <div class="container">
-      <div class="nav-inner">
-        <a href="#" class="brand-logo">
-          <div class="logo-icon">⚡</div>
-          <div class="brand-text">
-            <span class="brand-title">OBXOD ULTIMATE</span>
-            <span class="brand-ver">v1.1.3 — BY NIKTER</span>
-          </div>
-        </a>
-
-        <ul class="nav-links">
-          <li><a href="#features" class="nav-link">Функции</a></li>
-          <li><a href="#architecture" class="nav-link">Архитектура</a></li>
-          <li><a href="#arcade" class="nav-link">Аркада</a></li>
-          <li><a href="#faq" class="nav-link">FAQ</a></li>
-        </ul>
-
-        <div class="nav-actions">
-          <a href="https://github.com/nikter/ObxodUltimate" target="_blank" class="star-btn">
-            <span class="star-icon">★</span>
-            <span id="star-count">2.4k</span>
-          </a>
-          <a href="https://github.com/nikter/ObxodUltimate/releases/download/1.1.3/ObxodUltimate.1.1.3.exe" target="_blank" class="btn-download-nav">
-            СКАЧАТЬ .EXE
-          </a>
-        </div>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/media/icon.png" alt="Obxod Ultimate" />
+        <span>Obxod Ultimate</span>
+      </a>
+      <div class="nav-links">
+        <a href="#compare">Отличия от zapret</a>
+        <a href="#features">Что внутри</a>
+        <a href="#install">Установка</a>
+        <a href="#start">Как начать</a>
+        <a href="#faq">Вопросы</a>
+        <a href="https://github.com/nikter/ObxodUltimate">GitHub</a>
       </div>
     </div>
-  </header>
+  </nav>
 
-  <!-- ГЛАВНЫЙ БЛОК (HERO) -->
-  <main>
-    <section class="hero-section">
-      <div class="container">
-        <div class="hero-grid">
-          
-          <!-- Левая сторона: Заголовок и кнопки -->
-          <div class="hero-content">
-            <div class="hero-pill">
-              <span class="hero-pill-dot"></span>
-              NEXT-GEN WINDOWS DPI BYPASS & WINDIVERT SUITE
-            </div>
+  <main class="container">
 
-            <h1 class="hero-title">
-              <span class="title-white">Верните полную скорость</span>
-              <span class="title-gradient-1">вашему цифровому</span>
-              <span class="title-gradient-2">пространству.</span>
-            </h1>
+    <header class="hero">
+      <div class="ver-line">Версия 2.0.0 · Linux и Windows 10/11</div>
+      <h1>Обход блокировок с обычным окном вместо консоли и батников</h1>
+      <p class="subtitle">
+        Программа для YouTube, Discord, Roblox, X и Telegram. Сама подбирает рабочую стратегию,
+        живёт в трее, обновляется с GitHub и не требует каждый раз копаться в файлах.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#install">Скачать и установить</a>
+        <a class="btn" href="https://github.com/nikter/ObxodUltimate/releases/latest">Все файлы релиза</a>
+        <a class="btn" href="https://github.com/nikter/ObxodUltimate">Исходный код</a>
+      </div>
+      <div class="hero-note">Бесплатно · без регистрации и подписок · на базе bol-van/zapret2 и стратегий Flowseal</div>
+    </header>
 
-            <p class="hero-desc">
-              Мгновенный десинхрон DPI пакетов в 1 клик для стабильного YouTube 4K, Discord Voice RTC и игр. Встроенный бенчмарк стратегий, фоновая служба Windows и 22 кибер-темы оформления.
-            </p>
+    <section id="compare">
+      <h2>Чем отличается от обычного zapret</h2>
+      <p class="sec-lead">Если коротко: под капотом та же проверенная основа, но пользоваться в разы проще.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Что именно</th>
+              <th>Обычный zapret</th>
+              <th class="ours">Obxod Ultimate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">Внешний вид</td>
+              <td class="old">Чёрное окно консоли и папка с 20+ .bat файлами</td>
+              <td class="ours">Обычное окно с одной большой кнопкой и значком в трее</td>
+            </tr>
+            <tr>
+              <td class="label">Подбор стратегии</td>
+              <td class="old">Открывать файлы по очереди и проверять сайты руками</td>
+              <td class="ours">Сам прогоняет проверку и включает ту, что работает лучше</td>
+            </tr>
+            <tr>
+              <td class="label">Системы</td>
+              <td class="old">Только Windows</td>
+              <td class="ours">Linux (CachyOS, Arch, Debian, Ubuntu) и Windows 10/11</td>
+            </tr>
+            <tr>
+              <td class="label">Telegram</td>
+              <td class="old">Не чинит, нужно ставить отдельный прокси</td>
+              <td class="ours">Встроенный прокси для Telegram — включается в одну кнопку</td>
+            </tr>
+            <tr>
+              <td class="label">Обновления</td>
+              <td class="old">Качать новый архив и заменять файлы вручную</td>
+              <td class="ours">Кнопки «Обновить стратегии» и «Проверить обновления» внутри</td>
+            </tr>
+            <tr>
+              <td class="label">Конфликты</td>
+              <td class="old">Два запущенных zapret начинают мешать друг другу</td>
+              <td class="ours">Сам находит чужой zapret/прокси и предлагает закрыть</td>
+            </tr>
+            <tr>
+              <td class="label">После перезагрузки</td>
+              <td class="old">Настраивать автозапуск вручную</td>
+              <td class="ours">Галочки в настройках: автозапуск окна, обхода и Telegram</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-            <div class="hero-btn-group">
-              <a href="https://github.com/nikter/ObxodUltimate/releases/download/1.1.3/ObxodUltimate.1.1.3.exe" target="_blank" class="btn-hero-primary">
-                <span>📥</span> Скачать ObxodUltimate.exe
-              </a>
-              <a href="https://github.com/nikter/ObxodUltimate" target="_blank" class="btn-hero-secondary">
-                <span style="color:#F59E0B">★</span> GitHub Репозиторий
-              </a>
-            </div>
-
-            <div class="hero-features-row">
-              <div class="mini-feature-card">
-                <div class="mf-header">
-                  <span class="mf-icon">🛡</span>
-                  <span class="mf-title">Движок уровня ядра</span>
-                </div>
-                <p class="mf-desc">
-                  Десинхронизация WinDivert с автоочисткой драйверов и Crash Watchdog супервизором.
-                </p>
-              </div>
-
-              <div class="mini-feature-card">
-                <div class="mf-header">
-                  <span class="mf-icon">⚡</span>
-                  <span class="mf-title">Многопоточный тест</span>
-                </div>
-                <p class="mf-desc">
-                  Автоматический замер TTFB пинга для YouTube, Discord и серверов Roblox API.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Правая сторона: Интерактивный UI макет (Reactor) -->
-          <div class="hero-widget">
-            <div class="app-preview-card">
-              <div class="app-preview-header">
-                <div class="window-dots">
-                  <div class="w-dot red"></div>
-                  <div class="w-dot yellow"></div>
-                  <div class="w-dot green"></div>
-                </div>
-                <div class="app-title-badge">DPI_BYPASS_CLIENT</div>
-              </div>
-
-              <!-- Интерактивная кнопка-реактор -->
-              <div class="reactor-container" id="reactorWidget" title="Нажмите, чтобы включить/выключить обход">
-                <div class="reactor-orbit">
-                  <div class="reactor-core">
-                    <div class="reactor-icon">⚡</div>
-                    <span class="status-badge-running" id="reactorStatusText">RUNNING</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Блок метрик -->
-              <div class="metrics-row">
-                <div class="metric-box">
-                  <div class="metric-lbl">TTFB PING</div>
-                  <div class="metric-val" id="metricPingVal">
-                    <span id="pingNum">24</span>
-                    <span class="metric-unit">ms</span>
-                  </div>
-                </div>
-
-                <div class="metric-box">
-                  <div class="metric-lbl">BYPASS RATE</div>
-                  <div class="metric-val green" id="metricRateVal">
-                    <span id="rateNum">99.8</span>
-                    <span class="metric-unit">%</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Сегментированная полоса прогресса -->
-              <div class="mockup-progress-bar">
-                <div class="prog-segment active"></div>
-                <div class="prog-segment active"></div>
-                <div class="prog-segment"></div>
-                <div class="prog-segment"></div>
-                <div class="prog-segment"></div>
-              </div>
-
-              <!-- Баннер Кибер-Аркады -->
-              <div class="arcade-banner-box" id="arcade">
-                <div class="arcade-text-col">
-                  <span class="arcade-tag">CYBER ARCADE</span>
-                  <span class="arcade-sub">Зарабатывайте 🪙 Запретные монеты</span>
-                </div>
-                <div class="arcade-icons">
-                  <span>🎮</span>
-                  <span>👾</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
+    <section id="features">
+      <h2>Что ещё есть внутри</h2>
+      <p class="sec-lead">Только то, что реально пригодится каждый день — плюс немного для настроения.</p>
+      <div class="features">
+        <div class="feat">
+          <h3>Автоподбор с памятью</h3>
+          <p>Проверяет YouTube, Discord, Roblox, X и Steam, запоминает результат для вашей сети. Если отойти от ПК на 3 минуты, может сам перепроверить лучшую стратегию (не чаще раза в 2 часа).</p>
+        </div>
+        <div class="feat">
+          <h3>Telegram без лишних программ</h3>
+          <p>Во вкладке «Инструменты → Telegram Proxy» можно сразу включить прокси и в один клик подключить его в Telegram. Можно включить автозапуск вместе с программой.</p>
+        </div>
+        <div class="feat">
+          <h3>Картинки в Roblox</h3>
+          <p>В настройках есть галочка, которая помогает загружать превью и изображения в Roblox, если они перестали отображаться.</p>
+        </div>
+        <div class="feat">
+          <h3>Удобный трей и два языка</h3>
+          <p>Сворачивается в системный трей, цвет меню подстраивается под вашу тему. Русский и английский языки переключаются сразу без перезапуска.</p>
+        </div>
+        <div class="feat">
+          <h3>Темы оформления и конструктор</h3>
+          <p>24 темы оформления — от спокойных тёмных до зимней со снегом, который падает на кнопки и сметается мышкой. Можно собрать свою тему по цветам.</p>
+        </div>
+        <div class="feat">
+          <h3>8 мини-игр и статус в Discord</h3>
+          <p>Если скучно, можно поиграть в встроенные аркады и заработать монеты на темы. Статус в Discord включён по умолчанию и показывает активную стратегию.</p>
         </div>
       </div>
     </section>
 
-    <!-- СЕКЦИЯ ФУНКЦИЙ -->
-    <section class="features-section" id="features">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-pill">ВОЗМОЖНОСТИ ПРОГРАММЫ</span>
-          <h2 class="section-title">Создано для максимальной производительности</h2>
-          <p class="section-sub">Полный комплект инструментов для обхода глубокого анализа пакетов (DPI) без использования медленных прокси и снижения скорости соединения.</p>
+    <section id="install">
+      <h2>Установка</h2>
+      <p class="sec-lead">Выберите вашу систему. Все файлы лежат на GitHub Releases.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="arch">CachyOS / Arch</button>
+        <button class="tab-btn" type="button" data-tab="deb">Debian / Ubuntu</button>
+        <button class="tab-btn" type="button" data-tab="win">Windows 10 / 11</button>
+        <button class="tab-btn" type="button" data-tab="tar">Другой Linux</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-arch">
+        <p>Скачайте пакет для Arch / CachyOS и установите через <code>pacman</code>:</p>
+        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.0/obxod-ultimate-2.0.0-1-x86_64.pkg.tar.zst">Скачать obxod-ultimate-2.0.0-1-x86_64.pkg.tar.zst (11 МБ)</a>
+        <div class="code-box">
+          <pre id="cmd-arch">sudo pacman -U obxod-ultimate-2.0.0-1-x86_64.pkg.tar.zst
+sudo systemctl enable --now obxod-helper.service</pre>
+          <button class="copy-btn" type="button" data-copy="cmd-arch">Копировать</button>
         </div>
+        <p style="margin:0">После установки запускайте <strong>Obxod Ultimate</strong> из меню приложений или командой <code>obxod-ultimate</code>.</p>
+      </div>
 
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="fc-icon-wrapper">🚀</div>
-            <h3 class="fc-title">Прямая скорость без VPN</h3>
-            <p class="fc-desc">WinDivert модифицирует только заголовки пакетов локально на вашем ПК. Ваш трафик идет напрямую на максимальной скорости провайдера.</p>
-          </div>
+      <div class="tab-panel" id="tab-deb">
+        <p>Скачайте пакет для Debian, Ubuntu или Linux Mint и установите в терминале:</p>
+        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.0/obxod-ultimate_2.0.0_amd64.deb">Скачать obxod-ultimate_2.0.0_amd64.deb (11 МБ)</a>
+        <div class="code-box">
+          <pre id="cmd-deb">sudo dpkg -i obxod-ultimate_2.0.0_amd64.deb
+sudo apt -f install
+sudo systemctl enable --now obxod-helper.service</pre>
+          <button class="copy-btn" type="button" data-copy="cmd-deb">Копировать</button>
+        </div>
+        <p style="margin:0">Запуск из меню приложений или командой <code>obxod-ultimate</code>.</p>
+      </div>
 
-          <div class="feature-card">
-            <div class="fc-icon-wrapper">🎨</div>
-            <h3 class="fc-title">22 Визуальные темы</h3>
-            <p class="fc-desc">От Storm Thunder и Sakura Blossom до RGB Chroma и встроенного конструктора тем с анимированными эффектами частиц и молний.</p>
-          </div>
+      <div class="tab-panel" id="tab-win">
+        <ol>
+          <li>Скачайте архив <a href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.0/ObxodUltimate-2.0.0-win64.zip">ObxodUltimate-2.0.0-win64.zip</a> из <a href="https://github.com/nikter/ObxodUltimate/releases/latest">Releases</a>.</li>
+          <li>Распакуйте в любую простую папку, например <code>C:\ObxodUltimate</code>.</li>
+          <li>Запустите <code>obxod-ultimate.exe</code> от имени администратора.</li>
+        </ol>
+        <p style="margin:12px 0 0">Если хотите собрать программу сами из исходников, запустите двойным кликом <code>obxod-native\build_windows.bat</code> — он сам скачает всё нужное и сделает готовый <code>.zip</code>.</p>
+      </div>
 
-          <div class="feature-card">
-            <div class="fc-icon-wrapper">🕹</div>
-            <h3 class="fc-title">8 Аркадных мини-игр</h3>
-            <p class="fc-desc">DPI Змейка, Bypass Bird, Сапёр, Слоты, Динозаврик, Крестики-нолики, Арканоид и black jack. Играйте во время бенчмарка и открывайте темы оформления.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="fc-icon-wrapper">⚙️</div>
-            <h3 class="fc-title">Служба Windows (SCM)</h3>
-            <p class="fc-desc">Интеграция в системный диспетчер служб Windows с автозапуском при старте системы без необходимости держать окно программы открытым.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="fc-icon-wrapper">🛡</div>
-            <h3 class="fc-title">Crash Watchdog & Panic</h3>
-            <p class="fc-desc">Фоновый супервизор автоматически перезапускает движок при сбоях, а кнопка Panic Reset мгновенно сбрасывает стек Winsock и драйверы.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="fc-icon-wrapper">🎯</div>
-            <h3 class="fc-title">Game Filter & IPSet CIDR</h3>
-            <p class="fc-desc">Гибкая фильтрация портов 1024-65535 для игр, поддержка Discord Voice RTC и кастомные белые/черные списки доменов.</p>
-          </div>
+      <div class="tab-panel" id="tab-tar">
+        <p>Архив для других дистрибутивов Linux (x86_64):</p>
+        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.0/obxod-ultimate-2.0.0-linux-x86_64.tar.gz">Скачать obxod-ultimate-2.0.0-linux-x86_64.tar.gz (12 МБ)</a>
+        <div class="code-box">
+          <pre id="cmd-tar">sudo tar -xzf obxod-ultimate-2.0.0-linux-x86_64.tar.gz -C /
+sudo systemctl daemon-reload
+sudo systemctl enable --now obxod-helper.service</pre>
+          <button class="copy-btn" type="button" data-copy="cmd-tar">Копировать</button>
         </div>
       </div>
     </section>
 
-    <!-- СЕКЦИЯ АРХИТЕКТУРЫ -->
-    <section class="arch-section" id="architecture">
-      <div class="container">
-        <div class="arch-grid">
-          
-          <div class="arch-info">
-            <span class="section-pill">АРХИТЕКТУРА И ДЕСИНХРОНИЗАЦИЯ</span>
-            <h2 class="section-title">Продвинутый MultiSplit & SeqOVL</h2>
-            <p class="section-sub" style="margin-bottom: 24px;">
-              Obxod Ultimate использует передовые алгоритмы искажения TCP/UDP пакетов, делая невозможным их анализ системами ТСПУ/DPI.
-            </p>
-
-            <ul class="strat-bullets">
-              <li class="strat-bullet">
-                <div class="sb-num">1</div>
-                <div class="sb-content">
-                  <h4>Dual-Stage MultiSplit</h4>
-                  <p>Разбиение ClientHello с перекрытием последовательностей (SeqOVL 480/664/681) и поддельными SNI пакетами Google/Max.</p>
-                </div>
-              </li>
-
-              <li class="strat-bullet">
-                <div class="sb-num">2</div>
-                <div class="sb-content">
-                  <h4>TS + BadSeq Защита</h4>
-                  <p>Модуляция временных меток TCP Timestamps (RFC 1323) и BadSeq сдвиг для защиты от повторной сборки пакетов цензором.</p>
-                </div>
-              </li>
-
-              <li class="strat-bullet">
-                <div class="sb-num">3</div>
-                <div class="sb-content">
-                  <h4>UDP Fake & STUN десинхрон</h4>
-                  <p>Полный пропуск голосовых каналов Discord (RTC/Gateway) и QUIC протоколов без потери пакетов и лагов в играх.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Терминал кода -->
-          <div class="code-terminal-card">
-            <div class="terminal-topbar">
-              <div class="w-dot red"></div>
-              <div class="w-dot yellow"></div>
-              <div class="w-dot green"></div>
-              <span style="font-size: 11px; font-family: var(--font-mono); color: #526074; margin-left: 6px;">flowseal_general_exp.cmd</span>
-            </div>
-            <div class="terminal-body">
-              <p><span class="comm"># Высокоэффективная мультисплит стратегия</span></p>
-              <p><span class="cmd">winws.exe</span> \</p>
-              <p>&nbsp;&nbsp;<span class="flag">--wf-tcp</span>=<span class="val">80,443,2053,2083,8443</span> \</p>
-              <p>&nbsp;&nbsp;<span class="flag">--wf-udp</span>=<span class="val">443,19294-19344,50000-50100</span> \</p>
-              <p>&nbsp;&nbsp;<span class="flag">--filter-l7</span>=<span class="val">quic,discord,stun</span> \</p>
-              <p>&nbsp;&nbsp;<span class="flag">--dpi-desync</span>=<span class="val">fake,multisplit</span> \</p>
-              <p>&nbsp;&nbsp;<span class="flag">--dpi-desync-split-seqovl</span>=<span class="val">681</span> \</p>
-              <p>&nbsp;&nbsp;<span class="flag">--dpi-desync-split-pos</span>=<span class="val">1</span> \</p>
-              <p>&nbsp;&nbsp;<span class="flag">--dpi-desync-fooling</span>=<span class="val">ts,badseq</span> \</p>
-              <p>&nbsp;&nbsp;<span class="flag">--dpi-desync-repeats</span>=<span class="val">8</span> \</p>
-              <p>&nbsp;&nbsp;<span class="flag">--dpi-desync-fake-tls</span>=<span class="val">bin/tls_clienthello_www_google_com.bin</span></p>
-            </div>
-          </div>
-
-        </div>
-      </div>
+    <section id="start">
+      <h2>Как начать пользоваться</h2>
+      <p class="sec-lead">При первом запуске программа сама подскажет эти же шаги.</p>
+      <ol class="steps">
+        <li><span class="step-num">1</span><div>Откройте вкладку <strong>Стратегии</strong> и нажмите <strong>Обновить с GitHub</strong>, чтобы подтянуть свежие настройки.</div></li>
+        <li><span class="step-num">2</span><div>На главном экране нажмите <strong>Быстрый (6)</strong> или <strong>Все (24)</strong> — программа сама найдёт рабочую стратегию.</div></li>
+        <li><span class="step-num">3</span><div>Нажмите большую круглую кнопку по центру, чтобы включить обход.</div></li>
+        <li><span class="step-num">4</span><div>Если нужен Telegram — откройте <strong>Инструменты → Telegram Proxy</strong>, нажмите <strong>Включить</strong>, потом <strong>Подключить в Telegram</strong>.</div></li>
+        <li><span class="step-num">5</span><div>В <strong>Настройках</strong> можно включить запуск с ПК, чтобы больше не запускать всё руками.</div></li>
+      </ol>
     </section>
 
-    <!-- СЕКЦИЯ ВОПРОСОВ (FAQ) -->
-    <section class="faq-section" id="faq">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-pill">FAQ</span>
-          <h2 class="section-title">Часто задаваемые вопросы</h2>
-          <p class="section-sub">Ответы на ключевые вопросы по настройке и безопасности приложения.</p>
-        </div>
+    <section id="faq">
+      <h2>Частые вопросы</h2>
 
-        <div class="faq-accordion">
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Зачем программе требуются права администратора?</span>
-              <span class="faq-toggle-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              Для перехвата и модификации сетевых пакетов на уровне ядра используется стандартный подписанный драйвер WinDivert. Windows строго требует права администратора для взаимодействия со стеком фильтрации сетевых драйверов.
-            </div>
-          </div>
+      <details>
+        <summary>Нужно ли закрывать старый zapret или TgWsProxy?</summary>
+        <p>Да, они могут мешать друг другу. При запуске Obxod Ultimate сам проверит, не включены ли другие программы обхода или прокси для Telegram, и предложит закрыть их и убрать из автозапуска.</p>
+      </details>
 
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Безопасно ли это и видит ли программа мои пароли?</span>
-              <span class="faq-toggle-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              Да, абсолютно безопасно. Весь ваш трафик зашифрован протоколом TLS/HTTPS. Obxod Ultimate не является прокси и не расшифровывает данные — программа лишь разделяет первые байты пакета рукопожатия (ClientHello), чтобы сбить DPI. Исходный код открыт на GitHub.
-            </div>
-          </div>
+      <details>
+        <summary>Что делать, если после включения обхода пропал интернет или сайты глючат?</summary>
+        <p>Нажмите <strong>Аварийный сброс</strong> в правом нижнем углу окна. Программа остановит обход и вернёт сетевые правила в исходное состояние. После этого попробуйте запустить автоподбор заново.</p>
+      </details>
 
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Как работает авто-бенчмарк стратегий?</span>
-              <span class="faq-toggle-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              Бенчмарк по очереди тестирует предустановленные стратегии, отправляя микро-запросы к контрольным точкам (YouTube Video CDN, Discord Gateway, Roblox, X) и замеряя средний TTFB пинг и процент успешного прохождения, автоматически выбирая самый быстрый пресет.
-            </div>
-          </div>
+      <details>
+        <summary>Как обновлять программу и стратегии?</summary>
+        <p>В <strong>Настройках</strong> есть кнопка <strong>Проверить обновления</strong> — если вышла новая версия, программа сама скачает и установит её. Стратегии обновляются отдельно одной кнопкой во вкладке «Стратегии».</p>
+      </details>
 
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Как полностью удалить службу и драйверы?</span>
-              <span class="faq-toggle-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              Нажмите кнопку «Экстренный сброс» (Panic Reset) в подвале или откройте вкладку «Служба и утилиты» -> «Удалить службу». Программа автоматически остановит WinDivert и очистит стек сети.
-            </div>
-          </div>
-        </div>
-      </div>
+      <details>
+        <summary>Сохранятся ли мои темы и монеты при обновлении?</summary>
+        <p>При переходе со старых версий (до 2.0) прогресс сбрасывается один раз. Со всех следующих обновлений (2.0.1 и выше) монеты и темы сохраняются полностью.</p>
+      </details>
+
+      <details>
+        <summary>Где мультиплеер в мини-играх?</summary>
+        <p>В версии 2.0 он убран, потому что для него нужен постоянный отдельный сервер. Все 8 одиночных игр работают прямо у вас без интернета.</p>
+      </details>
     </section>
+
+    <footer>
+      <span>Obxod Ultimate 2.0.0 · автор: <a href="https://github.com/nikter">nikter</a></span>
+      <span>Основано на <a href="https://github.com/bol-van/zapret2">bol-van/zapret2</a> и <a href="https://github.com/Flowseal/zapret-discord-youtube">Flowseal/zapret-discord-youtube</a></span>
+    </footer>
+
   </main>
 
-  <!-- ПОДВАЛ (FOOTER) -->
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-left">
-          <span>WINDOWS 10 / 11 (X64) READY</span>
-          <span class="footer-sep">|</span>
-          <span>ADMIN PRIVILEGES REQUIRED</span>
-          <span class="footer-sep">|</span>
-          <span>CREATED WITH ⚡ BY NIKTER</span>
-        </div>
-
-        <div class="footer-right">
-          Разработано исключительно для сетевой диагностики и исследований.
-          <a href="https://github.com/nikter/ObxodUltimate" target="_blank">GitHub Repository</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ИНТЕРАКТИВНЫЙ СКРИПТ (REACTOR & ACCORDION) -->
   <script>
-    // 1. Интерактивный клик по Реактору
-    const reactorWidget = document.getElementById('reactorWidget');
-    const statusText = document.getElementById('reactorStatusText');
-    const pingNum = document.getElementById('pingNum');
-    const rateNum = document.getElementById('rateNum');
-    let isRunning = true;
-
-    reactorWidget.addEventListener('click', () => {
-      isRunning = !isRunning;
-      if (isRunning) {
-        reactorWidget.classList.remove('stopped');
-        statusText.textContent = 'RUNNING';
-        pingNum.textContent = '24';
-        rateNum.textContent = '99.8';
-      } else {
-        reactorWidget.classList.add('stopped');
-        statusText.textContent = 'STOPPED';
-        pingNum.textContent = '---';
-        rateNum.textContent = '0.0';
-      }
-    });
-
-    // 2. Аккордеон FAQ
-    document.querySelectorAll('.faq-question').forEach(q => {
-      q.addEventListener('click', () => {
-        const item = q.parentElement;
-        item.classList.toggle('open');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+        tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
       });
     });
 
-    // 3. Динамический запрос звёзд с GitHub API (с fallback)
-    async function fetchStars() {
-      try {
-        const res = await fetch('https://api.github.com/repos/nikter/ObxodUltimate');
-        if (res.ok) {
-          const data = await res.json();
-          if (data.stargazers_count !== undefined) {
-            const count = data.stargazers_count >= 1000 
-              ? (data.stargazers_count / 1000).toFixed(1) + 'k' 
-              : data.stargazers_count;
-            document.getElementById('star-count').textContent = count;
-          }
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent.trim());
+          const prev = btn.textContent;
+          btn.textContent = 'Скопировано';
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        } catch (e) {
+          btn.textContent = 'Ошибка';
         }
-      } catch (e) {
-        // Оставляем дефолтное 2.4k при отсутствии сети
-      }
-    }
-    fetchStars();
+      });
+    });
   </script>
 </body>
 </html>
