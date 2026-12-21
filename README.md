@@ -1,4 +1,4 @@
-# Obxod Ultimate 2.0
+# Obxod Ultimate 2.0.1
 
 Обычная программа с нормальным окном для обхода блокировок YouTube, Discord, Roblox, X и Telegram. Работает на **Linux** и **Windows 10/11**.
 
@@ -32,40 +32,38 @@
 - **Трей и автозапуск** — сворачивается в системный трей, цвет меню подстраивается под выбранную тему. Есть автозапуск программы, обхода и Telegram-прокси при включении ПК.
 - **Два языка** — русский и английский, переключаются сразу без перезапуска.
 - **Статус в Discord** — показывает, что программа запущена и какая стратегия активна (при желании отключается в настройках за игровые монеты).
-- **Оформление и мини-игры** — 24 темы (в том числе зимняя со снегом на кнопках, который можно смахивать мышкой), конструктор своей темы и 8 простых мини-игр, чтобы скоротать время.
+- **Оформление и мини-игры** — 24 темы (в том числе зимняя со снегом на кнопках, который можно смахивать мышкой), конструктор своей темы и 7 простых мини-игр, чтобы скоротать время.
 
 ---
 
 ## Установка
 
 ### CachyOS / Arch Linux
-Скачайте `obxod-ultimate-2.0.0-1-x86_64.pkg.tar.zst` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest), затем в терминале:
+Скачайте `obxod-ultimate-2.0.1-1-x86_64.pkg.tar.zst` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest), затем в терминале:
 
 ```bash
-sudo pacman -U obxod-ultimate-2.0.0-1-x86_64.pkg.tar.zst
+sudo pacman -U obxod-ultimate-2.0.1-1-x86_64.pkg.tar.zst
 sudo systemctl enable --now obxod-helper.service
 ```
 
 После этого запускайте **Obxod Ultimate** из меню приложений или командой `obxod-ultimate`.
 
 ### Debian / Ubuntu / Linux Mint
-Скачайте `obxod-ultimate_2.0.0_amd64.deb` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest):
+Скачайте `obxod-ultimate_2.0.1_amd64.deb` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest):
 
 ```bash
-sudo dpkg -i obxod-ultimate_2.0.0_amd64.deb
+sudo dpkg -i obxod-ultimate_2.0.1_amd64.deb
 sudo apt -f install
 sudo systemctl enable --now obxod-helper.service
 ```
 
 ### Другой Linux (архив)
-Скачайте `obxod-ultimate-2.0.0-linux-x86_64.tar.gz` и распакуйте в систему.
+Скачайте `obxod-ultimate-2.0.1-linux-x86_64.tar.gz` и распакуйте в систему.
 
 ### Windows 10 и 11 (64-bit)
-1. Скачайте `ObxodUltimate-2.0.0-win64.zip` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest).
-2. Распакуйте в любую папку (например, `C:\ObxodUltimate`).
-3. Запустите `obxod-ultimate.exe` от имени администратора.
+Для установки на Windows скачайте только один файл — **[ObxodUltimate-2.0.1.exe](https://github.com/nikter/ObxodUltimate/releases/download/v2.0.1/ObxodUltimate-2.0.1.exe)** (из раздела [Releases](https://github.com/nikter/ObxodUltimate/releases/latest)).
 
-> Если хотите собрать Windows-версию сами из исходников — просто запустите `obxod-native\build_windows.bat` двойным кликом. Скрипт сам скачает всё нужное и соберёт готовый `.zip`.
+Просто запустите его: без лишних окон установки он сам всё распакует в `C:\ObxodUltimate`, создаст ярлык на рабочем столе и **сразу откроет программу**. При следующих запусках открывается мгновенно.
 
 ---
 
