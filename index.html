@@ -3,75 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Obxod Ultimate 2.0.2 — скачать для Linux и Windows</title>
-  <meta name="description" content="Простая программа с окном для обхода блокировок YouTube, Discord, Roblox и Telegram на Linux и Windows 10/11." />
+  <title>Obxod Ultimate 2.0.2 — скачать для Windows и Linux</title>
+  <meta name="description" content="Простая программа с окном для обхода блокировок YouTube, Discord, Roblox и Telegram на Windows 10/11 и Linux." />
   <link rel="icon" href="assets/media/icon.png" />
   <style>
     :root {
-      --bg: #0f1216;
-      --surface: #161b22;
-      --surface-2: #1c222b;
-      --line: #2b323d;
-      --text: #e6edf3;
-      --muted: #9aa4b2;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --accent-2: #60a5fa;
-      --green: #22c55e;
-      --yellow: #eab308;
-      --red: #ef4444;
-      --code-bg: #0b0e12;
-      --radius: 10px;
-    }
-
-    body[data-theme="emerald"] {
-      --bg: #091310;
-      --surface: #0f1e19;
-      --surface-2: #152822;
-      --line: #1f3c33;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --accent-2: #34d399;
-      --code-bg: #060d0b;
-    }
-    body[data-theme="amber"] {
-      --bg: #14100b;
-      --surface: #1e1811;
-      --surface-2: #282017;
-      --line: #3d3021;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --accent-soft: rgba(245, 158, 11, 0.14);
-      --accent-2: #fbbf24;
-      --code-bg: #0d0a07;
-    }
-    body[data-theme="sakura"] {
-      --bg: #140d14;
-      --surface: #1e141f;
-      --surface-2: #291b2a;
-      --line: #422944;
-      --accent: #ec4899;
-      --accent-hover: #db2777;
-      --accent-soft: rgba(236, 72, 153, 0.14);
-      --accent-2: #f472b6;
-      --code-bg: #0d080d;
-    }
-    body[data-theme="snow"] {
-      --bg: #0c1420;
-      --surface: #121d2d;
-      --surface-2: #19283d;
-      --line: #293e5c;
+      --bg: #0b1220;
+      --surface: #111c2e;
+      --surface-2: #18263d;
+      --line: #263b5a;
+      --text: #eef6ff;
+      --muted: #9eb4cf;
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
       --accent-soft: rgba(56, 189, 248, 0.14);
       --accent-2: #7dd3fc;
-      --code-bg: #080e17;
-    }
-    body.rkn-cursed {
-      filter: hue-rotate(155deg) saturate(1.8) contrast(1.1);
-      transform: rotate(0.8deg);
+      --green: #34d399;
+      --yellow: #facc15;
+      --code-bg: #070d17;
+      --radius: 11px;
     }
 
     * { box-sizing: border-box; }
@@ -80,18 +30,17 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at 20% 0%, #14253f 0%, #0b1220 55%, #080e1a 100%) fixed;
       color: var(--text);
       line-height: 1.6;
       font-size: 15px;
-      transition: background 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
     }
 
     a { color: var(--accent-2); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    #fx-canvas {
+    #snow-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -109,8 +58,8 @@
     /* Top bar */
     nav {
       border-bottom: 1px solid var(--line);
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(8px);
+      background: rgba(11, 18, 32, 0.88);
+      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -129,58 +78,25 @@
       font-weight: 700;
       color: var(--text);
       font-size: 15px;
-      cursor: pointer;
-      user-select: none;
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: inherit;
     }
+    .brand:hover { text-decoration: none; }
     .brand img {
       width: 28px;
       height: 28px;
       border-radius: 6px;
-      transition: transform 0.2s ease;
-    }
-    .brand:active img { transform: scale(0.88) rotate(-8deg); }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       font-size: 13.5px;
     }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
 
-    .theme-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-    }
-    .tdot {
-      width: 15px;
-      height: 15px;
-      border-radius: 999px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .tdot:hover { transform: scale(1.18); }
-    .tdot.active { border-color: #fff; transform: scale(1.12); }
-
     /* Hero */
     .hero {
-      padding: 48px 0 42px;
+      padding: 50px 0 44px;
       border-bottom: 1px solid var(--line);
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -192,10 +108,10 @@
       align-items: center;
       gap: 6px;
       font-size: 12.5px;
-      color: var(--green);
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.28);
-      padding: 3px 10px;
+      color: var(--accent-2);
+      background: var(--accent-soft);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 3px 11px;
       border-radius: 999px;
       margin-bottom: 16px;
     }
@@ -230,6 +146,7 @@
       color: var(--text);
       cursor: pointer;
       font-family: inherit;
+      position: relative;
       transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
     .btn:hover {
@@ -241,9 +158,14 @@
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
+      color: #07111f;
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
       color: #fff;
     }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     .btn-sm { padding: 6px 12px; font-size: 12.5px; }
     .hero-note {
       margin-top: 14px;
@@ -253,13 +175,14 @@
 
     /* Interactive Demo Card */
     .demo-card {
-      background: var(--surface);
+      background: rgba(17, 28, 46, 0.92);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      box-shadow: 0 14px 34px rgba(2, 8, 20, 0.45);
     }
     .demo-head {
       display: flex;
@@ -311,9 +234,9 @@
     .reactor:active { transform: scale(0.95); }
     .reactor svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .reactor.on {
-      background: #14532d;
+      background: #0e4a38;
       border-color: var(--green);
-      color: #dcfce7;
+      color: #d1fae5;
       animation: pulse-green 2.2s infinite;
     }
     .reactor.tuning {
@@ -323,12 +246,12 @@
       animation: pulse-yellow 1s infinite;
     }
     @keyframes pulse-green {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.35); }
-      50% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.35); }
+      50% { box-shadow: 0 0 0 12px rgba(52, 211, 153, 0); }
     }
     @keyframes pulse-yellow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.45); }
-      50% { box-shadow: 0 0 0 12px rgba(234, 179, 8, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(250, 204, 21, 0); }
     }
     .demo-stats {
       display: flex;
@@ -339,10 +262,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       padding: 0 4px;
     }
-    .demo-controls {
-      display: flex;
-      gap: 8px;
-    }
+    .demo-controls { display: flex; gap: 8px; }
     .demo-controls .btn { flex: 1; }
     .demo-prog {
       height: 5px;
@@ -372,7 +292,7 @@
 
     /* Sections */
     section {
-      padding: 44px 0;
+      padding: 46px 0;
       border-bottom: 1px solid var(--line);
     }
     h2 {
@@ -390,7 +310,7 @@
       overflow-x: auto;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: var(--surface);
+      background: rgba(17, 28, 46, 0.9);
     }
     table {
       width: 100%;
@@ -423,7 +343,7 @@
       gap: 14px;
     }
     .feat {
-      background: var(--surface);
+      background: rgba(17, 28, 46, 0.9);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px;
@@ -432,25 +352,12 @@
     .feat:hover { border-color: var(--accent-2); transform: translateY(-2px); }
     .feat h3 { margin: 0 0 6px; font-size: 15.5px; }
     .feat p { margin: 0; font-size: 14px; color: var(--muted); }
-    .feat-link {
-      margin-top: 10px;
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent-2);
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: inherit;
-    }
-    .feat-link:hover { text-decoration: underline; }
 
     /* Install tabs */
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 14px;
     }
     .tab-btn {
@@ -464,7 +371,7 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .tab-btn:hover { color: var(--text); }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent-2); }
     .tab-btn.active {
       background: var(--surface-2);
       border-color: var(--accent);
@@ -472,7 +379,7 @@
     }
     .tab-panel {
       display: none;
-      background: var(--surface);
+      background: rgba(17, 28, 46, 0.92);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 20px;
@@ -526,7 +433,7 @@
       display: flex;
       gap: 14px;
       align-items: flex-start;
-      background: var(--surface);
+      background: rgba(17, 28, 46, 0.9);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 14px 16px;
@@ -549,7 +456,7 @@
 
     /* FAQ */
     details {
-      background: var(--surface);
+      background: rgba(17, 28, 46, 0.9);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 14px 16px;
@@ -572,106 +479,6 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    .footer-tools { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .tiny-btn {
-      background: none;
-      border: 1px solid var(--line);
-      color: var(--muted);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 12px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .tiny-btn:hover { color: var(--text); border-color: var(--accent-2); }
-
-    /* Shake animation */
-    @keyframes shake {
-      0%, 100% { transform: translate(0, 0); }
-      20% { transform: translate(-5px, 2px); }
-      40% { transform: translate(5px, -2px); }
-      60% { transform: translate(-4px, -1px); }
-      80% { transform: translate(4px, 1px); }
-    }
-    body.shaking { animation: shake 0.35s ease; }
-
-    /* Toast */
-    #toast {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      background: var(--surface-2);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      transform: translateY(18px);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 60;
-      max-width: 320px;
-    }
-    #toast.show { opacity: 1; transform: translateY(0); }
-
-    /* Modals (Wheel & Bad Apple) */
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 55;
-      padding: 20px;
-    }
-    .modal.open { display: flex; }
-    .wheel-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 20px;
-      width: 100%;
-      max-width: 400px;
-      text-align: center;
-    }
-    .wheel-box h3 { margin: 0 0 12px; }
-    #wheel-canvas { max-width: 100%; height: auto; }
-    .wheel-res { min-height: 24px; margin: 10px 0 14px; font-weight: 700; color: var(--accent-2); }
-
-    #ba-modal {
-      background: #000;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    #ba-canvas {
-      max-width: 92vw;
-      max-height: 76vh;
-      border: 2px solid #38bdf8;
-      border-radius: 10px;
-    }
-    .ba-tag {
-      position: fixed;
-      padding: 6px 14px;
-      border: 2px solid #fff;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.82);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-weight: 900;
-      font-size: 13px;
-      pointer-events: none;
-      z-index: 58;
-    }
-    .ba-hint {
-      color: #38bdf8;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
-      margin-top: 12px;
-      z-index: 59;
-    }
 
     @media (max-width: 780px) {
       .hero { grid-template-columns: 1fr; padding: 32px 0; }
@@ -682,29 +489,20 @@
   </style>
 </head>
 <body>
-  <canvas id="fx-canvas"></canvas>
+  <canvas id="snow-canvas"></canvas>
 
   <nav>
     <div class="container nav-inner">
-      <button class="brand" id="logo-btn" type="button" title="Нажми 5 раз...">
+      <a class="brand" href="#">
         <img src="assets/media/icon.png" alt="Obxod Ultimate" />
         <span>Obxod Ultimate</span>
-      </button>
-      <div class="nav-right">
-        <div class="nav-links">
-          <a href="#compare">Отличия</a>
-          <a href="#features">Что внутри</a>
-          <a href="#install">Установка</a>
-          <a href="#faq">Вопросы</a>
-          <a href="https://github.com/nikter/ObxodUltimate">GitHub</a>
-        </div>
-        <div class="theme-dots" title="Попробуй темы сайта (попробуй снег!)">
-          <button class="tdot active" data-t="default" style="background:#3b82f6" title="Индиго"></button>
-          <button class="tdot" data-t="emerald" style="background:#10b981" title="Изумруд"></button>
-          <button class="tdot" data-t="amber" style="background:#f59e0b" title="Янтарь"></button>
-          <button class="tdot" data-t="sakura" style="background:#ec4899" title="Сакура"></button>
-          <button class="tdot" data-t="snow" style="background:#7dd3fc" title="Зима (снег можно сметать мышкой!)"></button>
-        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#compare">Отличия</a>
+        <a href="#features">Что внутри</a>
+        <a href="#install">Установка</a>
+        <a href="#faq">Вопросы</a>
+        <a href="https://github.com/nikter/ObxodUltimate">GitHub</a>
       </div>
     </div>
   </nav>
@@ -713,7 +511,7 @@
 
     <header class="hero">
       <div>
-        <div class="ver-line">Версия 2.0.2 · Linux и Windows 10/11</div>
+        <div class="ver-line">Версия 2.0.2 · Windows 10/11 и Linux</div>
         <h1>Обход блокировок с обычным окном вместо консоли и батников</h1>
         <p class="subtitle">
           Программа для YouTube, Discord, Roblox, X и Telegram. Сама подбирает рабочую стратегию,
@@ -724,7 +522,7 @@
           <a class="btn" href="https://github.com/nikter/ObxodUltimate/releases/latest">Все файлы релиза</a>
           <a class="btn" href="https://github.com/nikter/ObxodUltimate">GitHub</a>
         </div>
-        <div class="hero-note">Бесплатно · без регистрации и подписок · на базе bol-van/zapret2 и Flowseal</div>
+        <div class="hero-note">Бесплатно · без регистрации · снег на кнопках можно сметать курсором</div>
       </div>
 
       <div class="demo-card" aria-label="Интерактивный макет окна">
@@ -747,7 +545,7 @@
           <button class="btn btn-sm" id="demo-tune-btn" type="button">Автоподбор</button>
           <button class="btn btn-sm" id="demo-tg-btn" type="button">Telegram: выкл</button>
         </div>
-        <div class="demo-log" id="demo-log">Нажми большую кнопку или «Автоподбор» — это просто демо прямо на сайте.</div>
+        <div class="demo-log" id="demo-log">Нажми большую кнопку или «Автоподбор» — это живое демо прямо на сайте.</div>
       </div>
     </header>
 
@@ -777,7 +575,7 @@
             <tr>
               <td class="label">Системы</td>
               <td class="old">Только Windows</td>
-              <td class="ours">Linux (CachyOS, Arch, Debian, Ubuntu) и Windows 10/11</td>
+              <td class="ours">Windows 10/11 и Linux (CachyOS, Arch, Debian, Ubuntu)</td>
             </tr>
             <tr>
               <td class="label">Telegram</td>
@@ -806,7 +604,7 @@
 
     <section id="features">
       <h2>Что ещё есть внутри</h2>
-      <p class="sec-lead">Полезное на каждый день и пара приятных мелочей для настроения.</p>
+      <p class="sec-lead">Полезное на каждый день — и зимняя атмосфера прямо в программе.</p>
       <div class="features">
         <div class="feat">
           <h3>Автоподбор с памятью</h3>
@@ -814,7 +612,7 @@
         </div>
         <div class="feat">
           <h3>Telegram без лишних программ</h3>
-          <p>Во вкладке «Инструменты → Telegram Proxy» можно сразу включить прокси и в один клик подключить его в Telegram. Можно включить автозапуск вместе с программой.</p>
+          <p>Во вкладке «Инструменты → Telegram Proxy» можно сразу включить прокси и в один клик подключить его в Telegram. Есть автозапуск вместе с программой.</p>
         </div>
         <div class="feat">
           <h3>Картинки в Roblox</h3>
@@ -825,30 +623,37 @@
           <p>Сворачивается в системный трей, цвет меню подстраивается под вашу тему. Русский и английский языки переключаются сразу без перезапуска.</p>
         </div>
         <div class="feat">
-          <h3>Темы оформления и конструктор</h3>
-          <p>24 темы оформления — от спокойных тёмных до зимней со снегом, который падает на кнопки и сметается мышкой. Можно собрать свою тему по цветам.</p>
-          <button class="feat-link" type="button" id="try-snow-btn">Включить снег прямо сейчас →</button>
+          <h3>Темы оформления и снег</h3>
+          <p>24 темы оформления — от спокойных тёмных до зимней со снегом, который падает на кнопки и сметается курсором. Плюс конструктор своей темы.</p>
         </div>
         <div class="feat">
-          <h3>7 мини-игр и пасхалка</h3>
-          <p>Когда скучно, можно покрутить Колесо, поиграть в Арканоид, Змейку, Сапёра или найти секретную пасхалку с Bad Apple. Все игры работают без интернета.</p>
-          <button class="feat-link" type="button" id="open-wheel-btn">Покрутить мини-колесо →</button>
+          <h3>7 мини-игр и статус в Discord</h3>
+          <p>Когда скучно, можно покрутить Колесо, поиграть в Арканоид, Змейку, Раннер, 21 Очко или Сапёра. Все игры работают без интернета.</p>
         </div>
       </div>
     </section>
 
     <section id="install">
       <h2>Установка</h2>
-      <p class="sec-lead">Выберите вашу систему. Все файлы лежат на GitHub Releases.</p>
+      <p class="sec-lead">По умолчанию выбрана версия для Windows — это один .exe файл без лишних архивов.</p>
 
       <div class="tabs" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="arch">CachyOS / Arch</button>
+        <button class="tab-btn active" type="button" data-tab="win">Windows 10 / 11</button>
+        <button class="tab-btn" type="button" data-tab="arch">CachyOS / Arch</button>
         <button class="tab-btn" type="button" data-tab="deb">Debian / Ubuntu</button>
-        <button class="tab-btn" type="button" data-tab="win">Windows 10 / 11</button>
         <button class="tab-btn" type="button" data-tab="tar">Другой Linux</button>
       </div>
 
-      <div class="tab-panel active" id="tab-arch">
+      <div class="tab-panel active" id="tab-win">
+        <p>Для Windows нужен только один <strong>.exe</strong> файл — архивы качать и распаковывать вручную не требуется:</p>
+        <p style="margin:0 0 14px"><a class="btn btn-primary" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.2/ObxodUltimate-2.0.2.exe">Скачать ObxodUltimate-2.0.2.exe (35 МБ)</a></p>
+        <ol>
+          <li>Скачайте <code>ObxodUltimate-2.0.2.exe</code> и запустите его.</li>
+          <li>Без лишних окон установки он сам всё подготовит в <code>C:\ObxodUltimate</code>, создаст ярлык на рабочем столе и <strong>сразу откроет программу</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="tab-panel" id="tab-arch">
         <p>Скачайте пакет для Arch / CachyOS и установите через <code>pacman</code>:</p>
         <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.2/obxod-ultimate-2.0.2-1-x86_64.pkg.tar.zst">Скачать obxod-ultimate-2.0.2-1-x86_64.pkg.tar.zst (11 МБ)</a>
         <div class="code-box">
@@ -869,15 +674,6 @@ sudo systemctl enable --now obxod-helper.service</pre>
           <button class="copy-btn" type="button" data-copy="cmd-deb">Копировать</button>
         </div>
         <p style="margin:0">Запуск из меню приложений или командой <code>obxod-ultimate</code>.</p>
-      </div>
-
-      <div class="tab-panel" id="tab-win">
-        <p>Для Windows нужен только один <strong>.exe</strong> файл — архивы качать и распаковывать вручную не требуется:</p>
-        <p style="margin:0 0 14px"><a class="btn btn-primary" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.2/ObxodUltimate-2.0.2.exe">Скачать ObxodUltimate-2.0.2.exe (35 МБ)</a></p>
-        <ol>
-          <li>Скачайте <code>ObxodUltimate-2.0.2.exe</code> и запустите его.</li>
-          <li>Без лишних окон установки он сам всё подготовит в <code>C:\ObxodUltimate</code>, создаст ярлык на рабочем столе и <strong>сразу откроет программу</strong>.</li>
-        </ol>
       </div>
 
       <div class="tab-panel" id="tab-tar">
@@ -926,76 +722,27 @@ sudo systemctl enable --now obxod-helper.service</pre>
         <summary>Сохранятся ли мои темы и монеты при обновлении?</summary>
         <p>При переходе со старых версий (до 2.0) прогресс сбрасывается один раз. Со всех следующих обновлений (2.0.0 и выше) монеты и темы сохраняются полностью.</p>
       </details>
-
-      <details>
-        <summary>Есть ли здесь пасхалки?</summary>
-        <p>Да, и на сайте тоже. Покликай по логотипу 5 раз, введи с клавиатуры <code>badapple</code> или нажми <code>↑↑↓↓←→←→BA</code>. Ещё можно включить тему со снегом и сметать его мышкой.</p>
-      </details>
     </section>
 
     <footer>
-      <span>Obxod Ultimate 2.0.2 · автор: <a href="https://github.com/nikter">nikter</a> · на базе <a href="https://github.com/bol-van/zapret2">zapret2</a> и <a href="https://github.com/Flowseal/zapret-discord-youtube">Flowseal</a></span>
-      <div class="footer-tools">
-        <button class="tiny-btn" id="ach-btn" type="button">Пасхалки: 0/5</button>
-        <button class="tiny-btn" id="panic-btn" type="button">Аварийный сброс</button>
-      </div>
+      <span>Obxod Ultimate 2.0.2 · автор: <a href="https://github.com/nikter">nikter</a></span>
+      <span>На базе <a href="https://github.com/bol-van/zapret2">bol-van/zapret2</a> и <a href="https://github.com/Flowseal/zapret-discord-youtube">Flowseal</a></span>
     </footer>
 
   </main>
 
-  <div id="toast"></div>
-
-  <div class="modal" id="wheel-modal">
-    <div class="wheel-box">
-      <h3>Мини-колесо удачи</h3>
-      <canvas id="wheel-canvas" width="290" height="290"></canvas>
-      <div class="wheel-res" id="wheel-res">Попробуй не поймать красный сектор РКН</div>
-      <div style="display:flex;gap:8px;justify-content:center">
-        <button class="btn btn-primary" id="wheel-spin-btn" type="button">Крутить</button>
-        <button class="btn" id="wheel-close-btn" type="button">Закрыть</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="ba-modal">
-    <canvas id="ba-canvas" width="480" height="360"></canvas>
-    <div class="ba-hint">[ BAD APPLE · ESC или клик — закрыть ]</div>
-  </div>
-
   <script>
-    // --- Achievements / Toast ---
-    const found = new Set();
-    const toastEl = document.getElementById('toast');
-    let toastTimer = null;
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
-    }
-    function unlock(id, msg) {
-      if (!found.has(id)) {
-        found.add(id);
-        document.getElementById('ach-btn').textContent = 'Пасхалки: ' + found.size + '/5';
-        showToast(msg + ' (' + found.size + '/5)');
-      } else {
-        showToast(msg);
-      }
-    }
-    document.getElementById('ach-btn').addEventListener('click', () => {
-      if (found.size === 5) showToast('Все 5 пасхалок найдены. Легенда!');
-      else showToast('Подсказка: кнопка в демо, снег, мини-колесо, лого ×5 (или badapple), аварийный сброс.');
-    });
-
-    // --- OS Tab auto-select ---
+    // --- Install tabs (Windows is always default first) ---
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
-    function selectTab(target) {
-      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === target));
-      tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
-    }
-    tabBtns.forEach(btn => btn.addEventListener('click', () => selectTab(btn.dataset.tab)));
-    if (/Win/i.test(navigator.platform || navigator.userAgent)) selectTab('win');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+        tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+        setTimeout(refreshSnowLedges, 30);
+      });
+    });
 
     // --- Copy buttons ---
     document.querySelectorAll('.copy-btn').forEach(btn => {
@@ -1011,102 +758,6 @@ sudo systemctl enable --now obxod-helper.service</pre>
           btn.textContent = 'Ошибка';
         }
       });
-    });
-
-    // --- Theme Switcher + Interactive Snow / Sakura Canvas ---
-    const canvas = document.getElementById('fx-canvas');
-    const ctx = canvas.getContext('2d');
-    let fxMode = 'none';
-    let particles = [];
-    let mouse = { x: -999, y: -999, vx: 0, vy: 0 };
-
-    function resizeFx() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeFx);
-    resizeFx();
-
-    window.addEventListener('mousemove', (e) => {
-      mouse.vx = e.clientX - mouse.x;
-      mouse.vy = e.clientY - mouse.y;
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-
-    function spawnParticles(mode) {
-      particles = [];
-      const count = mode === 'snow' ? 95 : (mode === 'sakura' ? 36 : 0);
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: mode === 'snow' ? (1.8 + Math.random() * 3.4) : (4 + Math.random() * 5),
-          vx: (Math.random() - 0.5) * 0.8,
-          vy: mode === 'snow' ? (0.8 + Math.random() * 1.9) : (0.9 + Math.random() * 1.5),
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.04,
-          a: 0.45 + Math.random() * 0.5
-        });
-      }
-    }
-
-    function fxLoop() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (fxMode !== 'none') {
-        for (const p of particles) {
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 110 && dist > 1) {
-            const push = (110 - dist) / 110;
-            p.vx += (dx / dist) * push * 0.7 + mouse.vx * 0.03 * push;
-            p.vy += (dy / dist) * push * 0.5;
-          }
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vx *= 0.96;
-          if (fxMode === 'snow') p.vy += (1.2 - p.vy) * 0.03;
-          p.rot += p.vr;
-          if (p.y > canvas.height + 16) { p.y = -12; p.x = Math.random() * canvas.width; }
-          if (p.x < -16) p.x = canvas.width + 12;
-          if (p.x > canvas.width + 16) p.x = -12;
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.globalAlpha = p.a;
-          if (fxMode === 'snow') {
-            ctx.fillStyle = '#e0f2fe';
-            ctx.beginPath();
-            ctx.arc(0, 0, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.rotate(p.rot);
-            ctx.fillStyle = '#f472b6';
-            ctx.beginPath();
-            ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-      }
-      mouse.vx *= 0.8;
-      mouse.vy *= 0.8;
-      requestAnimationFrame(fxLoop);
-    }
-    fxLoop();
-
-    function setTheme(t) {
-      document.body.dataset.theme = t === 'default' ? '' : t;
-      document.querySelectorAll('.tdot').forEach(b => b.classList.toggle('active', b.dataset.t === t));
-      fxMode = (t === 'snow' || t === 'sakura') ? t : 'none';
-      spawnParticles(fxMode);
-      if (t === 'snow') unlock('snow', 'Зимняя тема! Снег разлетается от мышки');
-    }
-    document.querySelectorAll('.tdot').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.t)));
-    document.getElementById('try-snow-btn').addEventListener('click', () => {
-      setTheme('snow');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     // --- Interactive Hero Demo Card ---
@@ -1130,10 +781,8 @@ sudo systemctl enable --now obxod-helper.service</pre>
       dLog.scrollTop = dLog.scrollHeight;
     }
     function fmtTime(s) {
-      const h = String(Math.floor(s / 3600)).padStart(2, '0');
-      const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-      const sc = String(s % 60).padStart(2, '0');
-      return h + ':' + m + ':' + sc;
+      return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60]
+        .map(v => String(v).padStart(2, '0')).join(':');
     }
     function setDemoOn(on) {
       demoOn = on;
@@ -1145,20 +794,18 @@ sudo systemctl enable --now obxod-helper.service</pre>
       if (on) {
         demoSecs = 0;
         dUp.textContent = '00:00:00';
-        dPing.textContent = 'Пинг: ' + (48 + Math.floor(Math.random() * 55)) + ' мс';
+        dPing.textContent = 'Пинг: ' + (48 + Math.floor(Math.random() * 52)) + ' мс';
         demoTimer = setInterval(() => { demoSecs++; dUp.textContent = fmtTime(demoSecs); }, 1000);
-        const lines = ['YouTube ожил, Discord не бузит', 'Стратегия подхвачена без консоли', 'Пакеты полетели красиво'];
-        addLog(lines[Math.floor(Math.random() * lines.length)]);
+        addLog('Обход включён — всё работает без консоли.');
       } else {
         dPing.textContent = 'Пинг: —';
         dUp.textContent = '00:00:00';
-        addLog('Обход остановлен (в демо).');
+        addLog('Обход остановлен (демо).');
       }
     }
     reactor.addEventListener('click', () => {
       if (demoTuning) return;
       setDemoOn(!demoOn);
-      if (demoOn) unlock('demo', 'Демо-обход запущен!');
     });
     dTg.addEventListener('click', () => {
       demoTg = !demoTg;
@@ -1175,10 +822,7 @@ sudo systemctl enable --now obxod-helper.service</pre>
       dState.textContent = 'ДЕМО · ИЩУ ЛУЧШЕЕ';
       dProg.style.display = 'block';
       dBar.style.width = '0%';
-      const checks = [
-        ['YouTube', '14%'], ['Discord RTC', '34%'], ['Roblox CDN', '56%'],
-        ['X / Twitter', '78%'], ['Telegram WS', '100%']
-      ];
+      const checks = [['YouTube', '18%'], ['Discord RTC', '40%'], ['Roblox CDN', '64%'], ['X / Twitter', '84%'], ['Telegram WS', '100%']];
       let i = 0;
       const iv = setInterval(() => {
         if (i < checks.length) {
@@ -1195,234 +839,183 @@ sudo systemctl enable --now obxod-helper.service</pre>
           addLog('Лучшая стратегия: ' + w + '!');
           setTimeout(() => { dProg.style.display = 'none'; }, 500);
           setDemoOn(true);
-          unlock('demo', 'Автоподбор выбрал ' + w + '!');
         }
-      }, 330);
+      }, 320);
     });
 
-    // --- Footer Panic Reset gag ---
-    document.getElementById('panic-btn').addEventListener('click', () => {
-      document.body.classList.remove('shaking');
-      void document.body.offsetWidth;
-      document.body.classList.add('shaking');
-      setTheme('default');
-      setDemoOn(false);
-      unlock('panic', 'Спокойно, это просто сайт — ничего не сломано');
-      setTimeout(() => document.body.classList.remove('shaking'), 400);
-    });
+    // --- Real Accumulating Winter Snow (settles on buttons/cards & sweeps off on cursor!) ---
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    let flakes = [];
+    let drifts = [];
+    let ledges = [];
+    let mouse = { x: -999, y: -999, vx: 0, vy: 0 };
 
-    // --- Mini Lucky Wheel Modal ---
-    const wModal = document.getElementById('wheel-modal');
-    const wCanvas = document.getElementById('wheel-canvas');
-    const wCtx = wCanvas.getContext('2d');
-    const wRes = document.getElementById('wheel-res');
-    const wBtn = document.getElementById('wheel-spin-btn');
-    const sectors = [
-      { l: '5x', c: '#eab308', m: 'Джекпот! Удачи в настоящей программе' },
-      { l: '0x', c: '#334155', m: 'Мимо — повезёт в другой раз' },
-      { l: '2x', c: '#10b981', m: 'Удвоение! Приятно' },
-      { l: '1x', c: '#3b82f6', m: 'Вернули своё' },
-      { l: 'РКН', c: '#dc2626', m: 'Ловушка РКН! Лови тему на пару секунд', trap: true },
-      { l: '?', c: '#0ea5e9', m: 'Сюрприз: YouTube сегодня точно грузит' },
-      { l: '3x', c: '#a855f7', m: 'Крупный приз! Красиво крутишь' },
-      { l: '1.5x', c: '#06b6d4', m: 'Чуть-чуть в плюс' }
-    ];
-    let wAngle = 0, wSpin = false;
-    function drawWheel() {
-      const cx = 145, cy = 145, r = 126, step = (Math.PI * 2) / sectors.length;
-      wCtx.clearRect(0, 0, 290, 290);
-      sectors.forEach((s, i) => {
-        const a0 = wAngle + i * step;
-        wCtx.beginPath();
-        wCtx.moveTo(cx, cy);
-        wCtx.arc(cx, cy, r, a0, a0 + step);
-        wCtx.closePath();
-        wCtx.fillStyle = s.c;
-        wCtx.fill();
-        wCtx.strokeStyle = '#0f1216';
-        wCtx.lineWidth = 2;
-        wCtx.stroke();
-        wCtx.save();
-        wCtx.translate(cx, cy);
-        wCtx.rotate(a0 + step / 2);
-        wCtx.fillStyle = (s.l === '5x' || s.l === '2x') ? '#0b0e12' : '#fff';
-        wCtx.font = 'bold 14px system-ui';
-        wCtx.textAlign = 'center';
-        wCtx.fillText(s.l, r * 0.65, 5);
-        wCtx.restore();
-      });
-      wCtx.beginPath();
-      wCtx.arc(cx, cy, 20, 0, Math.PI * 2);
-      wCtx.fillStyle = '#0f1216';
-      wCtx.fill();
-      wCtx.strokeStyle = '#fbbf24';
-      wCtx.lineWidth = 3;
-      wCtx.stroke();
-      // Pointer
-      wCtx.beginPath();
-      wCtx.moveTo(cx - 10, 4);
-      wCtx.lineTo(cx + 10, 4);
-      wCtx.lineTo(cx, 26);
-      wCtx.closePath();
-      wCtx.fillStyle = '#ef4444';
-      wCtx.fill();
-      wCtx.strokeStyle = '#fff';
-      wCtx.lineWidth = 2;
-      wCtx.stroke();
+    function resizeSnow() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      refreshSnowLedges();
     }
-    drawWheel();
-    document.getElementById('open-wheel-btn').addEventListener('click', () => {
-      wModal.classList.add('open');
-      unlock('wheel', 'Открыл мини-колесо!');
+
+    function refreshSnowLedges() {
+      ledges = [];
+      const sels = '.btn, .tab-btn, .demo-card, .feat, .steps li, details, .table-wrap';
+      document.querySelectorAll(sels).forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.width >= 44 && r.height >= 18 && r.top > 56 && r.top < H - 8) {
+          ledges.push({ left: r.left + 6, right: r.right - 6, y: r.top + 1 });
+        }
+      });
+    }
+
+    function makeFlake(initial) {
+      return {
+        x: Math.random() * W,
+        y: initial ? Math.random() * H : -10 - Math.random() * 40,
+        r: 1.5 + Math.random() * 3.0,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: 0.9 + Math.random() * 1.7,
+        phase: Math.random() * Math.PI * 2,
+        a: 0.55 + Math.random() * 0.42
+      };
+    }
+
+    function seedSnowDrifts() {
+      refreshSnowLedges();
+      drifts = [];
+      for (const l of ledges) {
+        const count = Math.min(18, Math.max(3, Math.floor((l.right - l.left) / 28)));
+        for (let i = 0; i < count; i++) {
+          if (drifts.length >= 260) break;
+          drifts.push({
+            x: l.left + Math.random() * (l.right - l.left),
+            y: l.y + (Math.random() - 0.5) * 2,
+            r: 2.6 + Math.random() * 3.4,
+            a: 0.78 + Math.random() * 0.2,
+            vx: 0, vy: 0, flying: false, life: 1.0
+          });
+        }
+      }
+    }
+
+    window.addEventListener('resize', () => { resizeSnow(); drifts = []; });
+    window.addEventListener('scroll', () => {
+      // Shift settled drifts with viewport scroll so they stick to buttons!
+      drifts = [];
+      refreshSnowLedges();
+    }, { passive: true });
+    document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => setTimeout(refreshSnowLedges, 20)));
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.vx = e.clientX - mouse.x;
+      mouse.vy = e.clientY - mouse.y;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      // Sweep snow drifts away with cursor!
+      for (const d of drifts) {
+        if (d.flying) continue;
+        const dx = d.x - e.clientX;
+        const dy = d.y - e.clientY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 42) {
+          d.flying = true;
+          d.vx = (dx / (dist + 1)) * 2.5 + mouse.vx * 0.25 + (Math.random() - 0.5) * 1.4;
+          d.vy = -1.8 - Math.random() * 2.2;
+        }
+      }
     });
-    document.getElementById('wheel-close-btn').addEventListener('click', () => wModal.classList.remove('open'));
-    wModal.addEventListener('click', (e) => { if (e.target === wModal) wModal.classList.remove('open'); });
-    wBtn.addEventListener('click', () => {
-      if (wSpin) return;
-      wSpin = true;
-      wRes.textContent = 'Крутится...';
-      let vel = 0.34 + Math.random() * 0.16;
-      function stepWheel() {
-        wAngle = (wAngle + vel) % (Math.PI * 2);
-        vel *= 0.982;
-        drawWheel();
-        if (vel > 0.004) requestAnimationFrame(stepWheel);
-        else {
-          wSpin = false;
-          const step = (Math.PI * 2) / sectors.length;
-          const ptr = (-Math.PI / 2 - wAngle + Math.PI * 4) % (Math.PI * 2);
-          const idx = Math.floor(ptr / step) % sectors.length;
-          const hit = sectors[idx];
-          wRes.textContent = hit.l + ' — ' + hit.m;
-          if (hit.trap) {
-            document.body.classList.add('rkn-cursed');
-            showToast('Попался! Тема РКН на 2 секунды');
-            setTimeout(() => document.body.classList.remove('rkn-cursed'), 2000);
+
+    resizeSnow();
+    for (let i = 0; i < 88; i++) flakes.push(makeFlake(true));
+    seedSnowDrifts();
+
+    let scanTick = 0;
+    function snowLoop() {
+      scanTick++;
+      if (scanTick % 45 === 0) refreshSnowLedges();
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Draw settled & swept snowdrifts
+      for (let i = drifts.length - 1; i >= 0; i--) {
+        const d = drifts[i];
+        if (d.flying) {
+          d.x += d.vx;
+          d.y += d.vy;
+          d.vy += 0.14;
+          d.life -= 0.025;
+          if (d.life <= 0 || d.y > H + 20) {
+            drifts.splice(i, 1);
+            continue;
           }
         }
+        const alpha = d.flying ? d.a * d.life : d.a;
+        ctx.fillStyle = 'rgba(186, 230, 253, ' + (alpha * 0.28).toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.ellipse(d.x, d.y, d.r * 1.45, d.r * 0.85, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(248, 252, 255, ' + (alpha * 0.94).toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.ellipse(d.x, d.y, d.r, d.r * 0.62, 0, 0, Math.PI * 2);
+        ctx.fill();
       }
-      requestAnimationFrame(stepWheel);
-    });
 
-    // --- Bad Apple Easter Egg (Logo x5, Konami code, or typing "badapple") ---
-    const baModal = document.getElementById('ba-modal');
-    const baCanvas = document.getElementById('ba-canvas');
-    const baCtx = baCanvas.getContext('2d');
-    let baRunning = false, baRaf = null, baTags = [];
+      // Draw falling snowflakes
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += 0.025;
+        const prevY = f.y;
+        f.x += f.vx + Math.sin(f.phase) * 0.35;
+        f.y += f.vy;
 
-    function stopBadApple() {
-      baRunning = false;
-      cancelAnimationFrame(baRaf);
-      baModal.classList.remove('open');
-      baTags.forEach(t => t.el.remove());
-      baTags = [];
-    }
-    function startBadApple() {
-      if (baRunning) return;
-      baRunning = true;
-      baModal.classList.add('open');
-      unlock('badapple', 'Найдена пасхалка Bad Apple!');
-      const colors = ['#38bdf8', '#f472b6', '#facc15', '#34d399', '#a78bfa'];
-      for (let i = 0; i < 6; i++) {
-        const el = document.createElement('div');
-        el.className = 'ba-tag';
-        el.textContent = i % 2 === 0 ? 'BAD APPLE' : 'BAD APPLE!!';
-        el.style.color = colors[i % colors.length];
-        el.style.borderColor = colors[i % colors.length];
-        baModal.appendChild(el);
-        baTags.push({
-          el,
-          x: Math.random() * (window.innerWidth - 150),
-          y: Math.random() * (window.innerHeight - 60),
-          vx: (Math.random() > 0.5 ? 1 : -1) * (2.6 + Math.random() * 2.2),
-          vy: (Math.random() > 0.5 ? 1 : -1) * (2.2 + Math.random() * 1.9),
-        });
-      }
-      let t = 0;
-      const cols = 48, rows = 24;
-      function frame() {
-        if (!baRunning) return;
-        t += 0.06;
-        // Draw crisp rotating black-and-white silhouette apple using solid blocks
-        baCtx.fillStyle = '#000';
-        baCtx.fillRect(0, 0, baCanvas.width, baCanvas.height);
-        const cw = baCanvas.width / cols, ch = baCanvas.height / rows;
-        baCtx.fillStyle = (Math.sin(t * 2.2) > 0) ? '#fff' : '#0f172a';
-        if (Math.sin(t * 2.2) <= 0) {
-          baCtx.fillStyle = '#fff';
-          baCtx.fillRect(0, 0, baCanvas.width, baCanvas.height);
-          baCtx.fillStyle = '#000';
+        // Gentle cursor breeze
+        const dx = f.x - mouse.x;
+        const dy = f.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 85 && dist > 1) {
+          const push = (85 - dist) / 85;
+          f.x += (dx / dist) * push * 2.1;
+          f.y += (dy / dist) * push * 0.6;
         }
-        const wob = Math.sin(t * 1.7) * 0.14;
-        for (let y = 0; y < rows; y++) {
-          for (let x = 0; x < cols; x++) {
-            const nx = (x - cols / 2) / (cols * 0.24);
-            const ny = (y - rows / 2 - 0.5) / (rows * 0.34);
-            const rx = nx * Math.cos(wob) - ny * Math.sin(wob);
-            const ry = nx * Math.sin(wob) + ny * Math.cos(wob);
-            // Stylized apple silhouette + stem + leaf
-            const left = Math.hypot(rx + 0.35, ry * 0.92) < 0.72;
-            const right = Math.hypot(rx - 0.35, ry * 0.92) < 0.72;
-            const bite = Math.hypot(rx - 0.85, ry + 0.1) < 0.36;
-            const stem = Math.abs(rx - 0.05) < 0.09 && ry < -0.58 && ry > -1.05;
-            const leaf = Math.hypot((rx - 0.35) * 1.1, (ry + 0.85) * 1.8) < 0.34;
-            if (((left || right) && !bite) || stem || leaf) {
-              baCtx.fillRect(x * cw + 1, y * ch + 1, cw - 2, ch - 2);
+
+        // Land on button/card top ledges!
+        if (drifts.length < 300 && f.vy > 0) {
+          for (let j = 0; j < ledges.length; j++) {
+            const l = ledges[j];
+            if (f.x >= l.left && f.x <= l.right && prevY <= l.y + 2 && f.y >= l.y - 1) {
+              drifts.push({
+                x: f.x,
+                y: l.y + (Math.random() - 0.5) * 1.6,
+                r: Math.min(5.2, f.r + 1.4),
+                a: 0.88,
+                vx: 0, vy: 0, flying: false, life: 1.0
+              });
+              flakes[i] = makeFlake(false);
+              break;
             }
           }
         }
-        for (const tag of baTags) {
-          tag.x += tag.vx;
-          tag.y += tag.vy;
-          let hit = false;
-          if (tag.x <= 0) { tag.x = 0; tag.vx = Math.abs(tag.vx); hit = true; }
-          if (tag.x + 132 >= window.innerWidth) { tag.x = window.innerWidth - 132; tag.vx = -Math.abs(tag.vx); hit = true; }
-          if (tag.y <= 0) { tag.y = 0; tag.vy = Math.abs(tag.vy); hit = true; }
-          if (tag.y + 38 >= window.innerHeight) { tag.y = window.innerHeight - 38; tag.vy = -Math.abs(tag.vy); hit = true; }
-          if (hit) {
-            const c = colors[Math.floor(Math.random() * colors.length)];
-            tag.el.style.color = c;
-            tag.el.style.borderColor = c;
-          }
-          tag.el.style.left = tag.x + 'px';
-          tag.el.style.top = tag.y + 'px';
-        }
-        baRaf = requestAnimationFrame(frame);
+
+        if (f.y > H + 14) flakes[i] = makeFlake(false);
+        if (f.x < -14) f.x = W + 10;
+        if (f.x > W + 14) f.x = -10;
+
+        ctx.fillStyle = 'rgba(224, 242, 254, ' + (f.a * 0.32).toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(248, 252, 255, ' + f.a.toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 0.85, 0, Math.PI * 2);
+        ctx.fill();
       }
-      frame();
+
+      mouse.vx *= 0.8;
+      mouse.vy *= 0.8;
+      requestAnimationFrame(snowLoop);
     }
-    baModal.addEventListener('click', stopBadApple);
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { stopBadApple(); wModal.classList.remove('open'); }
-    });
-
-    // Logo x5 trigger
-    let logoClicks = 0, logoReset = null;
-    document.getElementById('logo-btn').addEventListener('click', () => {
-      logoClicks++;
-      clearTimeout(logoReset);
-      logoReset = setTimeout(() => { logoClicks = 0; }, 1600);
-      if (logoClicks >= 3 && logoClicks < 5) showToast('Ещё ' + (5 - logoClicks) + '...');
-      if (logoClicks >= 5) { logoClicks = 0; startBadApple(); }
-    });
-
-    // Type "badapple" or Konami code
-    let typed = '';
-    const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-    let kIdx = 0;
-    window.addEventListener('keydown', (e) => {
-      if (e.key.length === 1) {
-        typed = (typed + e.key.toLowerCase()).slice(-8);
-        if (typed === 'badapple') { typed = ''; startBadApple(); }
-      }
-      const need = konami[kIdx];
-      if (e.key === need || e.key.toLowerCase() === need) {
-        kIdx++;
-        if (kIdx === konami.length) { kIdx = 0; startBadApple(); }
-      } else {
-        kIdx = 0;
-      }
-    });
+    snowLoop();
   </script>
 </body>
 </html>
