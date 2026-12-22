@@ -1,32 +1,34 @@
 {
-  "version": "2.0.4",
-  "tag_name": "v2.0.4",
-  "notes": "Оптимизация автоподбора, игр и плавных 60 FPS частиц без рывков, проверка обновлений каждую минуту и вкладка со списком всех версий на сайте.",
+  "tag_name": "v2.0.5",
+  "version": "2.0.5",
+  "name": "2.0.5",
+  "html_url": "https://github.com/nikter/ObxodUltimate/releases/tag/v2.0.5",
+  "body": "Меню и иконка трея в цвет темы, честный баланс и защита монет в играх, почти мгновенная проверка обновлений и автоотключение старого автозапуска до 2.0.0.",
   "assets": [
     {
-      "name": "ObxodUltimate-2.0.4.exe",
-      "size": 36547238,
-      "url": "https://github.com/nikter/ObxodUltimate/releases/download/v2.0.4/ObxodUltimate-2.0.4.exe"
+      "name": "ObxodUltimate-2.0.5.exe",
+      "size": 36562662,
+      "browser_download_url": "https://github.com/nikter/ObxodUltimate/releases/download/v2.0.5/ObxodUltimate-2.0.5.exe"
     },
     {
-      "name": "ObxodUltimate-2.0.4-win64.zip",
-      "size": 46257540,
-      "url": "https://github.com/nikter/ObxodUltimate/releases/download/v2.0.4/ObxodUltimate-2.0.4-win64.zip"
+      "name": "ObxodUltimate-2.0.5-win64.zip",
+      "size": 46648319,
+      "browser_download_url": "https://github.com/nikter/ObxodUltimate/releases/download/v2.0.5/ObxodUltimate-2.0.5-win64.zip"
     },
     {
-      "name": "obxod-ultimate-2.0.4-1-x86_64.pkg.tar.zst",
-      "size": 11442429,
-      "url": "https://github.com/nikter/ObxodUltimate/releases/download/v2.0.4/obxod-ultimate-2.0.4-1-x86_64.pkg.tar.zst"
+      "name": "obxod-ultimate-2.0.5-1-x86_64.pkg.tar.zst",
+      "size": 11502821,
+      "browser_download_url": "https://github.com/nikter/ObxodUltimate/releases/download/v2.0.5/obxod-ultimate-2.0.5-1-x86_64.pkg.tar.zst"
     },
     {
-      "name": "obxod-ultimate_2.0.4_amd64.deb",
-      "size": 10776896,
-      "url": "https://github.com/nikter/ObxodUltimate/releases/download/v2.0.4/obxod-ultimate_2.0.4_amd64.deb"
+      "name": "obxod-ultimate_2.0.5_amd64.deb",
+      "size": 10787996,
+      "browser_download_url": "https://github.com/nikter/ObxodUltimate/releases/download/v2.0.5/obxod-ultimate_2.0.5_amd64.deb"
     },
     {
-      "name": "obxod-ultimate-2.0.4-linux-x86_64.tar.gz",
-      "size": 11806660,
-      "url": "https://github.com/nikter/ObxodUltimate/releases/download/v2.0.4/obxod-ultimate-2.0.4-linux-x86_64.tar.gz"
+      "name": "obxod-ultimate-2.0.5-linux-x86_64.tar.gz",
+      "size": 11827293,
+      "browser_download_url": "https://github.com/nikter/ObxodUltimate/releases/download/v2.0.5/obxod-ultimate-2.0.5-linux-x86_64.tar.gz"
     }
   ]
 }
