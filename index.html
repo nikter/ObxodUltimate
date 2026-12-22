@@ -3,25 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Obxod Ultimate 2.0.2 — скачать для Windows и Linux</title>
-  <meta name="description" content="Простая программа с окном для обхода блокировок YouTube, Discord, Roblox и Telegram на Windows 10/11 и Linux." />
+  <title>Obxod Ultimate 2.0.3 — скачать для Windows и Linux</title>
+  <meta name="description" content="Удобная программа с окном для обхода блокировок YouTube, Discord, Roblox и Telegram на Windows 10/11 и Linux." />
   <link rel="icon" href="assets/media/icon.png" />
   <style>
     :root {
-      --bg: #0b1220;
-      --surface: #111c2e;
-      --surface-2: #18263d;
-      --line: #263b5a;
-      --text: #eef6ff;
-      --muted: #9eb4cf;
+      --bg: #08101f;
+      --surface: rgba(16, 28, 48, 0.88);
+      --surface-2: rgba(24, 41, 68, 0.92);
+      --line: rgba(125, 211, 252, 0.18);
+      --line-strong: rgba(56, 189, 248, 0.45);
+      --text: #f0f8ff;
+      --muted: #9eb7d4;
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
       --accent-soft: rgba(56, 189, 248, 0.14);
       --accent-2: #7dd3fc;
       --green: #34d399;
       --yellow: #facc15;
-      --code-bg: #070d17;
-      --radius: 11px;
+      --code-bg: #060b14;
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; }
@@ -30,7 +31,11 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: radial-gradient(circle at 20% 0%, #14253f 0%, #0b1220 55%, #080e1a 100%) fixed;
+      background:
+        radial-gradient(ellipse 80% 50% at 18% -5%, rgba(56, 189, 248, 0.20) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 45% at 88% 8%, rgba(167, 139, 250, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 45% at 50% 100%, rgba(14, 165, 233, 0.12) 0%, transparent 65%),
+        linear-gradient(180deg, #0a1426 0%, #08101f 55%, #060c18 100%) fixed;
       color: var(--text);
       line-height: 1.6;
       font-size: 15px;
@@ -50,81 +55,101 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
     /* Top bar */
     nav {
       border-bottom: 1px solid var(--line);
-      background: rgba(11, 18, 32, 0.88);
-      backdrop-filter: blur(10px);
+      background: rgba(8, 16, 31, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 25;
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      height: 60px;
+      height: 62px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text);
-      font-size: 15px;
+      font-size: 15.5px;
+      letter-spacing: -0.01em;
     }
     .brand:hover { text-decoration: none; }
     .brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
     }
     .nav-links {
       display: flex;
       align-items: center;
       gap: 18px;
       font-size: 13.5px;
+      font-weight: 500;
     }
-    .nav-links a { color: var(--muted); }
+    .nav-links a { color: var(--muted); transition: color 0.15s ease; }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
 
     /* Hero */
     .hero {
-      padding: 50px 0 44px;
+      padding: 54px 0 48px;
       border-bottom: 1px solid var(--line);
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 32px;
       align-items: center;
     }
-    .ver-line {
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12.5px;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--accent-2);
       background: var(--accent-soft);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      padding: 3px 11px;
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 16px;
+    }
+    .pill-gift {
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.38);
     }
     h1 {
       margin: 0 0 14px;
-      font-size: 34px;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
+      font-size: 37px;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 60%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     .subtitle {
       margin: 0 0 24px;
       color: var(--muted);
       font-size: 16px;
+      max-width: 500px;
     }
     .hero-actions {
       display: flex;
@@ -136,9 +161,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 10px 18px;
-      border-radius: 8px;
+      gap: 7px;
+      padding: 11px 19px;
+      border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
       border: 1px solid var(--line);
@@ -147,50 +172,67 @@
       cursor: pointer;
       font-family: inherit;
       position: relative;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .btn:hover {
       background: var(--surface-2);
-      border-color: var(--accent-2);
+      border-color: var(--line-strong);
       text-decoration: none;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #07111f;
-      font-weight: 700;
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+      border-color: rgba(186, 230, 253, 0.5);
+      color: #061325;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.30);
     }
     .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #fff;
+      background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.42);
+      color: #04101f;
     }
-    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+    .btn-lg { padding: 13px 24px; font-size: 15px; }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
     .hero-note {
       margin-top: 14px;
       font-size: 12.5px;
       color: var(--muted);
     }
+    .quick-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .quick-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
 
     /* Interactive Demo Card */
     .demo-card {
-      background: rgba(17, 28, 46, 0.92);
-      border: 1px solid var(--line);
-      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(19, 36, 61, 0.92) 0%, rgba(11, 22, 39, 0.95) 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 14px 34px rgba(2, 8, 20, 0.45);
+      gap: 12px;
+      box-shadow: 0 18px 46px rgba(2, 8, 22, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
     .demo-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.03em;
     }
     .demo-dot {
       display: inline-block;
@@ -201,22 +243,43 @@
       margin-right: 6px;
       vertical-align: middle;
     }
-    .demo-dot.on { background: var(--green); }
-    .demo-dot.tune { background: var(--yellow); }
+    .demo-dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .demo-dot.tune { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+    }
+    .theme-pill {
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(8, 16, 30, 0.55);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .theme-pill:hover { color: var(--text); border-color: var(--line-strong); }
+    .theme-pill.active { color: #061325; background: var(--accent-2); border-color: var(--accent-2); font-weight: 700; }
 
     .reactor-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      padding: 8px 0 4px;
+      padding: 6px 0 2px;
     }
     .reactor {
-      width: 132px;
-      height: 132px;
+      width: 128px;
+      height: 128px;
       border-radius: 999px;
-      border: 3px solid var(--line);
-      background: var(--surface-2);
+      border: 3px solid var(--line-strong);
+      background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.25), rgba(15, 29, 52, 0.95));
       color: var(--text);
       display: flex;
       flex-direction: column;
@@ -226,38 +289,38 @@
       cursor: pointer;
       font-family: inherit;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 0.06em;
-      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
     .reactor:hover { transform: scale(1.04); border-color: var(--accent-2); }
     .reactor:active { transform: scale(0.95); }
     .reactor svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .reactor.on {
-      background: #0e4a38;
+      background: radial-gradient(circle at 35% 30%, #10b981, #064e3b);
       border-color: var(--green);
-      color: #d1fae5;
+      color: #ecfdf5;
       animation: pulse-green 2.2s infinite;
     }
     .reactor.tuning {
-      background: #eab308;
+      background: radial-gradient(circle at 35% 30%, #fde047, #ca8a04);
       border-color: #fde047;
       color: #0b0e12;
       animation: pulse-yellow 1s infinite;
     }
     @keyframes pulse-green {
       0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.35); }
-      50% { box-shadow: 0 0 0 12px rgba(52, 211, 153, 0); }
+      50% { box-shadow: 0 0 0 13px rgba(52, 211, 153, 0); }
     }
     @keyframes pulse-yellow {
       0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.45); }
-      50% { box-shadow: 0 0 0 12px rgba(250, 204, 21, 0); }
+      50% { box-shadow: 0 0 0 13px rgba(250, 204, 21, 0); }
     }
     .demo-stats {
       display: flex;
       width: 100%;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       padding: 0 4px;
@@ -274,43 +337,62 @@
     .demo-prog > div {
       height: 100%;
       width: 0%;
-      background: var(--yellow);
+      background: linear-gradient(90deg, #facc15, #f59e0b);
       transition: width 0.2s ease;
     }
     .demo-log {
       background: var(--code-bg);
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 9px 11px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11.5px;
+      font-size: 11.2px;
       color: #cbd5e1;
-      height: 78px;
+      height: 76px;
       overflow-y: auto;
       line-height: 1.45;
     }
 
     /* Sections */
     section {
-      padding: 46px 0;
+      padding: 48px 0;
       border-bottom: 1px solid var(--line);
     }
     h2 {
       margin: 0 0 8px;
-      font-size: 24px;
-      letter-spacing: -0.015em;
+      font-size: 25px;
+      letter-spacing: -0.018em;
     }
     .sec-lead {
       margin: 0 0 22px;
       color: var(--muted);
     }
 
+    /* Highlights strip */
+    .new-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .new-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .new-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+    .new-card .icon { font-size: 22px; margin-bottom: 8px; display: block; }
+    .new-card h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .new-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
     /* Comparison table */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: rgba(17, 28, 46, 0.9);
+      background: var(--surface);
     }
     table {
       width: 100%;
@@ -319,7 +401,7 @@
     }
     th, td {
       text-align: left;
-      padding: 12px 14px;
+      padding: 12px 15px;
       border-bottom: 1px solid var(--line);
       font-size: 14px;
       vertical-align: top;
@@ -327,14 +409,14 @@
     tr:last-child td { border-bottom: none; }
     th {
       background: var(--surface-2);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 13.5px;
       color: var(--muted);
     }
     th.ours { color: var(--text); }
-    td.label { font-weight: 600; width: 28%; }
+    td.label { font-weight: 600; width: 26%; }
     td.old { color: var(--muted); width: 34%; }
-    td.ours { width: 38%; }
+    td.ours { width: 40%; }
 
     /* Features */
     .features {
@@ -343,17 +425,17 @@
       gap: 14px;
     }
     .feat {
-      background: rgba(17, 28, 46, 0.9);
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .feat:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+    .feat:hover { border-color: var(--line-strong); transform: translateY(-2px); }
     .feat h3 { margin: 0 0 6px; font-size: 15.5px; }
     .feat p { margin: 0; font-size: 14px; color: var(--muted); }
 
-    /* Install tabs */
+    /* Install */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -361,8 +443,8 @@
       margin-bottom: 14px;
     }
     .tab-btn {
-      padding: 8px 14px;
-      border-radius: 7px;
+      padding: 9px 15px;
+      border-radius: 9px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--muted);
@@ -370,30 +452,46 @@
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
+      transition: all 0.14s ease;
     }
-    .tab-btn:hover { color: var(--text); border-color: var(--accent-2); }
+    .tab-btn:hover { color: var(--text); border-color: var(--line-strong); }
     .tab-btn.active {
       background: var(--surface-2);
       border-color: var(--accent);
       color: var(--text);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
     }
     .tab-panel {
       display: none;
-      background: rgba(17, 28, 46, 0.92);
-      border: 1px solid var(--line);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 24px;
     }
     .tab-panel.active { display: block; }
     .tab-panel p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
     .tab-panel ol { margin: 0; padding-left: 20px; font-size: 14.5px; }
-    .tab-panel li { margin-bottom: 6px; }
+    .tab-panel li { margin-bottom: 7px; }
+    .win-dl-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(6, 19, 37, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .win-dl-title { font-weight: 800; font-size: 15.5px; color: var(--text); }
+    .win-dl-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
     .code-box {
       position: relative;
       background: var(--code-bg);
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 14px 96px 14px 14px;
+      border-radius: 9px;
+      padding: 14px 104px 14px 14px;
       margin: 12px 0;
       overflow-x: auto;
     }
@@ -408,18 +506,18 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       font-size: 12px;
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--line);
       border-radius: 6px;
       cursor: pointer;
       font-family: inherit;
     }
-    .copy-btn:hover { background: var(--surface-2); }
+    .copy-btn:hover { border-color: var(--line-strong); }
     .copy-btn.ok { border-color: var(--green); color: var(--green); }
-    .dl-link { display: inline-block; margin-top: 6px; font-size: 13.5px; font-weight: 600; }
+    .dl-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13.5px; font-weight: 700; }
 
     /* Steps */
     .steps {
@@ -433,7 +531,7 @@
       display: flex;
       gap: 14px;
       align-items: flex-start;
-      background: rgba(17, 28, 46, 0.9);
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 14px 16px;
@@ -450,19 +548,19 @@
       align-items: center;
       justify-content: center;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent-2);
     }
 
     /* FAQ */
     details {
-      background: rgba(17, 28, 46, 0.9);
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 15px 17px;
       margin-bottom: 10px;
     }
-    summary { cursor: pointer; font-weight: 600; font-size: 14.5px; list-style: none; }
+    summary { cursor: pointer; font-weight: 700; font-size: 14.5px; list-style: none; }
     summary::-webkit-details-marker { display: none; }
     summary::before { content: "+ "; color: var(--accent-2); font-weight: 800; }
     details[open] summary::before { content: "− "; }
@@ -470,7 +568,7 @@
 
     /* Footer */
     footer {
-      padding: 26px 0 42px;
+      padding: 28px 0 44px;
       color: var(--muted);
       font-size: 13px;
       display: flex;
@@ -480,11 +578,12 @@
       gap: 10px;
     }
 
-    @media (max-width: 780px) {
-      .hero { grid-template-columns: 1fr; padding: 32px 0; }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 34px 0; }
+      .new-grid { grid-template-columns: 1fr; }
       .features { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-      h1 { font-size: 28px; }
+      h1 { font-size: 29px; }
     }
   </style>
 </head>
@@ -498,9 +597,10 @@
         <span>Obxod Ultimate</span>
       </a>
       <div class="nav-links">
+        <a href="#whats-new">Новое</a>
         <a href="#compare">Отличия</a>
-        <a href="#features">Что внутри</a>
-        <a href="#install">Установка</a>
+        <a href="#features">Возможности</a>
+        <a href="#install">Скачать</a>
         <a href="#faq">Вопросы</a>
         <a href="https://github.com/nikter/ObxodUltimate">GitHub</a>
       </div>
@@ -511,24 +611,37 @@
 
     <header class="hero">
       <div>
-        <div class="ver-line">Версия 2.0.2 · Windows 10/11 и Linux</div>
-        <h1>Обход блокировок с обычным окном вместо консоли и батников</h1>
+        <div class="badges-row">
+          <span class="pill">Версия 2.0.3 · Windows &amp; Linux</span>
+          <span class="pill pill-gift">❄️ Зимняя тема бесплатно</span>
+        </div>
+        <h1>Обход блокировок с удобным окном вместо консоли</h1>
         <p class="subtitle">
-          Программа для YouTube, Discord, Roblox, X и Telegram. Сама подбирает рабочую стратегию,
-          живёт в трее, обновляется с GitHub и не требует каждый раз копаться в файлах.
+          Для YouTube, Discord, Roblox, X и Telegram. Сам подбирает стратегию, тихо обновляется в фоне,
+          живёт в трее и не требует каждый раз копаться в файлах.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#install">Скачать v2.0.2</a>
-          <a class="btn" href="https://github.com/nikter/ObxodUltimate/releases/latest">Все файлы релиза</a>
-          <a class="btn" href="https://github.com/nikter/ObxodUltimate">GitHub</a>
+          <a class="btn btn-primary btn-lg" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/ObxodUltimate-2.0.3.exe">Скачать для Windows (.exe)</a>
+          <a class="btn" href="#install">Linux и другие версии</a>
         </div>
-        <div class="hero-note">Бесплатно · без регистрации · снег на кнопках можно сметать курсором</div>
+        <div class="quick-meta">
+          <span>✓ Один .exe без архивов</span>
+          <span>✓ В поиске Windows</span>
+          <span>✓ Снег сметается курсором</span>
+        </div>
       </div>
 
-      <div class="demo-card" aria-label="Интерактивный макет окна">
+      <div class="demo-card" id="demo-card" aria-label="Интерактивный макет окна">
         <div class="demo-head">
-          <span><span class="demo-dot" id="demo-dot"></span><span id="demo-state-txt">ДЕМО · МОЖНО НАЖИМАТЬ</span></span>
+          <span><span class="demo-dot" id="demo-dot"></span><span id="demo-state-txt">ЖИВОЕ ДЕМО</span></span>
           <span id="demo-strat">ALT 11</span>
+        </div>
+        <div class="theme-pills" role="group" aria-label="Быстрый просмотр тем">
+          <button class="theme-pill active" type="button" data-theme="winter">❄️ Зима</button>
+          <button class="theme-pill" type="button" data-theme="sakura">Сакура</button>
+          <button class="theme-pill" type="button" data-theme="emerald">Изумруд</button>
+          <button class="theme-pill" type="button" data-theme="gold">Золото</button>
+          <button class="theme-pill" type="button" data-theme="indigo">Индиго</button>
         </div>
         <div class="reactor-wrap">
           <button class="reactor" id="demo-reactor" type="button">
@@ -545,13 +658,35 @@
           <button class="btn btn-sm" id="demo-tune-btn" type="button">Автоподбор</button>
           <button class="btn btn-sm" id="demo-tg-btn" type="button">Telegram: выкл</button>
         </div>
-        <div class="demo-log" id="demo-log">Нажми большую кнопку или «Автоподбор» — это живое демо прямо на сайте.</div>
+        <div class="demo-log" id="demo-log">Нажми большую кнопку, «Автоподбор» или переключи тему сверху.</div>
       </div>
     </header>
 
+    <section id="whats-new">
+      <h2>Что нового в 2.0.3</h2>
+      <p class="sec-lead">Большое обновление системы обновлений, установки и оформления.</p>
+      <div class="new-grid">
+        <div class="new-card">
+          <span class="icon">🔄</span>
+          <h3>Умные обновления в фоне</h3>
+          <p>Новая версия скачивается сама, не выключая обход. Появится уведомление и кнопка «Перезапустить» — или обновится само через 5 минут бездействия.</p>
+        </div>
+        <div class="new-card">
+          <span class="icon">⚡</span>
+          <h3>Установка в один клик</h3>
+          <p>Один Windows-файл сам тихо ставит программу, создаёт ярлык на рабочем столе и в Поиске Windows, открывает окно и удаляет себя.</p>
+        </div>
+        <div class="new-card">
+          <span class="icon">❄️</span>
+          <h3>Зима бесплатно + живые темы</h3>
+          <p>К Новому году тема «Зимний Снегопад» стала бесплатной. Снежинки-кристаллы и все 24 темы получили новые эффекты с реакцией на курсор.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="compare">
       <h2>Чем отличается от обычного zapret</h2>
-      <p class="sec-lead">Под капотом та же проверенная основа, просто пользоваться в разы удобнее.</p>
+      <p class="sec-lead">Под капотом та же проверенная основа, просто пользоваться намного удобнее.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -585,7 +720,7 @@
             <tr>
               <td class="label">Обновления</td>
               <td class="old">Качать новый архив и заменять файлы вручную</td>
-              <td class="ours">Кнопки «Обновить стратегии» и «Проверить обновления» внутри</td>
+              <td class="ours">Сам качает в фоне, присылает уведомление и быстро обновляется</td>
             </tr>
             <tr>
               <td class="label">Конфликты</td>
@@ -604,15 +739,15 @@
 
     <section id="features">
       <h2>Что ещё есть внутри</h2>
-      <p class="sec-lead">Полезное на каждый день — и зимняя атмосфера прямо в программе.</p>
+      <p class="sec-lead">Всё нужное на каждый день — и приятная зимняя атмосфера прямо в окне.</p>
       <div class="features">
         <div class="feat">
           <h3>Автоподбор с памятью</h3>
-          <p>Проверяет YouTube, Discord, Roblox, X и Steam, запоминает результат для вашей сети. Если отойти от ПК на 3 минуты, может сам перепроверить лучшую стратегию (не чаще раза в 2 часа).</p>
+          <p>Проверяет YouTube, Discord, Roblox, X и Steam, запоминает лучшую стратегию для вашей сети и не тормозит при переключении.</p>
         </div>
         <div class="feat">
           <h3>Telegram без лишних программ</h3>
-          <p>Во вкладке «Инструменты → Telegram Proxy» можно сразу включить прокси и в один клик подключить его в Telegram. Есть автозапуск вместе с программой.</p>
+          <p>Во вкладке «Инструменты → Telegram Proxy» можно сразу включить прокси и в один клик подключить его в Telegram.</p>
         </div>
         <div class="feat">
           <h3>Картинки в Roblox</h3>
@@ -620,22 +755,22 @@
         </div>
         <div class="feat">
           <h3>Удобный трей и два языка</h3>
-          <p>Сворачивается в системный трей, цвет меню подстраивается под вашу тему. Русский и английский языки переключаются сразу без перезапуска.</p>
+          <p>Сворачивается в системный трей, меню подстраивается под вашу тему. Русский и английский языки переключаются без перезапуска.</p>
         </div>
         <div class="feat">
-          <h3>Темы оформления и снег</h3>
-          <p>24 темы оформления — от спокойных тёмных до зимней со снегом, который падает на кнопки и сметается курсором. Плюс конструктор своей темы.</p>
+          <h3>24 темы с живыми эффектами</h3>
+          <p>Зимний снегопад (бесплатно!), лепестки сакуры на кнопках, золотая пыльца, лопающиеся пузыри, молнии, созвездия и конструктор своей темы.</p>
         </div>
         <div class="feat">
           <h3>7 мини-игр и статус в Discord</h3>
-          <p>Когда скучно, можно покрутить Колесо, поиграть в Арканоид, Змейку, Раннер, 21 Очко или Сапёра. Все игры работают без интернета.</p>
+          <p>Колесо, Bird, Арканоид, Змейка, Раннер, 21 Очко и Сапёр — работают без интернета и открывают монеты для тем.</p>
         </div>
       </div>
     </section>
 
     <section id="install">
-      <h2>Установка</h2>
-      <p class="sec-lead">По умолчанию выбрана версия для Windows — это один .exe файл без лишних архивов.</p>
+      <h2>Скачать и установить</h2>
+      <p class="sec-lead">Для Windows нужен всего один .exe файл — всё остальное он сделает сам.</p>
 
       <div class="tabs" role="tablist">
         <button class="tab-btn active" type="button" data-tab="win">Windows 10 / 11</button>
@@ -645,19 +780,26 @@
       </div>
 
       <div class="tab-panel active" id="tab-win">
-        <p>Для Windows нужен только один <strong>.exe</strong> файл — архивы качать и распаковывать вручную не требуется:</p>
-        <p style="margin:0 0 14px"><a class="btn btn-primary" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.2/ObxodUltimate-2.0.2.exe">Скачать ObxodUltimate-2.0.2.exe (35 МБ)</a></p>
+        <div class="win-dl-box">
+          <div>
+            <div class="win-dl-title">ObxodUltimate-2.0.3.exe</div>
+            <div class="win-dl-sub">Windows 10 и 11 (64-bit) · Один файл · Тихая установка и автообновление</div>
+          </div>
+          <a class="btn btn-primary btn-lg" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/ObxodUltimate-2.0.3.exe">Скачать .exe</a>
+        </div>
         <ol>
-          <li>Скачайте <code>ObxodUltimate-2.0.2.exe</code> и запустите его.</li>
-          <li>Без лишних окон установки он сам всё подготовит в <code>C:\ObxodUltimate</code>, создаст ярлык на рабочем столе и <strong>сразу откроет программу</strong>.</li>
+          <li>Скачайте и запустите <code>ObxodUltimate-2.0.3.exe</code>.</li>
+          <li>Без лишних окон он тихо установит программу, добавит ярлык на рабочий стол и в <strong>Поиск Windows</strong> («Obxod Ultimate»).</li>
+          <li>Окно откроется само, а скачанный файл после запуска аккуратно удалится.</li>
         </ol>
+        <p style="margin:12px 0 0; font-size:12.5px">Нужен обычный архив? <a href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/ObxodUltimate-2.0.3-win64.zip">Скачать ObxodUltimate-2.0.3-win64.zip</a></p>
       </div>
 
       <div class="tab-panel" id="tab-arch">
         <p>Скачайте пакет для Arch / CachyOS и установите через <code>pacman</code>:</p>
-        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.2/obxod-ultimate-2.0.2-1-x86_64.pkg.tar.zst">Скачать obxod-ultimate-2.0.2-1-x86_64.pkg.tar.zst (11 МБ)</a>
+        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/obxod-ultimate-2.0.3-1-x86_64.pkg.tar.zst">Скачать obxod-ultimate-2.0.3-1-x86_64.pkg.tar.zst</a>
         <div class="code-box">
-          <pre id="cmd-arch">sudo pacman -U obxod-ultimate-2.0.2-1-x86_64.pkg.tar.zst
+          <pre id="cmd-arch">sudo pacman -U obxod-ultimate-2.0.3-1-x86_64.pkg.tar.zst
 sudo systemctl enable --now obxod-helper.service</pre>
           <button class="copy-btn" type="button" data-copy="cmd-arch">Копировать</button>
         </div>
@@ -666,9 +808,9 @@ sudo systemctl enable --now obxod-helper.service</pre>
 
       <div class="tab-panel" id="tab-deb">
         <p>Скачайте пакет для Debian, Ubuntu или Linux Mint и установите в терминале:</p>
-        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.2/obxod-ultimate_2.0.2_amd64.deb">Скачать obxod-ultimate_2.0.2_amd64.deb (11 МБ)</a>
+        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/obxod-ultimate_2.0.3_amd64.deb">Скачать obxod-ultimate_2.0.3_amd64.deb</a>
         <div class="code-box">
-          <pre id="cmd-deb">sudo dpkg -i obxod-ultimate_2.0.2_amd64.deb
+          <pre id="cmd-deb">sudo dpkg -i obxod-ultimate_2.0.3_amd64.deb
 sudo apt -f install
 sudo systemctl enable --now obxod-helper.service</pre>
           <button class="copy-btn" type="button" data-copy="cmd-deb">Копировать</button>
@@ -678,9 +820,9 @@ sudo systemctl enable --now obxod-helper.service</pre>
 
       <div class="tab-panel" id="tab-tar">
         <p>Архив для других дистрибутивов Linux (x86_64):</p>
-        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.2/obxod-ultimate-2.0.2-linux-x86_64.tar.gz">Скачать obxod-ultimate-2.0.2-linux-x86_64.tar.gz (12 МБ)</a>
+        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/obxod-ultimate-2.0.3-linux-x86_64.tar.gz">Скачать obxod-ultimate-2.0.3-linux-x86_64.tar.gz</a>
         <div class="code-box">
-          <pre id="cmd-tar">sudo tar -xzf obxod-ultimate-2.0.2-linux-x86_64.tar.gz -C /
+          <pre id="cmd-tar">sudo tar -xzf obxod-ultimate-2.0.3-linux-x86_64.tar.gz -C /
 sudo systemctl daemon-reload
 sudo systemctl enable --now obxod-helper.service</pre>
           <button class="copy-btn" type="button" data-copy="cmd-tar">Копировать</button>
@@ -704,35 +846,40 @@ sudo systemctl enable --now obxod-helper.service</pre>
       <h2>Частые вопросы</h2>
 
       <details>
+        <summary>Как работает фоновое автообновление?</summary>
+        <p>Когда выходит новая версия, Obxod Ultimate сам скачивает её в фоне, не отключая обход. Покупки и мини-игры временно ставятся на паузу. После загрузки придёт уведомление и появится кнопка <strong>Перезапустить</strong> сверху окна — а если отойти от ПК на 5 минут, программа сама перезапустится и обновится.</p>
+      </details>
+
+      <details>
+        <summary>Куда ставится Windows-файл и как найти программу потом?</summary>
+        <p>При запуске <code>.exe</code> программа тихо распаковывается в системную папку пользователя, создаёт ярлык на рабочем столе и в меню Пуск (легко находится в Поиске Windows по слову «Obxod Ultimate»), сразу открывается и удаляет скачанный файл.</p>
+      </details>
+
+      <details>
         <summary>Нужно ли закрывать старый zapret или TgWsProxy?</summary>
         <p>Да, они могут мешать друг другу. При запуске Obxod Ultimate сам проверит, не включены ли другие программы обхода или прокси для Telegram, и предложит закрыть их и убрать из автозапуска.</p>
       </details>
 
       <details>
-        <summary>Что делать, если после включения обхода пропал интернет или сайты глючат?</summary>
-        <p>Нажмите <strong>Аварийный сброс</strong> в правом нижнем углу окна. Программа остановит обход и вернёт сетевые правила в исходное состояние. После этого попробуйте запустить автоподбор заново.</p>
-      </details>
-
-      <details>
-        <summary>Как обновлять программу и стратегии?</summary>
-        <p>В <strong>Настройках</strong> есть кнопка <strong>Проверить обновления</strong> — если вышла новая версия, программа сама скачает и установит её. Стратегии обновляются отдельно одной кнопкой во вкладке «Стратегии».</p>
+        <summary>Что делать, если пропал интернет или сайты глючат?</summary>
+        <p>Нажмите <strong>Аварийный сброс</strong> в правом нижнем углу окна. Программа остановит обход и вернёт сетевые правила в исходное состояние.</p>
       </details>
 
       <details>
         <summary>Сохранятся ли мои темы и монеты при обновлении?</summary>
-        <p>При переходе со старых версий (до 2.0) прогресс сбрасывается один раз. Со всех следующих обновлений (2.0.0 и выше) монеты и темы сохраняются полностью.</p>
+        <p>Да! Со всех обновлений 2.0.0 и выше монеты, рекорды и купленные темы сохраняются полностью.</p>
       </details>
     </section>
 
     <footer>
-      <span>Obxod Ultimate 2.0.2 · автор: <a href="https://github.com/nikter">nikter</a></span>
+      <span>Obxod Ultimate 2.0.3 · автор: <a href="https://github.com/nikter">nikter</a></span>
       <span>На базе <a href="https://github.com/bol-van/zapret2">bol-van/zapret2</a> и <a href="https://github.com/Flowseal/zapret-discord-youtube">Flowseal</a></span>
     </footer>
 
   </main>
 
   <script>
-    // --- Install tabs (Windows is always default first) ---
+    // --- Install tabs (Windows default first) ---
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
     tabBtns.forEach(btn => {
@@ -757,6 +904,26 @@ sudo systemctl enable --now obxod-helper.service</pre>
         } catch {
           btn.textContent = 'Ошибка';
         }
+      });
+    });
+
+    // --- Demo card theme switcher ---
+    const demoCard = document.getElementById('demo-card');
+    const demoThemes = {
+      winter:  { bg: 'linear-gradient(180deg, rgba(19,36,61,0.92), rgba(11,22,39,0.95))', border: 'rgba(125,211,252,0.55)', msg: 'Тема «Зимний Снегопад» — бесплатно к Новому году!' },
+      sakura:  { bg: 'linear-gradient(180deg, rgba(66,29,70,0.92), rgba(30,13,31,0.95))', border: 'rgba(244,114,182,0.6)', msg: 'Тема «Цветущая Сакура» — лепестки ложатся на кнопки!' },
+      emerald: { bg: 'linear-gradient(180deg, rgba(11,36,24,0.92), rgba(4,18,12,0.95))', border: 'rgba(52,211,153,0.55)', msg: 'Тема «Изумрудный Код» — дождь символов с искрами!' },
+      gold:    { bg: 'linear-gradient(180deg, rgba(48,36,10,0.92), rgba(20,14,4,0.95))', border: 'rgba(250,204,21,0.6)', msg: 'Тема «Царское Золото» — золотая пыльца на кнопках!' },
+      indigo:  { bg: 'linear-gradient(180deg, rgba(22,30,52,0.92), rgba(10,14,26,0.95))', border: 'rgba(99,102,241,0.6)', msg: 'Тема «Индиго» — созвездия тянутся к курсору!' }
+    };
+    document.querySelectorAll('.theme-pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('.theme-pill').forEach(x => x.classList.toggle('active', x === p));
+        const th = demoThemes[p.dataset.theme];
+        if (!th) return;
+        demoCard.style.background = th.bg;
+        demoCard.style.borderColor = th.border;
+        addLog(th.msg);
       });
     });
 
@@ -789,12 +956,12 @@ sudo systemctl enable --now obxod-helper.service</pre>
       reactor.classList.toggle('on', on);
       dDot.className = 'demo-dot' + (on ? ' on' : '');
       rLbl.textContent = on ? 'АКТИВНО' : 'ОТКЛЮЧЕНО';
-      dState.textContent = on ? 'ДЕМО · РАБОТАЕТ' : 'ДЕМО · ВЫКЛЮЧЕНО';
+      dState.textContent = on ? 'ДЕМО · РАБОТАЕТ' : 'ЖИВОЕ ДЕМО';
       clearInterval(demoTimer);
       if (on) {
         demoSecs = 0;
         dUp.textContent = '00:00:00';
-        dPing.textContent = 'Пинг: ' + (48 + Math.floor(Math.random() * 52)) + ' мс';
+        dPing.textContent = 'Пинг: ' + (42 + Math.floor(Math.random() * 48)) + ' мс';
         demoTimer = setInterval(() => { demoSecs++; dUp.textContent = fmtTime(demoSecs); }, 1000);
         addLog('Обход включён — всё работает без консоли.');
       } else {
@@ -819,10 +986,10 @@ sudo systemctl enable --now obxod-helper.service</pre>
       reactor.classList.add('tuning');
       dDot.className = 'demo-dot tune';
       rLbl.textContent = 'АВТОПОДБОР';
-      dState.textContent = 'ДЕМО · ИЩУ ЛУЧШЕЕ';
+      dState.textContent = 'ИЩУ ЛУЧШЕЕ';
       dProg.style.display = 'block';
       dBar.style.width = '0%';
-      const checks = [['YouTube', '18%'], ['Discord RTC', '40%'], ['Roblox CDN', '64%'], ['X / Twitter', '84%'], ['Telegram WS', '100%']];
+      const checks = [['YouTube', '20%'], ['Discord RTC', '42%'], ['Roblox CDN', '66%'], ['X / Twitter', '86%'], ['Telegram', '100%']];
       let i = 0;
       const iv = setInterval(() => {
         if (i < checks.length) {
@@ -840,16 +1007,14 @@ sudo systemctl enable --now obxod-helper.service</pre>
           setTimeout(() => { dProg.style.display = 'none'; }, 500);
           setDemoOn(true);
         }
-      }, 320);
+      }, 280);
     });
 
-    // --- Real Accumulating Winter Snow (settles on buttons/cards & sweeps off on cursor!) ---
+    // --- 3-layer Accumulating Winter Snow with 6-point crystals ---
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
-    let W = 0, H = 0;
-    let flakes = [];
-    let drifts = [];
-    let ledges = [];
+    let W = 0, H = 0, windTime = 0;
+    let flakes = [], drifts = [], ledges = [];
     let mouse = { x: -999, y: -999, vx: 0, vy: 0 };
 
     function resizeSnow() {
@@ -860,24 +1025,29 @@ sudo systemctl enable --now obxod-helper.service</pre>
 
     function refreshSnowLedges() {
       ledges = [];
-      const sels = '.btn, .tab-btn, .demo-card, .feat, .steps li, details, .table-wrap';
+      const sels = '.btn, .tab-btn, .demo-card, .new-card, .feat, .steps li, details, .table-wrap, .win-dl-box';
       document.querySelectorAll(sels).forEach(el => {
         const r = el.getBoundingClientRect();
-        if (r.width >= 44 && r.height >= 18 && r.top > 56 && r.top < H - 8) {
+        if (r.width >= 44 && r.height >= 18 && r.top > 60 && r.top < H - 8) {
           ledges.push({ left: r.left + 6, right: r.right - 6, y: r.top + 1 });
         }
       });
     }
 
     function makeFlake(initial) {
+      const lr = Math.random();
+      const layer = lr < 0.4 ? 0 : (lr < 0.8 ? 1 : 2);
       return {
         x: Math.random() * W,
-        y: initial ? Math.random() * H : -10 - Math.random() * 40,
-        r: 1.5 + Math.random() * 3.0,
-        vx: (Math.random() - 0.5) * 0.65,
-        vy: 0.9 + Math.random() * 1.7,
+        y: initial ? Math.random() * H : -12 - Math.random() * 40,
+        r: layer === 0 ? (1.4 + Math.random() * 1.4) : (layer === 1 ? (2.2 + Math.random() * 1.8) : (4.2 + Math.random() * 2.2)),
+        vx: (Math.random() - 0.5) * (0.4 + layer * 0.2),
+        vy: (layer === 0 ? 0.55 : (layer === 1 ? 1.1 : 1.7)) + Math.random() * 0.65,
         phase: Math.random() * Math.PI * 2,
-        a: 0.55 + Math.random() * 0.42
+        rot: Math.random() * Math.PI,
+        rotSpd: (Math.random() - 0.5) * 0.025,
+        layer,
+        a: layer === 0 ? (0.30 + Math.random() * 0.25) : (layer === 1 ? (0.55 + Math.random() * 0.30) : (0.78 + Math.random() * 0.20))
       };
     }
 
@@ -885,13 +1055,13 @@ sudo systemctl enable --now obxod-helper.service</pre>
       refreshSnowLedges();
       drifts = [];
       for (const l of ledges) {
-        const count = Math.min(18, Math.max(3, Math.floor((l.right - l.left) / 28)));
+        const count = Math.min(20, Math.max(3, Math.floor((l.right - l.left) / 24)));
         for (let i = 0; i < count; i++) {
-          if (drifts.length >= 260) break;
+          if (drifts.length >= 280) break;
           drifts.push({
             x: l.left + Math.random() * (l.right - l.left),
             y: l.y + (Math.random() - 0.5) * 2,
-            r: 2.6 + Math.random() * 3.4,
+            r: 2.8 + Math.random() * 3.6,
             a: 0.78 + Math.random() * 0.2,
             vx: 0, vy: 0, flying: false, life: 1.0
           });
@@ -899,12 +1069,27 @@ sudo systemctl enable --now obxod-helper.service</pre>
       }
     }
 
+    function drawCrystal(x, y, r, rot, a) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.strokeStyle = 'rgba(240, 249, 255, ' + a.toFixed(2) + ')';
+      ctx.lineWidth = 1.1;
+      ctx.lineCap = 'round';
+      for (let k = 0; k < 3; k++) {
+        const ang = k * Math.PI / 3;
+        const dx = Math.cos(ang) * r;
+        const dy = Math.sin(ang) * r;
+        ctx.beginPath();
+        ctx.moveTo(-dx, -dy);
+        ctx.lineTo(dx, dy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     window.addEventListener('resize', () => { resizeSnow(); drifts = []; });
-    window.addEventListener('scroll', () => {
-      // Shift settled drifts with viewport scroll so they stick to buttons!
-      drifts = [];
-      refreshSnowLedges();
-    }, { passive: true });
+    window.addEventListener('scroll', () => { drifts = []; refreshSnowLedges(); }, { passive: true });
     document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => setTimeout(refreshSnowLedges, 20)));
 
     window.addEventListener('mousemove', (e) => {
@@ -912,32 +1097,31 @@ sudo systemctl enable --now obxod-helper.service</pre>
       mouse.vy = e.clientY - mouse.y;
       mouse.x = e.clientX;
       mouse.y = e.clientY;
-      // Sweep snow drifts away with cursor!
       for (const d of drifts) {
         if (d.flying) continue;
         const dx = d.x - e.clientX;
         const dy = d.y - e.clientY;
         const dist = Math.hypot(dx, dy);
-        if (dist < 42) {
+        if (dist < 46) {
           d.flying = true;
-          d.vx = (dx / (dist + 1)) * 2.5 + mouse.vx * 0.25 + (Math.random() - 0.5) * 1.4;
-          d.vy = -1.8 - Math.random() * 2.2;
+          d.vx = (dx / (dist + 1)) * 2.6 + mouse.vx * 0.25 + (Math.random() - 0.5) * 1.6;
+          d.vy = -1.9 - Math.random() * 2.4;
         }
       }
     });
 
     resizeSnow();
-    for (let i = 0; i < 88; i++) flakes.push(makeFlake(true));
+    for (let i = 0; i < 110; i++) flakes.push(makeFlake(true));
     seedSnowDrifts();
 
     let scanTick = 0;
     function snowLoop() {
       scanTick++;
+      windTime += 0.015;
+      const wind = Math.sin(windTime) * 0.42;
       if (scanTick % 45 === 0) refreshSnowLedges();
-
       ctx.clearRect(0, 0, W, H);
 
-      // Draw settled & swept snowdrifts
       for (let i = drifts.length - 1; i >= 0; i--) {
         const d = drifts[i];
         if (d.flying) {
@@ -945,15 +1129,12 @@ sudo systemctl enable --now obxod-helper.service</pre>
           d.y += d.vy;
           d.vy += 0.14;
           d.life -= 0.025;
-          if (d.life <= 0 || d.y > H + 20) {
-            drifts.splice(i, 1);
-            continue;
-          }
+          if (d.life <= 0 || d.y > H + 20) { drifts.splice(i, 1); continue; }
         }
         const alpha = d.flying ? d.a * d.life : d.a;
         ctx.fillStyle = 'rgba(186, 230, 253, ' + (alpha * 0.28).toFixed(2) + ')';
         ctx.beginPath();
-        ctx.ellipse(d.x, d.y, d.r * 1.45, d.r * 0.85, 0, 0, Math.PI * 2);
+        ctx.ellipse(d.x, d.y + 0.7, d.r * 1.48, d.r * 0.86, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = 'rgba(248, 252, 255, ' + (alpha * 0.94).toFixed(2) + ')';
         ctx.beginPath();
@@ -961,35 +1142,31 @@ sudo systemctl enable --now obxod-helper.service</pre>
         ctx.fill();
       }
 
-      // Draw falling snowflakes
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         f.phase += 0.025;
+        f.rot += f.rotSpd;
         const prevY = f.y;
-        f.x += f.vx + Math.sin(f.phase) * 0.35;
+        f.x += f.vx + wind + Math.sin(f.phase) * 0.35;
         f.y += f.vy;
 
-        // Gentle cursor breeze
         const dx = f.x - mouse.x;
         const dy = f.y - mouse.y;
         const dist = Math.hypot(dx, dy);
-        if (dist < 85 && dist > 1) {
-          const push = (85 - dist) / 85;
-          f.x += (dx / dist) * push * 2.1;
+        if (dist < 90 && dist > 1) {
+          const push = (90 - dist) / 90;
+          f.x += (dx / dist) * push * 2.2;
           f.y += (dy / dist) * push * 0.6;
         }
 
-        // Land on button/card top ledges!
-        if (drifts.length < 300 && f.vy > 0) {
+        if (f.layer > 0 && drifts.length < 320 && f.vy > 0) {
           for (let j = 0; j < ledges.length; j++) {
             const l = ledges[j];
             if (f.x >= l.left && f.x <= l.right && prevY <= l.y + 2 && f.y >= l.y - 1) {
               drifts.push({
-                x: f.x,
-                y: l.y + (Math.random() - 0.5) * 1.6,
-                r: Math.min(5.2, f.r + 1.4),
-                a: 0.88,
-                vx: 0, vy: 0, flying: false, life: 1.0
+                x: f.x, y: l.y + (Math.random() - 0.5) * 1.6,
+                r: Math.min(5.6, f.r * 0.85 + 1.4),
+                a: 0.88, vx: 0, vy: 0, flying: false, life: 1.0
               });
               flakes[i] = makeFlake(false);
               break;
@@ -997,18 +1174,22 @@ sudo systemctl enable --now obxod-helper.service</pre>
           }
         }
 
-        if (f.y > H + 14) flakes[i] = makeFlake(false);
-        if (f.x < -14) f.x = W + 10;
-        if (f.x > W + 14) f.x = -10;
+        if (f.y > H + 16) flakes[i] = makeFlake(false);
+        if (f.x < -16) f.x = W + 12;
+        if (f.x > W + 16) f.x = -12;
 
-        ctx.fillStyle = 'rgba(224, 242, 254, ' + (f.a * 0.32).toFixed(2) + ')';
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r * 1.6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = 'rgba(248, 252, 255, ' + f.a.toFixed(2) + ')';
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r * 0.85, 0, Math.PI * 2);
-        ctx.fill();
+        if (f.layer === 2) {
+          drawCrystal(f.x, f.y, f.r, f.rot, f.a);
+        } else {
+          ctx.fillStyle = 'rgba(224, 242, 254, ' + (f.a * 0.30).toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 1.55, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(248, 252, 255, ' + f.a.toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 0.82, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       mouse.vx *= 0.8;
