@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Obxod Ultimate 2.0 — скачать для Linux и Windows</title>
+  <title>Obxod Ultimate 2.0.2 — скачать для Linux и Windows</title>
   <meta name="description" content="Простая программа с окном для обхода блокировок YouTube, Discord, Roblox и Telegram на Linux и Windows 10/11." />
   <link rel="icon" href="assets/media/icon.png" />
   <style>
@@ -14,11 +14,64 @@
       --line: #2b323d;
       --text: #e6edf3;
       --muted: #9aa4b2;
-      --blue: #3b82f6;
-      --blue-hover: #2563eb;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-2: #60a5fa;
       --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
       --code-bg: #0b0e12;
       --radius: 10px;
+    }
+
+    body[data-theme="emerald"] {
+      --bg: #091310;
+      --surface: #0f1e19;
+      --surface-2: #152822;
+      --line: #1f3c33;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-2: #34d399;
+      --code-bg: #060d0b;
+    }
+    body[data-theme="amber"] {
+      --bg: #14100b;
+      --surface: #1e1811;
+      --surface-2: #282017;
+      --line: #3d3021;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-2: #fbbf24;
+      --code-bg: #0d0a07;
+    }
+    body[data-theme="sakura"] {
+      --bg: #140d14;
+      --surface: #1e141f;
+      --surface-2: #291b2a;
+      --line: #422944;
+      --accent: #ec4899;
+      --accent-hover: #db2777;
+      --accent-soft: rgba(236, 72, 153, 0.14);
+      --accent-2: #f472b6;
+      --code-bg: #0d080d;
+    }
+    body[data-theme="snow"] {
+      --bg: #0c1420;
+      --surface: #121d2d;
+      --surface-2: #19283d;
+      --line: #293e5c;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-2: #7dd3fc;
+      --code-bg: #080e17;
+    }
+    body.rkn-cursed {
+      filter: hue-rotate(155deg) saturate(1.8) contrast(1.1);
+      transform: rotate(0.8deg);
     }
 
     * { box-sizing: border-box; }
@@ -31,13 +84,24 @@
       color: var(--text);
       line-height: 1.6;
       font-size: 15px;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
     }
 
-    a { color: #60a5fa; text-decoration: none; }
+    a { color: var(--accent-2); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -45,16 +109,17 @@
     /* Top bar */
     nav {
       border-bottom: 1px solid var(--line);
-      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       height: 60px;
     }
     .brand {
@@ -64,48 +129,86 @@
       font-weight: 700;
       color: var(--text);
       font-size: 15px;
+      cursor: pointer;
+      user-select: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
     }
     .brand img {
       width: 28px;
       height: 28px;
       border-radius: 6px;
+      transition: transform 0.2s ease;
+    }
+    .brand:active img { transform: scale(0.88) rotate(-8deg); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-size: 14px;
+      gap: 16px;
+      font-size: 13.5px;
     }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
 
+    .theme-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+    .tdot {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .tdot:hover { transform: scale(1.18); }
+    .tdot.active { border-color: #fff; transform: scale(1.12); }
+
     /* Hero */
     .hero {
-      padding: 56px 0 40px;
+      padding: 48px 0 42px;
       border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
     }
     .ver-line {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12.5px;
       color: var(--green);
       background: rgba(34, 197, 94, 0.1);
       border: 1px solid rgba(34, 197, 94, 0.28);
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     h1 {
       margin: 0 0 14px;
-      font-size: 36px;
+      font-size: 34px;
       line-height: 1.18;
       letter-spacing: -0.02em;
-      max-width: 720px;
     }
     .subtitle {
-      margin: 0 0 26px;
+      margin: 0 0 24px;
       color: var(--muted);
-      font-size: 17px;
-      max-width: 650px;
+      font-size: 16px;
     }
     .hero-actions {
       display: flex;
@@ -117,6 +220,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       padding: 10px 18px;
       border-radius: 8px;
       font-size: 14px;
@@ -125,21 +229,145 @@
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
     .btn:hover {
       background: var(--surface-2);
+      border-color: var(--accent-2);
       text-decoration: none;
     }
+    .btn:active { transform: scale(0.97); }
     .btn-primary {
-      background: var(--blue);
-      border-color: var(--blue);
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
     }
-    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
     .hero-note {
       margin-top: 14px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
+    }
+
+    /* Interactive Demo Card */
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .demo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .demo-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--muted);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .demo-dot.on { background: var(--green); }
+    .demo-dot.tune { background: var(--yellow); }
+
+    .reactor-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0 4px;
+    }
+    .reactor {
+      width: 132px;
+      height: 132px;
+      border-radius: 999px;
+      border: 3px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .reactor:hover { transform: scale(1.04); border-color: var(--accent-2); }
+    .reactor:active { transform: scale(0.95); }
+    .reactor svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .reactor.on {
+      background: #14532d;
+      border-color: var(--green);
+      color: #dcfce7;
+      animation: pulse-green 2.2s infinite;
+    }
+    .reactor.tuning {
+      background: #eab308;
+      border-color: #fde047;
+      color: #0b0e12;
+      animation: pulse-yellow 1s infinite;
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.35); }
+      50% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+    }
+    @keyframes pulse-yellow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(234, 179, 8, 0); }
+    }
+    .demo-stats {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 0 4px;
+    }
+    .demo-controls {
+      display: flex;
+      gap: 8px;
+    }
+    .demo-controls .btn { flex: 1; }
+    .demo-prog {
+      height: 5px;
+      background: var(--code-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      display: none;
+    }
+    .demo-prog > div {
+      height: 100%;
+      width: 0%;
+      background: var(--yellow);
+      transition: width 0.2s ease;
+    }
+    .demo-log {
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      height: 78px;
+      overflow-y: auto;
+      line-height: 1.45;
     }
 
     /* Sections */
@@ -188,7 +416,7 @@
     td.old { color: var(--muted); width: 34%; }
     td.ours { width: 38%; }
 
-    /* Features list */
+    /* Features */
     .features {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -199,16 +427,24 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .feat h3 {
-      margin: 0 0 6px;
-      font-size: 15.5px;
+    .feat:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+    .feat h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .feat p { margin: 0; font-size: 14px; color: var(--muted); }
+    .feat-link {
+      margin-top: 10px;
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-2);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
     }
-    .feat p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .feat-link:hover { text-decoration: underline; }
 
     /* Install tabs */
     .tabs {
@@ -226,11 +462,12 @@
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
+      font-family: inherit;
     }
     .tab-btn:hover { color: var(--text); }
     .tab-btn.active {
       background: var(--surface-2);
-      border-color: var(--blue);
+      border-color: var(--accent);
       color: var(--text);
     }
     .tab-panel {
@@ -249,7 +486,7 @@
       background: var(--code-bg);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 14px 86px 14px 14px;
+      padding: 14px 96px 14px 14px;
       margin: 12px 0;
       overflow-x: auto;
     }
@@ -271,14 +508,11 @@
       border: 1px solid var(--line);
       border-radius: 6px;
       cursor: pointer;
+      font-family: inherit;
     }
     .copy-btn:hover { background: var(--surface-2); }
-    .dl-link {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 13.5px;
-      font-weight: 600;
-    }
+    .copy-btn.ok { border-color: var(--green); color: var(--green); }
+    .dl-link { display: inline-block; margin-top: 6px; font-size: 13.5px; font-weight: 600; }
 
     /* Steps */
     .steps {
@@ -303,14 +537,14 @@
       width: 26px;
       height: 26px;
       border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 13px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--accent-2);
     }
 
     /* FAQ */
@@ -321,52 +555,156 @@
       padding: 14px 16px;
       margin-bottom: 10px;
     }
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 14.5px;
-      list-style: none;
-    }
+    summary { cursor: pointer; font-weight: 600; font-size: 14.5px; list-style: none; }
     summary::-webkit-details-marker { display: none; }
-    details p {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    summary::before { content: "+ "; color: var(--accent-2); font-weight: 800; }
+    details[open] summary::before { content: "− "; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
 
+    /* Footer */
     footer {
-      padding: 28px 0 44px;
+      padding: 26px 0 42px;
       color: var(--muted);
       font-size: 13px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
+    .footer-tools { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .tiny-btn {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tiny-btn:hover { color: var(--text); border-color: var(--accent-2); }
 
-    @media (max-width: 680px) {
-      h1 { font-size: 28px; }
+    /* Shake animation */
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 2px); }
+      40% { transform: translate(5px, -2px); }
+      60% { transform: translate(-4px, -1px); }
+      80% { transform: translate(4px, 1px); }
+    }
+    body.shaking { animation: shake 0.35s ease; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 60;
+      max-width: 320px;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Modals (Wheel & Bad Apple) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 55;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .wheel-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .wheel-box h3 { margin: 0 0 12px; }
+    #wheel-canvas { max-width: 100%; height: auto; }
+    .wheel-res { min-height: 24px; margin: 10px 0 14px; font-weight: 700; color: var(--accent-2); }
+
+    #ba-modal {
+      background: #000;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #ba-canvas {
+      max-width: 92vw;
+      max-height: 76vh;
+      border: 2px solid #38bdf8;
+      border-radius: 10px;
+    }
+    .ba-tag {
+      position: fixed;
+      padding: 6px 14px;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.82);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 900;
+      font-size: 13px;
+      pointer-events: none;
+      z-index: 58;
+    }
+    .ba-hint {
+      color: #38bdf8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      margin-top: 12px;
+      z-index: 59;
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; padding: 32px 0; }
       .features { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-      .hero { padding: 36px 0 28px; }
+      h1 { font-size: 28px; }
     }
   </style>
 </head>
 <body>
+  <canvas id="fx-canvas"></canvas>
 
   <nav>
     <div class="container nav-inner">
-      <a class="brand" href="#">
+      <button class="brand" id="logo-btn" type="button" title="Нажми 5 раз...">
         <img src="assets/media/icon.png" alt="Obxod Ultimate" />
         <span>Obxod Ultimate</span>
-      </a>
-      <div class="nav-links">
-        <a href="#compare">Отличия от zapret</a>
-        <a href="#features">Что внутри</a>
-        <a href="#install">Установка</a>
-        <a href="#start">Как начать</a>
-        <a href="#faq">Вопросы</a>
-        <a href="https://github.com/nikter/ObxodUltimate">GitHub</a>
+      </button>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#compare">Отличия</a>
+          <a href="#features">Что внутри</a>
+          <a href="#install">Установка</a>
+          <a href="#faq">Вопросы</a>
+          <a href="https://github.com/nikter/ObxodUltimate">GitHub</a>
+        </div>
+        <div class="theme-dots" title="Попробуй темы сайта (попробуй снег!)">
+          <button class="tdot active" data-t="default" style="background:#3b82f6" title="Индиго"></button>
+          <button class="tdot" data-t="emerald" style="background:#10b981" title="Изумруд"></button>
+          <button class="tdot" data-t="amber" style="background:#f59e0b" title="Янтарь"></button>
+          <button class="tdot" data-t="sakura" style="background:#ec4899" title="Сакура"></button>
+          <button class="tdot" data-t="snow" style="background:#7dd3fc" title="Зима (снег можно сметать мышкой!)"></button>
+        </div>
       </div>
     </div>
   </nav>
@@ -374,23 +712,48 @@
   <main class="container">
 
     <header class="hero">
-      <div class="ver-line">Версия 2.0.2 · Linux и Windows 10/11</div>
-      <h1>Обход блокировок с обычным окном вместо консоли и батников</h1>
-      <p class="subtitle">
-        Программа для YouTube, Discord, Roblox, X и Telegram. Сама подбирает рабочую стратегию,
-        живёт в трее, обновляется с GitHub и не требует каждый раз копаться в файлах.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#install">Скачать и установить</a>
-        <a class="btn" href="https://github.com/nikter/ObxodUltimate/releases/latest">Все файлы релиза</a>
-        <a class="btn" href="https://github.com/nikter/ObxodUltimate">Исходный код</a>
+      <div>
+        <div class="ver-line">Версия 2.0.2 · Linux и Windows 10/11</div>
+        <h1>Обход блокировок с обычным окном вместо консоли и батников</h1>
+        <p class="subtitle">
+          Программа для YouTube, Discord, Roblox, X и Telegram. Сама подбирает рабочую стратегию,
+          живёт в трее, обновляется с GitHub и не требует каждый раз копаться в файлах.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#install">Скачать v2.0.2</a>
+          <a class="btn" href="https://github.com/nikter/ObxodUltimate/releases/latest">Все файлы релиза</a>
+          <a class="btn" href="https://github.com/nikter/ObxodUltimate">GitHub</a>
+        </div>
+        <div class="hero-note">Бесплатно · без регистрации и подписок · на базе bol-van/zapret2 и Flowseal</div>
       </div>
-      <div class="hero-note">Бесплатно · без регистрации и подписок · на базе bol-van/zapret2 и стратегий Flowseal</div>
+
+      <div class="demo-card" aria-label="Интерактивный макет окна">
+        <div class="demo-head">
+          <span><span class="demo-dot" id="demo-dot"></span><span id="demo-state-txt">ДЕМО · МОЖНО НАЖИМАТЬ</span></span>
+          <span id="demo-strat">ALT 11</span>
+        </div>
+        <div class="reactor-wrap">
+          <button class="reactor" id="demo-reactor" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+            <span id="reactor-lbl">ОТКЛЮЧЕНО</span>
+          </button>
+          <div class="demo-stats">
+            <span id="demo-ping">Пинг: —</span>
+            <span id="demo-uptime">00:00:00</span>
+          </div>
+        </div>
+        <div class="demo-prog" id="demo-prog"><div id="demo-prog-bar"></div></div>
+        <div class="demo-controls">
+          <button class="btn btn-sm" id="demo-tune-btn" type="button">Автоподбор</button>
+          <button class="btn btn-sm" id="demo-tg-btn" type="button">Telegram: выкл</button>
+        </div>
+        <div class="demo-log" id="demo-log">Нажми большую кнопку или «Автоподбор» — это просто демо прямо на сайте.</div>
+      </div>
     </header>
 
     <section id="compare">
       <h2>Чем отличается от обычного zapret</h2>
-      <p class="sec-lead">Если коротко: под капотом та же проверенная основа, но пользоваться в разы проще.</p>
+      <p class="sec-lead">Под капотом та же проверенная основа, просто пользоваться в разы удобнее.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -443,7 +806,7 @@
 
     <section id="features">
       <h2>Что ещё есть внутри</h2>
-      <p class="sec-lead">Только то, что реально пригодится каждый день — плюс немного для настроения.</p>
+      <p class="sec-lead">Полезное на каждый день и пара приятных мелочей для настроения.</p>
       <div class="features">
         <div class="feat">
           <h3>Автоподбор с памятью</h3>
@@ -464,10 +827,12 @@
         <div class="feat">
           <h3>Темы оформления и конструктор</h3>
           <p>24 темы оформления — от спокойных тёмных до зимней со снегом, который падает на кнопки и сметается мышкой. Можно собрать свою тему по цветам.</p>
+          <button class="feat-link" type="button" id="try-snow-btn">Включить снег прямо сейчас →</button>
         </div>
         <div class="feat">
-          <h3>7 мини-игр и статус в Discord</h3>
-          <p>Если скучно, можно поиграть в встроенные аркады и заработать монеты на темы. Статус в Discord включён по умолчанию и показывает активную стратегию.</p>
+          <h3>7 мини-игр и пасхалка</h3>
+          <p>Когда скучно, можно покрутить Колесо, поиграть в Арканоид, Змейку, Сапёра или найти секретную пасхалку с Bad Apple. Все игры работают без интернета.</p>
+          <button class="feat-link" type="button" id="open-wheel-btn">Покрутить мини-колесо →</button>
         </div>
       </div>
     </section>
@@ -531,7 +896,7 @@ sudo systemctl enable --now obxod-helper.service</pre>
       <h2>Как начать пользоваться</h2>
       <p class="sec-lead">При первом запуске программа сама подскажет эти же шаги.</p>
       <ol class="steps">
-        <li><span class="step-num">1</span><div>Откройте вкладку <strong>Стратегии</strong> и нажмите <strong>Обновить с GitHub</strong>, чтобы подтянуть свежие настройки.</div></li>
+        <li><span class="step-num">1</span><div>Откройте вкладку <strong>Стратегии</strong> и нажмите <strong>Обновить с GitHub</strong>, чтобы подтянулись свежие настройки.</div></li>
         <li><span class="step-num">2</span><div>На главном экране нажмите <strong>Быстрый (6)</strong> или <strong>Все (24)</strong> — программа сама найдёт рабочую стратегию.</div></li>
         <li><span class="step-num">3</span><div>Нажмите большую круглую кнопку по центру, чтобы включить обход.</div></li>
         <li><span class="step-num">4</span><div>Если нужен Telegram — откройте <strong>Инструменты → Telegram Proxy</strong>, нажмите <strong>Включить</strong>, потом <strong>Подключить в Telegram</strong>.</div></li>
@@ -559,46 +924,504 @@ sudo systemctl enable --now obxod-helper.service</pre>
 
       <details>
         <summary>Сохранятся ли мои темы и монеты при обновлении?</summary>
-        <p>При переходе со старых версий (до 2.0) прогресс сбрасывается один раз. Со всех следующих обновлений (2.0.2 и выше) монеты и темы сохраняются полностью.</p>
+        <p>При переходе со старых версий (до 2.0) прогресс сбрасывается один раз. Со всех следующих обновлений (2.0.0 и выше) монеты и темы сохраняются полностью.</p>
       </details>
 
       <details>
-        <summary>Где мультиплеер в мини-играх?</summary>
-        <p>В версии 2.0 он убран, потому что для него нужен постоянный отдельный сервер. Все 7 одиночных игр работают прямо у вас без интернета.</p>
+        <summary>Есть ли здесь пасхалки?</summary>
+        <p>Да, и на сайте тоже. Покликай по логотипу 5 раз, введи с клавиатуры <code>badapple</code> или нажми <code>↑↑↓↓←→←→BA</code>. Ещё можно включить тему со снегом и сметать его мышкой.</p>
       </details>
     </section>
 
     <footer>
-      <span>Obxod Ultimate 2.0.2 · автор: <a href="https://github.com/nikter">nikter</a></span>
-      <span>Основано на <a href="https://github.com/bol-van/zapret2">bol-van/zapret2</a> и <a href="https://github.com/Flowseal/zapret-discord-youtube">Flowseal/zapret-discord-youtube</a></span>
+      <span>Obxod Ultimate 2.0.2 · автор: <a href="https://github.com/nikter">nikter</a> · на базе <a href="https://github.com/bol-van/zapret2">zapret2</a> и <a href="https://github.com/Flowseal/zapret-discord-youtube">Flowseal</a></span>
+      <div class="footer-tools">
+        <button class="tiny-btn" id="ach-btn" type="button">Пасхалки: 0/5</button>
+        <button class="tiny-btn" id="panic-btn" type="button">Аварийный сброс</button>
+      </div>
     </footer>
 
   </main>
 
+  <div id="toast"></div>
+
+  <div class="modal" id="wheel-modal">
+    <div class="wheel-box">
+      <h3>Мини-колесо удачи</h3>
+      <canvas id="wheel-canvas" width="290" height="290"></canvas>
+      <div class="wheel-res" id="wheel-res">Попробуй не поймать красный сектор РКН</div>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <button class="btn btn-primary" id="wheel-spin-btn" type="button">Крутить</button>
+        <button class="btn" id="wheel-close-btn" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="ba-modal">
+    <canvas id="ba-canvas" width="480" height="360"></canvas>
+    <div class="ba-hint">[ BAD APPLE · ESC или клик — закрыть ]</div>
+  </div>
+
   <script>
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        tabBtns.forEach(b => b.classList.toggle('active', b === btn));
-        tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
-      });
+    // --- Achievements / Toast ---
+    const found = new Set();
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+    function unlock(id, msg) {
+      if (!found.has(id)) {
+        found.add(id);
+        document.getElementById('ach-btn').textContent = 'Пасхалки: ' + found.size + '/5';
+        showToast(msg + ' (' + found.size + '/5)');
+      } else {
+        showToast(msg);
+      }
+    }
+    document.getElementById('ach-btn').addEventListener('click', () => {
+      if (found.size === 5) showToast('Все 5 пасхалок найдены. Легенда!');
+      else showToast('Подсказка: кнопка в демо, снег, мини-колесо, лого ×5 (или badapple), аварийный сброс.');
     });
 
+    // --- OS Tab auto-select ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    function selectTab(target) {
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === target));
+      tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+    }
+    tabBtns.forEach(btn => btn.addEventListener('click', () => selectTab(btn.dataset.tab)));
+    if (/Win/i.test(navigator.platform || navigator.userAgent)) selectTab('win');
+
+    // --- Copy buttons ---
     document.querySelectorAll('.copy-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const el = document.getElementById(btn.dataset.copy);
         if (!el) return;
         try {
           await navigator.clipboard.writeText(el.textContent.trim());
-          const prev = btn.textContent;
           btn.textContent = 'Скопировано';
-          setTimeout(() => { btn.textContent = prev; }, 1400);
-        } catch (e) {
+          btn.classList.add('ok');
+          setTimeout(() => { btn.textContent = 'Копировать'; btn.classList.remove('ok'); }, 1400);
+        } catch {
           btn.textContent = 'Ошибка';
         }
       });
+    });
+
+    // --- Theme Switcher + Interactive Snow / Sakura Canvas ---
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let fxMode = 'none';
+    let particles = [];
+    let mouse = { x: -999, y: -999, vx: 0, vy: 0 };
+
+    function resizeFx() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFx);
+    resizeFx();
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.vx = e.clientX - mouse.x;
+      mouse.vy = e.clientY - mouse.y;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    function spawnParticles(mode) {
+      particles = [];
+      const count = mode === 'snow' ? 95 : (mode === 'sakura' ? 36 : 0);
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: mode === 'snow' ? (1.8 + Math.random() * 3.4) : (4 + Math.random() * 5),
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: mode === 'snow' ? (0.8 + Math.random() * 1.9) : (0.9 + Math.random() * 1.5),
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.04,
+          a: 0.45 + Math.random() * 0.5
+        });
+      }
+    }
+
+    function fxLoop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (fxMode !== 'none') {
+        for (const p of particles) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 110 && dist > 1) {
+            const push = (110 - dist) / 110;
+            p.vx += (dx / dist) * push * 0.7 + mouse.vx * 0.03 * push;
+            p.vy += (dy / dist) * push * 0.5;
+          }
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          if (fxMode === 'snow') p.vy += (1.2 - p.vy) * 0.03;
+          p.rot += p.vr;
+          if (p.y > canvas.height + 16) { p.y = -12; p.x = Math.random() * canvas.width; }
+          if (p.x < -16) p.x = canvas.width + 12;
+          if (p.x > canvas.width + 16) p.x = -12;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.globalAlpha = p.a;
+          if (fxMode === 'snow') {
+            ctx.fillStyle = '#e0f2fe';
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.rotate(p.rot);
+            ctx.fillStyle = '#f472b6';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+      mouse.vx *= 0.8;
+      mouse.vy *= 0.8;
+      requestAnimationFrame(fxLoop);
+    }
+    fxLoop();
+
+    function setTheme(t) {
+      document.body.dataset.theme = t === 'default' ? '' : t;
+      document.querySelectorAll('.tdot').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+      fxMode = (t === 'snow' || t === 'sakura') ? t : 'none';
+      spawnParticles(fxMode);
+      if (t === 'snow') unlock('snow', 'Зимняя тема! Снег разлетается от мышки');
+    }
+    document.querySelectorAll('.tdot').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.t)));
+    document.getElementById('try-snow-btn').addEventListener('click', () => {
+      setTheme('snow');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // --- Interactive Hero Demo Card ---
+    const reactor = document.getElementById('demo-reactor');
+    const rLbl = document.getElementById('reactor-lbl');
+    const dDot = document.getElementById('demo-dot');
+    const dState = document.getElementById('demo-state-txt');
+    const dStrat = document.getElementById('demo-strat');
+    const dPing = document.getElementById('demo-ping');
+    const dUp = document.getElementById('demo-uptime');
+    const dLog = document.getElementById('demo-log');
+    const dProg = document.getElementById('demo-prog');
+    const dBar = document.getElementById('demo-prog-bar');
+    const dTune = document.getElementById('demo-tune-btn');
+    const dTg = document.getElementById('demo-tg-btn');
+
+    let demoOn = false, demoTuning = false, demoTg = false, demoSecs = 0, demoTimer = null;
+    function addLog(text) {
+      const t = new Date().toTimeString().slice(0, 8);
+      dLog.textContent += (dLog.textContent ? '\n' : '') + '[' + t + '] ' + text;
+      dLog.scrollTop = dLog.scrollHeight;
+    }
+    function fmtTime(s) {
+      const h = String(Math.floor(s / 3600)).padStart(2, '0');
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const sc = String(s % 60).padStart(2, '0');
+      return h + ':' + m + ':' + sc;
+    }
+    function setDemoOn(on) {
+      demoOn = on;
+      reactor.classList.toggle('on', on);
+      dDot.className = 'demo-dot' + (on ? ' on' : '');
+      rLbl.textContent = on ? 'АКТИВНО' : 'ОТКЛЮЧЕНО';
+      dState.textContent = on ? 'ДЕМО · РАБОТАЕТ' : 'ДЕМО · ВЫКЛЮЧЕНО';
+      clearInterval(demoTimer);
+      if (on) {
+        demoSecs = 0;
+        dUp.textContent = '00:00:00';
+        dPing.textContent = 'Пинг: ' + (48 + Math.floor(Math.random() * 55)) + ' мс';
+        demoTimer = setInterval(() => { demoSecs++; dUp.textContent = fmtTime(demoSecs); }, 1000);
+        const lines = ['YouTube ожил, Discord не бузит', 'Стратегия подхвачена без консоли', 'Пакеты полетели красиво'];
+        addLog(lines[Math.floor(Math.random() * lines.length)]);
+      } else {
+        dPing.textContent = 'Пинг: —';
+        dUp.textContent = '00:00:00';
+        addLog('Обход остановлен (в демо).');
+      }
+    }
+    reactor.addEventListener('click', () => {
+      if (demoTuning) return;
+      setDemoOn(!demoOn);
+      if (demoOn) unlock('demo', 'Демо-обход запущен!');
+    });
+    dTg.addEventListener('click', () => {
+      demoTg = !demoTg;
+      dTg.textContent = demoTg ? 'Telegram: вкл' : 'Telegram: выкл';
+      addLog(demoTg ? 'Telegram Proxy запущен (127.0.0.1:1443).' : 'Telegram Proxy выключен.');
+    });
+    dTune.addEventListener('click', () => {
+      if (demoTuning) return;
+      demoTuning = true;
+      reactor.classList.remove('on');
+      reactor.classList.add('tuning');
+      dDot.className = 'demo-dot tune';
+      rLbl.textContent = 'АВТОПОДБОР';
+      dState.textContent = 'ДЕМО · ИЩУ ЛУЧШЕЕ';
+      dProg.style.display = 'block';
+      dBar.style.width = '0%';
+      const checks = [
+        ['YouTube', '14%'], ['Discord RTC', '34%'], ['Roblox CDN', '56%'],
+        ['X / Twitter', '78%'], ['Telegram WS', '100%']
+      ];
+      let i = 0;
+      const iv = setInterval(() => {
+        if (i < checks.length) {
+          addLog('Проверка ' + checks[i][0] + ' ... OK');
+          dBar.style.width = checks[i][1];
+          i++;
+        } else {
+          clearInterval(iv);
+          demoTuning = false;
+          reactor.classList.remove('tuning');
+          const winners = ['ALT 11', 'Fake TLS Auto', 'ALT 9', 'Simple Fake'];
+          const w = winners[Math.floor(Math.random() * winners.length)];
+          dStrat.textContent = w;
+          addLog('Лучшая стратегия: ' + w + '!');
+          setTimeout(() => { dProg.style.display = 'none'; }, 500);
+          setDemoOn(true);
+          unlock('demo', 'Автоподбор выбрал ' + w + '!');
+        }
+      }, 330);
+    });
+
+    // --- Footer Panic Reset gag ---
+    document.getElementById('panic-btn').addEventListener('click', () => {
+      document.body.classList.remove('shaking');
+      void document.body.offsetWidth;
+      document.body.classList.add('shaking');
+      setTheme('default');
+      setDemoOn(false);
+      unlock('panic', 'Спокойно, это просто сайт — ничего не сломано');
+      setTimeout(() => document.body.classList.remove('shaking'), 400);
+    });
+
+    // --- Mini Lucky Wheel Modal ---
+    const wModal = document.getElementById('wheel-modal');
+    const wCanvas = document.getElementById('wheel-canvas');
+    const wCtx = wCanvas.getContext('2d');
+    const wRes = document.getElementById('wheel-res');
+    const wBtn = document.getElementById('wheel-spin-btn');
+    const sectors = [
+      { l: '5x', c: '#eab308', m: 'Джекпот! Удачи в настоящей программе' },
+      { l: '0x', c: '#334155', m: 'Мимо — повезёт в другой раз' },
+      { l: '2x', c: '#10b981', m: 'Удвоение! Приятно' },
+      { l: '1x', c: '#3b82f6', m: 'Вернули своё' },
+      { l: 'РКН', c: '#dc2626', m: 'Ловушка РКН! Лови тему на пару секунд', trap: true },
+      { l: '?', c: '#0ea5e9', m: 'Сюрприз: YouTube сегодня точно грузит' },
+      { l: '3x', c: '#a855f7', m: 'Крупный приз! Красиво крутишь' },
+      { l: '1.5x', c: '#06b6d4', m: 'Чуть-чуть в плюс' }
+    ];
+    let wAngle = 0, wSpin = false;
+    function drawWheel() {
+      const cx = 145, cy = 145, r = 126, step = (Math.PI * 2) / sectors.length;
+      wCtx.clearRect(0, 0, 290, 290);
+      sectors.forEach((s, i) => {
+        const a0 = wAngle + i * step;
+        wCtx.beginPath();
+        wCtx.moveTo(cx, cy);
+        wCtx.arc(cx, cy, r, a0, a0 + step);
+        wCtx.closePath();
+        wCtx.fillStyle = s.c;
+        wCtx.fill();
+        wCtx.strokeStyle = '#0f1216';
+        wCtx.lineWidth = 2;
+        wCtx.stroke();
+        wCtx.save();
+        wCtx.translate(cx, cy);
+        wCtx.rotate(a0 + step / 2);
+        wCtx.fillStyle = (s.l === '5x' || s.l === '2x') ? '#0b0e12' : '#fff';
+        wCtx.font = 'bold 14px system-ui';
+        wCtx.textAlign = 'center';
+        wCtx.fillText(s.l, r * 0.65, 5);
+        wCtx.restore();
+      });
+      wCtx.beginPath();
+      wCtx.arc(cx, cy, 20, 0, Math.PI * 2);
+      wCtx.fillStyle = '#0f1216';
+      wCtx.fill();
+      wCtx.strokeStyle = '#fbbf24';
+      wCtx.lineWidth = 3;
+      wCtx.stroke();
+      // Pointer
+      wCtx.beginPath();
+      wCtx.moveTo(cx - 10, 4);
+      wCtx.lineTo(cx + 10, 4);
+      wCtx.lineTo(cx, 26);
+      wCtx.closePath();
+      wCtx.fillStyle = '#ef4444';
+      wCtx.fill();
+      wCtx.strokeStyle = '#fff';
+      wCtx.lineWidth = 2;
+      wCtx.stroke();
+    }
+    drawWheel();
+    document.getElementById('open-wheel-btn').addEventListener('click', () => {
+      wModal.classList.add('open');
+      unlock('wheel', 'Открыл мини-колесо!');
+    });
+    document.getElementById('wheel-close-btn').addEventListener('click', () => wModal.classList.remove('open'));
+    wModal.addEventListener('click', (e) => { if (e.target === wModal) wModal.classList.remove('open'); });
+    wBtn.addEventListener('click', () => {
+      if (wSpin) return;
+      wSpin = true;
+      wRes.textContent = 'Крутится...';
+      let vel = 0.34 + Math.random() * 0.16;
+      function stepWheel() {
+        wAngle = (wAngle + vel) % (Math.PI * 2);
+        vel *= 0.982;
+        drawWheel();
+        if (vel > 0.004) requestAnimationFrame(stepWheel);
+        else {
+          wSpin = false;
+          const step = (Math.PI * 2) / sectors.length;
+          const ptr = (-Math.PI / 2 - wAngle + Math.PI * 4) % (Math.PI * 2);
+          const idx = Math.floor(ptr / step) % sectors.length;
+          const hit = sectors[idx];
+          wRes.textContent = hit.l + ' — ' + hit.m;
+          if (hit.trap) {
+            document.body.classList.add('rkn-cursed');
+            showToast('Попался! Тема РКН на 2 секунды');
+            setTimeout(() => document.body.classList.remove('rkn-cursed'), 2000);
+          }
+        }
+      }
+      requestAnimationFrame(stepWheel);
+    });
+
+    // --- Bad Apple Easter Egg (Logo x5, Konami code, or typing "badapple") ---
+    const baModal = document.getElementById('ba-modal');
+    const baCanvas = document.getElementById('ba-canvas');
+    const baCtx = baCanvas.getContext('2d');
+    let baRunning = false, baRaf = null, baTags = [];
+
+    function stopBadApple() {
+      baRunning = false;
+      cancelAnimationFrame(baRaf);
+      baModal.classList.remove('open');
+      baTags.forEach(t => t.el.remove());
+      baTags = [];
+    }
+    function startBadApple() {
+      if (baRunning) return;
+      baRunning = true;
+      baModal.classList.add('open');
+      unlock('badapple', 'Найдена пасхалка Bad Apple!');
+      const colors = ['#38bdf8', '#f472b6', '#facc15', '#34d399', '#a78bfa'];
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement('div');
+        el.className = 'ba-tag';
+        el.textContent = i % 2 === 0 ? 'BAD APPLE' : 'BAD APPLE!!';
+        el.style.color = colors[i % colors.length];
+        el.style.borderColor = colors[i % colors.length];
+        baModal.appendChild(el);
+        baTags.push({
+          el,
+          x: Math.random() * (window.innerWidth - 150),
+          y: Math.random() * (window.innerHeight - 60),
+          vx: (Math.random() > 0.5 ? 1 : -1) * (2.6 + Math.random() * 2.2),
+          vy: (Math.random() > 0.5 ? 1 : -1) * (2.2 + Math.random() * 1.9),
+        });
+      }
+      let t = 0;
+      const cols = 48, rows = 24;
+      function frame() {
+        if (!baRunning) return;
+        t += 0.06;
+        // Draw crisp rotating black-and-white silhouette apple using solid blocks
+        baCtx.fillStyle = '#000';
+        baCtx.fillRect(0, 0, baCanvas.width, baCanvas.height);
+        const cw = baCanvas.width / cols, ch = baCanvas.height / rows;
+        baCtx.fillStyle = (Math.sin(t * 2.2) > 0) ? '#fff' : '#0f172a';
+        if (Math.sin(t * 2.2) <= 0) {
+          baCtx.fillStyle = '#fff';
+          baCtx.fillRect(0, 0, baCanvas.width, baCanvas.height);
+          baCtx.fillStyle = '#000';
+        }
+        const wob = Math.sin(t * 1.7) * 0.14;
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            const nx = (x - cols / 2) / (cols * 0.24);
+            const ny = (y - rows / 2 - 0.5) / (rows * 0.34);
+            const rx = nx * Math.cos(wob) - ny * Math.sin(wob);
+            const ry = nx * Math.sin(wob) + ny * Math.cos(wob);
+            // Stylized apple silhouette + stem + leaf
+            const left = Math.hypot(rx + 0.35, ry * 0.92) < 0.72;
+            const right = Math.hypot(rx - 0.35, ry * 0.92) < 0.72;
+            const bite = Math.hypot(rx - 0.85, ry + 0.1) < 0.36;
+            const stem = Math.abs(rx - 0.05) < 0.09 && ry < -0.58 && ry > -1.05;
+            const leaf = Math.hypot((rx - 0.35) * 1.1, (ry + 0.85) * 1.8) < 0.34;
+            if (((left || right) && !bite) || stem || leaf) {
+              baCtx.fillRect(x * cw + 1, y * ch + 1, cw - 2, ch - 2);
+            }
+          }
+        }
+        for (const tag of baTags) {
+          tag.x += tag.vx;
+          tag.y += tag.vy;
+          let hit = false;
+          if (tag.x <= 0) { tag.x = 0; tag.vx = Math.abs(tag.vx); hit = true; }
+          if (tag.x + 132 >= window.innerWidth) { tag.x = window.innerWidth - 132; tag.vx = -Math.abs(tag.vx); hit = true; }
+          if (tag.y <= 0) { tag.y = 0; tag.vy = Math.abs(tag.vy); hit = true; }
+          if (tag.y + 38 >= window.innerHeight) { tag.y = window.innerHeight - 38; tag.vy = -Math.abs(tag.vy); hit = true; }
+          if (hit) {
+            const c = colors[Math.floor(Math.random() * colors.length)];
+            tag.el.style.color = c;
+            tag.el.style.borderColor = c;
+          }
+          tag.el.style.left = tag.x + 'px';
+          tag.el.style.top = tag.y + 'px';
+        }
+        baRaf = requestAnimationFrame(frame);
+      }
+      frame();
+    }
+    baModal.addEventListener('click', stopBadApple);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { stopBadApple(); wModal.classList.remove('open'); }
+    });
+
+    // Logo x5 trigger
+    let logoClicks = 0, logoReset = null;
+    document.getElementById('logo-btn').addEventListener('click', () => {
+      logoClicks++;
+      clearTimeout(logoReset);
+      logoReset = setTimeout(() => { logoClicks = 0; }, 1600);
+      if (logoClicks >= 3 && logoClicks < 5) showToast('Ещё ' + (5 - logoClicks) + '...');
+      if (logoClicks >= 5) { logoClicks = 0; startBadApple(); }
+    });
+
+    // Type "badapple" or Konami code
+    let typed = '';
+    const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    let kIdx = 0;
+    window.addEventListener('keydown', (e) => {
+      if (e.key.length === 1) {
+        typed = (typed + e.key.toLowerCase()).slice(-8);
+        if (typed === 'badapple') { typed = ''; startBadApple(); }
+      }
+      const need = konami[kIdx];
+      if (e.key === need || e.key.toLowerCase() === need) {
+        kIdx++;
+        if (kIdx === konami.length) { kIdx = 0; startBadApple(); }
+      } else {
+        kIdx = 0;
+      }
     });
   </script>
 </body>
