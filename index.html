@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Obxod Ultimate 2.0.3 — скачать для Windows и Linux</title>
+  <title>Obxod Ultimate 2.0.4 — скачать для Windows и Linux</title>
   <meta name="description" content="Удобная программа с окном для обхода блокировок YouTube, Discord, Roblox и Telegram на Windows 10/11 и Linux." />
   <link rel="icon" href="assets/media/icon.png" />
   <style>
@@ -60,10 +60,10 @@
       padding: 0 22px;
     }
 
-    /* Top bar */
+    /* Top bar with clean page tabs */
     nav {
       border-bottom: 1px solid var(--line);
-      background: rgba(8, 16, 31, 0.80);
+      background: rgba(8, 16, 31, 0.84);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       position: sticky;
@@ -75,7 +75,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      height: 62px;
+      height: 64px;
     }
     .brand {
       display: flex;
@@ -93,19 +93,51 @@
       border-radius: 8px;
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
     }
-    .nav-links {
+    .page-tabs {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-size: 13.5px;
-      font-weight: 500;
+      gap: 4px;
+      background: rgba(12, 22, 39, 0.9);
+      border: 1px solid var(--line);
+      padding: 4px;
+      border-radius: 999px;
     }
-    .nav-links a { color: var(--muted); transition: color 0.15s ease; }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .page-tab {
+      padding: 6px 15px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .page-tab:hover { color: var(--text); }
+    .page-tab.active {
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+      color: #061325;
+      box-shadow: 0 2px 12px rgba(56, 189, 248, 0.3);
+    }
+    .nav-gh {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-gh:hover { color: var(--text); text-decoration: none; }
+
+    /* Page views */
+    .page-view { display: none; animation: fadeIn 0.2s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* Hero */
     .hero {
-      padding: 54px 0 48px;
+      padding: 52px 0 46px;
       border-bottom: 1px solid var(--line);
       display: grid;
       grid-template-columns: 1.12fr 0.88fr;
@@ -194,11 +226,6 @@
     }
     .btn-lg { padding: 13px 24px; font-size: 15px; }
     .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
-    .hero-note {
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
     .quick-meta {
       display: flex;
       flex-wrap: wrap;
@@ -206,11 +233,6 @@
       margin-top: 18px;
       font-size: 12.5px;
       color: #cbd5e1;
-    }
-    .quick-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
 
     /* Interactive Demo Card */
@@ -291,7 +313,7 @@
       font-weight: 800;
       font-size: 11.5px;
       letter-spacing: 0.06em;
-      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
     .reactor:hover { transform: scale(1.04); border-color: var(--accent-2); }
     .reactor:active { transform: scale(0.95); }
@@ -355,7 +377,7 @@
 
     /* Sections */
     section {
-      padding: 48px 0;
+      padding: 46px 0;
       border-bottom: 1px solid var(--line);
     }
     h2 {
@@ -368,7 +390,6 @@
       color: var(--muted);
     }
 
-    /* Highlights strip */
     .new-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -379,7 +400,6 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px;
-      backdrop-filter: blur(8px);
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
     .new-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
@@ -459,7 +479,6 @@
       background: var(--surface-2);
       border-color: var(--accent);
       color: var(--text);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
     }
     .tab-panel {
       display: none;
@@ -519,37 +538,66 @@
     .copy-btn.ok { border-color: var(--green); color: var(--green); }
     .dl-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13.5px; font-weight: 700; }
 
-    /* Steps */
-    .steps {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    /* Version History Timeline */
+    .ver-list {
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
-    .steps li {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
+    .ver-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 14px 16px;
-      font-size: 14.5px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .step-num {
-      flex-shrink: 0;
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
+    .ver-card:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .ver-card.latest {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: linear-gradient(135deg, rgba(16, 48, 56, 0.9) 0%, rgba(16, 28, 48, 0.92) 100%);
+    }
+    .ver-head {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 13px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .ver-num {
+      font-size: 17px;
       font-weight: 800;
-      color: var(--accent-2);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .ver-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .ver-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .ver-tag.major {
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .ver-desc {
+      margin: 0;
+      font-size: 14px;
+      color: #d6e6f7;
+    }
+    .ver-link {
+      flex-shrink: 0;
+      align-self: center;
     }
 
     /* FAQ */
@@ -566,7 +614,6 @@
     details[open] summary::before { content: "− "; }
     details p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
 
-    /* Footer */
     footer {
       padding: 28px 0 44px;
       color: var(--muted);
@@ -582,7 +629,8 @@
       .hero { grid-template-columns: 1fr; padding: 34px 0; }
       .new-grid { grid-template-columns: 1fr; }
       .features { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+      .nav-gh { display: none; }
+      .ver-card { flex-direction: column; }
       h1 { font-size: 29px; }
     }
   </style>
@@ -592,294 +640,418 @@
 
   <nav>
     <div class="container nav-inner">
-      <a class="brand" href="#">
+      <a class="brand" href="#home" data-goto="home">
         <img src="assets/media/icon.png" alt="Obxod Ultimate" />
         <span>Obxod Ultimate</span>
       </a>
-      <div class="nav-links">
-        <a href="#whats-new">Новое</a>
-        <a href="#compare">Отличия</a>
-        <a href="#features">Возможности</a>
-        <a href="#install">Скачать</a>
-        <a href="#faq">Вопросы</a>
-        <a href="https://github.com/nikter/ObxodUltimate">GitHub</a>
+      <div class="page-tabs" role="tablist">
+        <button class="page-tab active" type="button" data-page="home">Главная</button>
+        <button class="page-tab" type="button" data-page="install">Скачать</button>
+        <button class="page-tab" type="button" data-page="versions">История версий</button>
       </div>
+      <a class="nav-gh" href="https://github.com/nikter/ObxodUltimate">GitHub ↗</a>
     </div>
   </nav>
 
   <main class="container">
 
-    <header class="hero">
-      <div>
-        <div class="badges-row">
-          <span class="pill">Версия 2.0.3 · Windows &amp; Linux</span>
-          <span class="pill pill-gift">❄️ Зимняя тема бесплатно</span>
-        </div>
-        <h1>Обход блокировок с удобным окном вместо консоли</h1>
-        <p class="subtitle">
-          Для YouTube, Discord, Roblox, X и Telegram. Сам подбирает стратегию, тихо обновляется в фоне,
-          живёт в трее и не требует каждый раз копаться в файлах.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/ObxodUltimate-2.0.3.exe">Скачать для Windows (.exe)</a>
-          <a class="btn" href="#install">Linux и другие версии</a>
-        </div>
-        <div class="quick-meta">
-          <span>✓ Один .exe без архивов</span>
-          <span>✓ В поиске Windows</span>
-          <span>✓ Снег сметается курсором</span>
-        </div>
-      </div>
-
-      <div class="demo-card" id="demo-card" aria-label="Интерактивный макет окна">
-        <div class="demo-head">
-          <span><span class="demo-dot" id="demo-dot"></span><span id="demo-state-txt">ЖИВОЕ ДЕМО</span></span>
-          <span id="demo-strat">ALT 11</span>
-        </div>
-        <div class="theme-pills" role="group" aria-label="Быстрый просмотр тем">
-          <button class="theme-pill active" type="button" data-theme="winter">❄️ Зима</button>
-          <button class="theme-pill" type="button" data-theme="sakura">Сакура</button>
-          <button class="theme-pill" type="button" data-theme="emerald">Изумруд</button>
-          <button class="theme-pill" type="button" data-theme="gold">Золото</button>
-          <button class="theme-pill" type="button" data-theme="indigo">Индиго</button>
-        </div>
-        <div class="reactor-wrap">
-          <button class="reactor" id="demo-reactor" type="button">
-            <svg viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
-            <span id="reactor-lbl">ОТКЛЮЧЕНО</span>
-          </button>
-          <div class="demo-stats">
-            <span id="demo-ping">Пинг: —</span>
-            <span id="demo-uptime">00:00:00</span>
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <div class="page-view active" id="page-home">
+      <header class="hero">
+        <div>
+          <div class="badges-row">
+            <span class="pill">Версия 2.0.4 · 60 FPS</span>
+            <span class="pill pill-gift">❄️ Зимняя тема бесплатно</span>
+          </div>
+          <h1>Обход блокировок с удобным окном вместо консоли</h1>
+          <p class="subtitle">
+            Для YouTube, Discord, Roblox, X и Telegram. Сам подбирает стратегию без лагов, проверяет обновления
+            каждую минуту, тихо ставится на Windows и плавно работает в 60 FPS.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.4/ObxodUltimate-2.0.4.exe">Скачать для Windows (.exe)</a>
+            <button class="btn" type="button" data-goto="versions">История версий</button>
+          </div>
+          <div class="quick-meta">
+            <span>✓ Без рывков и лагов</span>
+            <span>✓ Автообновление за минуту</span>
+            <span>✓ Снег сметается курсором</span>
           </div>
         </div>
-        <div class="demo-prog" id="demo-prog"><div id="demo-prog-bar"></div></div>
-        <div class="demo-controls">
-          <button class="btn btn-sm" id="demo-tune-btn" type="button">Автоподбор</button>
-          <button class="btn btn-sm" id="demo-tg-btn" type="button">Telegram: выкл</button>
-        </div>
-        <div class="demo-log" id="demo-log">Нажми большую кнопку, «Автоподбор» или переключи тему сверху.</div>
-      </div>
-    </header>
 
-    <section id="whats-new">
-      <h2>Что нового в 2.0.3</h2>
-      <p class="sec-lead">Большое обновление системы обновлений, установки и оформления.</p>
-      <div class="new-grid">
-        <div class="new-card">
-          <span class="icon">🔄</span>
-          <h3>Умные обновления в фоне</h3>
-          <p>Новая версия скачивается сама, не выключая обход. Появится уведомление и кнопка «Перезапустить» — или обновится само через 5 минут бездействия.</p>
-        </div>
-        <div class="new-card">
-          <span class="icon">⚡</span>
-          <h3>Установка в один клик</h3>
-          <p>Один Windows-файл сам тихо ставит программу, создаёт ярлык на рабочем столе и в Поиске Windows, открывает окно и удаляет себя.</p>
-        </div>
-        <div class="new-card">
-          <span class="icon">❄️</span>
-          <h3>Зима бесплатно + живые темы</h3>
-          <p>К Новому году тема «Зимний Снегопад» стала бесплатной. Снежинки-кристаллы и все 24 темы получили новые эффекты с реакцией на курсор.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="compare">
-      <h2>Чем отличается от обычного zapret</h2>
-      <p class="sec-lead">Под капотом та же проверенная основа, просто пользоваться намного удобнее.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Что именно</th>
-              <th>Обычный zapret</th>
-              <th class="ours">Obxod Ultimate</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="label">Внешний вид</td>
-              <td class="old">Чёрное окно консоли и папка с 20+ .bat файлами</td>
-              <td class="ours">Обычное окно с одной большой кнопкой и значком в трее</td>
-            </tr>
-            <tr>
-              <td class="label">Подбор стратегии</td>
-              <td class="old">Открывать файлы по очереди и проверять сайты руками</td>
-              <td class="ours">Сам прогоняет проверку и включает ту, что работает лучше</td>
-            </tr>
-            <tr>
-              <td class="label">Системы</td>
-              <td class="old">Только Windows</td>
-              <td class="ours">Windows 10/11 и Linux (CachyOS, Arch, Debian, Ubuntu)</td>
-            </tr>
-            <tr>
-              <td class="label">Telegram</td>
-              <td class="old">Не чинит, нужно ставить отдельный прокси</td>
-              <td class="ours">Встроенный прокси для Telegram — включается в одну кнопку</td>
-            </tr>
-            <tr>
-              <td class="label">Обновления</td>
-              <td class="old">Качать новый архив и заменять файлы вручную</td>
-              <td class="ours">Сам качает в фоне, присылает уведомление и быстро обновляется</td>
-            </tr>
-            <tr>
-              <td class="label">Конфликты</td>
-              <td class="old">Два запущенных zapret начинают мешать друг другу</td>
-              <td class="ours">Сам находит чужой zapret/прокси и предлагает закрыть</td>
-            </tr>
-            <tr>
-              <td class="label">После перезагрузки</td>
-              <td class="old">Настраивать автозапуск вручную</td>
-              <td class="ours">Галочки в настройках: автозапуск окна, обхода и Telegram</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="features">
-      <h2>Что ещё есть внутри</h2>
-      <p class="sec-lead">Всё нужное на каждый день — и приятная зимняя атмосфера прямо в окне.</p>
-      <div class="features">
-        <div class="feat">
-          <h3>Автоподбор с памятью</h3>
-          <p>Проверяет YouTube, Discord, Roblox, X и Steam, запоминает лучшую стратегию для вашей сети и не тормозит при переключении.</p>
-        </div>
-        <div class="feat">
-          <h3>Telegram без лишних программ</h3>
-          <p>Во вкладке «Инструменты → Telegram Proxy» можно сразу включить прокси и в один клик подключить его в Telegram.</p>
-        </div>
-        <div class="feat">
-          <h3>Картинки в Roblox</h3>
-          <p>В настройках есть галочка, которая помогает загружать превью и изображения в Roblox, если они перестали отображаться.</p>
-        </div>
-        <div class="feat">
-          <h3>Удобный трей и два языка</h3>
-          <p>Сворачивается в системный трей, меню подстраивается под вашу тему. Русский и английский языки переключаются без перезапуска.</p>
-        </div>
-        <div class="feat">
-          <h3>24 темы с живыми эффектами</h3>
-          <p>Зимний снегопад (бесплатно!), лепестки сакуры на кнопках, золотая пыльца, лопающиеся пузыри, молнии, созвездия и конструктор своей темы.</p>
-        </div>
-        <div class="feat">
-          <h3>7 мини-игр и статус в Discord</h3>
-          <p>Колесо, Bird, Арканоид, Змейка, Раннер, 21 Очко и Сапёр — работают без интернета и открывают монеты для тем.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="install">
-      <h2>Скачать и установить</h2>
-      <p class="sec-lead">Для Windows нужен всего один .exe файл — всё остальное он сделает сам.</p>
-
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="win">Windows 10 / 11</button>
-        <button class="tab-btn" type="button" data-tab="arch">CachyOS / Arch</button>
-        <button class="tab-btn" type="button" data-tab="deb">Debian / Ubuntu</button>
-        <button class="tab-btn" type="button" data-tab="tar">Другой Linux</button>
-      </div>
-
-      <div class="tab-panel active" id="tab-win">
-        <div class="win-dl-box">
-          <div>
-            <div class="win-dl-title">ObxodUltimate-2.0.3.exe</div>
-            <div class="win-dl-sub">Windows 10 и 11 (64-bit) · Один файл · Тихая установка и автообновление</div>
+        <div class="demo-card" id="demo-card" aria-label="Интерактивный макет окна">
+          <div class="demo-head">
+            <span><span class="demo-dot" id="demo-dot"></span><span id="demo-state-txt">ЖИВОЕ ДЕМО</span></span>
+            <span id="demo-strat">ALT 11</span>
           </div>
-          <a class="btn btn-primary btn-lg" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/ObxodUltimate-2.0.3.exe">Скачать .exe</a>
+          <div class="theme-pills" role="group" aria-label="Быстрый просмотр тем">
+            <button class="theme-pill active" type="button" data-theme="winter">❄️ Зима</button>
+            <button class="theme-pill" type="button" data-theme="sakura">Сакура</button>
+            <button class="theme-pill" type="button" data-theme="emerald">Изумруд</button>
+            <button class="theme-pill" type="button" data-theme="gold">Золото</button>
+            <button class="theme-pill" type="button" data-theme="indigo">Индиго</button>
+          </div>
+          <div class="reactor-wrap">
+            <button class="reactor" id="demo-reactor" type="button">
+              <svg viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+              <span id="reactor-lbl">ОТКЛЮЧЕНО</span>
+            </button>
+            <div class="demo-stats">
+              <span id="demo-ping">Пинг: —</span>
+              <span id="demo-uptime">00:00:00</span>
+            </div>
+          </div>
+          <div class="demo-prog" id="demo-prog"><div id="demo-prog-bar"></div></div>
+          <div class="demo-controls">
+            <button class="btn btn-sm" id="demo-tune-btn" type="button">Автоподбор</button>
+            <button class="btn btn-sm" id="demo-tg-btn" type="button">Telegram: выкл</button>
+          </div>
+          <div class="demo-log" id="demo-log">Нажми большую кнопку, «Автоподбор» или переключи тему сверху.</div>
         </div>
-        <ol>
-          <li>Скачайте и запустите <code>ObxodUltimate-2.0.3.exe</code>.</li>
-          <li>Без лишних окон он тихо установит программу, добавит ярлык на рабочий стол и в <strong>Поиск Windows</strong> («Obxod Ultimate»).</li>
-          <li>Окно откроется само, а скачанный файл после запуска аккуратно удалится.</li>
-        </ol>
-        <p style="margin:12px 0 0; font-size:12.5px">Нужен обычный архив? <a href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/ObxodUltimate-2.0.3-win64.zip">Скачать ObxodUltimate-2.0.3-win64.zip</a></p>
-      </div>
+      </header>
 
-      <div class="tab-panel" id="tab-arch">
-        <p>Скачайте пакет для Arch / CachyOS и установите через <code>pacman</code>:</p>
-        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/obxod-ultimate-2.0.3-1-x86_64.pkg.tar.zst">Скачать obxod-ultimate-2.0.3-1-x86_64.pkg.tar.zst</a>
-        <div class="code-box">
-          <pre id="cmd-arch">sudo pacman -U obxod-ultimate-2.0.3-1-x86_64.pkg.tar.zst
+      <section>
+        <h2>Что нового в 2.0.4</h2>
+        <p class="sec-lead">Большое обновление скорости, плавности и удобства.</p>
+        <div class="new-grid">
+          <div class="new-card">
+            <span class="icon">⚡</span>
+            <h3>Без лагов в автоподборе и играх</h3>
+            <p>Автоподбор работает в фоне и не морозит окно, а скрытые мини-игры полностью спят и не грузят ПК.</p>
+          </div>
+          <div class="new-card">
+            <span class="icon">✨</span>
+            <h3>Плавные 60 FPS частицы</h3>
+            <p>Снег, лепестки, звёзды и пульсация переведены на плавный расчёт кадров без рывков и дёрганья.</p>
+          </div>
+          <div class="new-card">
+            <span class="icon">⏱️</span>
+            <h3>Обновления каждую минуту</h3>
+            <p>Как только выходит новая версия, программа в течение минуты находит её, качает в фоне и просит перезапуск.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Чем отличается от обычного zapret</h2>
+        <p class="sec-lead">Под капотом та же проверенная основа, просто пользоваться намного удобнее.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Что именно</th>
+                <th>Обычный zapret</th>
+                <th class="ours">Obxod Ultimate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label">Внешний вид</td>
+                <td class="old">Чёрное окно консоли и папка с 20+ .bat файлами</td>
+                <td class="ours">Обычное окно с одной большой кнопкой и значком в трее</td>
+              </tr>
+              <tr>
+                <td class="label">Подбор стратегии</td>
+                <td class="old">Открывать файлы по очереди и проверять сайты руками</td>
+                <td class="ours">Сам прогоняет проверку в фоне без подвисаний</td>
+              </tr>
+              <tr>
+                <td class="label">Системы</td>
+                <td class="old">Только Windows</td>
+                <td class="ours">Windows 10/11 и Linux (CachyOS, Arch, Debian, Ubuntu)</td>
+              </tr>
+              <tr>
+                <td class="label">Telegram</td>
+                <td class="old">Не чинит, нужно ставить отдельный прокси</td>
+                <td class="ours">Встроенный прокси для Telegram — включается в одну кнопку</td>
+              </tr>
+              <tr>
+                <td class="label">Обновления</td>
+                <td class="old">Качать новый архив и заменять файлы вручную</td>
+                <td class="ours">Проверяет каждую минуту, качает в фоне и уведомляет</td>
+              </tr>
+              <tr>
+                <td class="label">Конфликты</td>
+                <td class="old">Два запущенных zapret мешают друг другу</td>
+                <td class="ours">Сам находит чужой zapret/прокси и предлагает закрыть</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Что ещё есть внутри</h2>
+        <p class="sec-lead">Всё нужное на каждый день — и зимняя атмосфера прямо в окне.</p>
+        <div class="features">
+          <div class="feat">
+            <h3>Автоподбор с памятью</h3>
+            <p>Проверяет YouTube, Discord, Roblox, X и Steam, запоминает лучшую стратегию для вашей сети.</p>
+          </div>
+          <div class="feat">
+            <h3>Telegram без лишних программ</h3>
+            <p>Во вкладке «Инструменты → Telegram Proxy» можно сразу включить прокси и в один клик добавить его в Telegram.</p>
+          </div>
+          <div class="feat">
+            <h3>Картинки в Roblox</h3>
+            <p>В настройках есть галочка, которая помогает загружать превью и изображения в Roblox.</p>
+          </div>
+          <div class="feat">
+            <h3>24 темы с живыми эффектами</h3>
+            <p>Зимний снегопад (бесплатно!), сакура на кнопках, золотая пыльца, лопающиеся пузыри, молнии и конструктор тем.</p>
+          </div>
+          <div class="feat">
+            <h3>7 оптимизированных мини-игр</h3>
+            <p>Колесо, Bird, Арканоид, Змейка, Раннер, 21 Очко и Сапёр — работают без интернета и без лишней нагрузки.</p>
+          </div>
+          <div class="feat">
+            <h3>Удобный трей и два языка</h3>
+            <p>Меню трея подстраивается под вашу тему, русский и английский переключаются без перезапуска.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Частые вопросы</h2>
+        <details>
+          <summary>Как быстро приходят обновления?</summary>
+          <p>Obxod Ultimate проверяет новые версии каждую минуту. Как только выходит обновление, оно сразу скачивается в фоне, не отключая обход. Покупки и мини-игры на это время ставятся на паузу, а когда всё готово — приходит уведомление и кнопка «Перезапустить» (или обновится само через 5 минут бездействия).</p>
+        </details>
+        <details>
+          <summary>Куда ставится Windows-файл и как найти программу потом?</summary>
+          <p>Один <code>.exe</code> файл тихо распаковывается в системную папку пользователя, создаёт ярлык на рабочем столе и в меню Пуск (находится в Поиске Windows по слову «Obxod Ultimate»), сразу открывается и удаляет скачанный файл.</p>
+        </details>
+        <details>
+          <summary>Что делать, если пропал интернет или сайты глючат?</summary>
+          <p>Нажмите <strong>Аварийный сброс</strong> в правом нижнем углу окна. Программа остановит обход и вернёт настройки сети.</p>
+        </details>
+        <details>
+          <summary>Сохранятся ли мои темы и монеты при обновлении?</summary>
+          <p>Да! Со всех обновлений 2.0.0 и выше монеты, рекорды и купленные темы сохраняются полностью.</p>
+        </details>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: DOWNLOAD ==================== -->
+    <div class="page-view" id="page-install">
+      <section style="border-bottom:none">
+        <h2>Скачать и установить Obxod Ultimate 2.0.4</h2>
+        <p class="sec-lead">Для Windows нужен всего один .exe файл — всё остальное он сделает сам.</p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="win">Windows 10 / 11</button>
+          <button class="tab-btn" type="button" data-tab="arch">CachyOS / Arch</button>
+          <button class="tab-btn" type="button" data-tab="deb">Debian / Ubuntu</button>
+          <button class="tab-btn" type="button" data-tab="tar">Другой Linux</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-win">
+          <div class="win-dl-box">
+            <div>
+              <div class="win-dl-title">ObxodUltimate-2.0.4.exe</div>
+              <div class="win-dl-sub">Windows 10 и 11 (64-bit) · Один файл · Тихая установка и автообновление</div>
+            </div>
+            <a class="btn btn-primary btn-lg" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.4/ObxodUltimate-2.0.4.exe">Скачать .exe</a>
+          </div>
+          <ol>
+            <li>Скачайте и запустите <code>ObxodUltimate-2.0.4.exe</code>.</li>
+            <li>Без лишних окон он тихо установит программу, добавит ярлык на рабочий стол и в <strong>Поиск Windows</strong> («Obxod Ultimate»).</li>
+            <li>Окно откроется само, а скачанный файл после запуска аккуратно удалится.</li>
+          </ol>
+          <p style="margin:12px 0 0; font-size:12.5px">Нужен обычный архив? <a href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.4/ObxodUltimate-2.0.4-win64.zip">Скачать ObxodUltimate-2.0.4-win64.zip</a></p>
+        </div>
+
+        <div class="tab-panel" id="tab-arch">
+          <p>Скачайте пакет для Arch / CachyOS и установите через <code>pacman</code>:</p>
+          <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.4/obxod-ultimate-2.0.4-1-x86_64.pkg.tar.zst">Скачать obxod-ultimate-2.0.4-1-x86_64.pkg.tar.zst</a>
+          <div class="code-box">
+            <pre id="cmd-arch">sudo pacman -U obxod-ultimate-2.0.4-1-x86_64.pkg.tar.zst
 sudo systemctl enable --now obxod-helper.service</pre>
-          <button class="copy-btn" type="button" data-copy="cmd-arch">Копировать</button>
+            <button class="copy-btn" type="button" data-copy="cmd-arch">Копировать</button>
+          </div>
+          <p style="margin:0">Запуск из меню приложений или командой <code>obxod-ultimate</code>.</p>
         </div>
-        <p style="margin:0">После установки запускайте <strong>Obxod Ultimate</strong> из меню приложений или командой <code>obxod-ultimate</code>.</p>
-      </div>
 
-      <div class="tab-panel" id="tab-deb">
-        <p>Скачайте пакет для Debian, Ubuntu или Linux Mint и установите в терминале:</p>
-        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/obxod-ultimate_2.0.3_amd64.deb">Скачать obxod-ultimate_2.0.3_amd64.deb</a>
-        <div class="code-box">
-          <pre id="cmd-deb">sudo dpkg -i obxod-ultimate_2.0.3_amd64.deb
+        <div class="tab-panel" id="tab-deb">
+          <p>Скачайте пакет для Debian, Ubuntu или Linux Mint и установите в терминале:</p>
+          <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.4/obxod-ultimate_2.0.4_amd64.deb">Скачать obxod-ultimate_2.0.4_amd64.deb</a>
+          <div class="code-box">
+            <pre id="cmd-deb">sudo dpkg -i obxod-ultimate_2.0.4_amd64.deb
 sudo apt -f install
 sudo systemctl enable --now obxod-helper.service</pre>
-          <button class="copy-btn" type="button" data-copy="cmd-deb">Копировать</button>
+            <button class="copy-btn" type="button" data-copy="cmd-deb">Копировать</button>
+          </div>
+          <p style="margin:0">Запуск из меню приложений или командой <code>obxod-ultimate</code>.</p>
         </div>
-        <p style="margin:0">Запуск из меню приложений или командой <code>obxod-ultimate</code>.</p>
-      </div>
 
-      <div class="tab-panel" id="tab-tar">
-        <p>Архив для других дистрибутивов Linux (x86_64):</p>
-        <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.3/obxod-ultimate-2.0.3-linux-x86_64.tar.gz">Скачать obxod-ultimate-2.0.3-linux-x86_64.tar.gz</a>
-        <div class="code-box">
-          <pre id="cmd-tar">sudo tar -xzf obxod-ultimate-2.0.3-linux-x86_64.tar.gz -C /
+        <div class="tab-panel" id="tab-tar">
+          <p>Архив для других дистрибутивов Linux (x86_64):</p>
+          <a class="dl-link" href="https://github.com/nikter/ObxodUltimate/releases/download/v2.0.4/obxod-ultimate-2.0.4-linux-x86_64.tar.gz">Скачать obxod-ultimate-2.0.4-linux-x86_64.tar.gz</a>
+          <div class="code-box">
+            <pre id="cmd-tar">sudo tar -xzf obxod-ultimate-2.0.4-linux-x86_64.tar.gz -C /
 sudo systemctl daemon-reload
 sudo systemctl enable --now obxod-helper.service</pre>
-          <button class="copy-btn" type="button" data-copy="cmd-tar">Копировать</button>
+            <button class="copy-btn" type="button" data-copy="cmd-tar">Копировать</button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section id="start">
-      <h2>Как начать пользоваться</h2>
-      <p class="sec-lead">При первом запуске программа сама подскажет эти же шаги.</p>
-      <ol class="steps">
-        <li><span class="step-num">1</span><div>Откройте вкладку <strong>Стратегии</strong> и нажмите <strong>Обновить с GitHub</strong>, чтобы подтянулись свежие настройки.</div></li>
-        <li><span class="step-num">2</span><div>На главном экране нажмите <strong>Быстрый (6)</strong> или <strong>Все (24)</strong> — программа сама найдёт рабочую стратегию.</div></li>
-        <li><span class="step-num">3</span><div>Нажмите большую круглую кнопку по центру, чтобы включить обход.</div></li>
-        <li><span class="step-num">4</span><div>Если нужен Telegram — откройте <strong>Инструменты → Telegram Proxy</strong>, нажмите <strong>Включить</strong>, потом <strong>Подключить в Telegram</strong>.</div></li>
-        <li><span class="step-num">5</span><div>В <strong>Настройках</strong> можно включить запуск с ПК, чтобы больше не запускать всё руками.</div></li>
-      </ol>
-    </section>
+    <!-- ==================== TAB 3: VERSION HISTORY ==================== -->
+    <div class="page-view" id="page-versions">
+      <section style="border-bottom:none">
+        <h2>История всех версий</h2>
+        <p class="sec-lead">Коротко и понятно — что менялось в каждом выпуске Obxod Ultimate.</p>
 
-    <section id="faq">
-      <h2>Частые вопросы</h2>
+        <div class="ver-list">
+          <article class="ver-card latest">
+            <div>
+              <div class="ver-head">
+                <span class="ver-num">v2.0.4</span>
+                <span class="ver-date">22 дек 2026</span>
+                <span class="ver-tag">Актуальная</span>
+              </div>
+              <p class="ver-desc">Полная оптимизация: автоподбор больше не подвешивает окно, скрытые мини-игры не грузят ПК, частицы и снег плавные в 60 FPS без рывков. Проверка обновлений каждую минуту и новая вкладка с историей версий.</p>
+            </div>
+            <a class="btn btn-primary btn-sm ver-link" href="https://github.com/nikter/ObxodUltimate/releases/tag/v2.0.4">Скачать</a>
+          </article>
 
-      <details>
-        <summary>Как работает фоновое автообновление?</summary>
-        <p>Когда выходит новая версия, Obxod Ultimate сам скачивает её в фоне, не отключая обход. Покупки и мини-игры временно ставятся на паузу. После загрузки придёт уведомление и появится кнопка <strong>Перезапустить</strong> сверху окна — а если отойти от ПК на 5 минут, программа сама перезапустится и обновится.</p>
-      </details>
+          <article class="ver-card">
+            <div>
+              <div class="ver-head">
+                <span class="ver-num">v2.0.3</span>
+                <span class="ver-date">22 дек 2026</span>
+              </div>
+              <p class="ver-desc">Большое обновление автообновлений (загрузка в фоне, уведомление, кнопка «Перезапустить», автообновление через 5 мин простоя), тихая установка на Windows с поиском в Пуск, бесплатная зимняя тема и живые эффекты во всех 24 темах.</p>
+            </div>
+            <a class="btn btn-sm ver-link" href="https://github.com/nikter/ObxodUltimate/releases/tag/v2.0.3">Релиз</a>
+          </article>
 
-      <details>
-        <summary>Куда ставится Windows-файл и как найти программу потом?</summary>
-        <p>При запуске <code>.exe</code> программа тихо распаковывается в системную папку пользователя, создаёт ярлык на рабочем столе и в меню Пуск (легко находится в Поиске Windows по слову «Obxod Ultimate»), сразу открывается и удаляет скачанный файл.</p>
-      </details>
+          <article class="ver-card">
+            <div>
+              <div class="ver-head">
+                <span class="ver-num">v2.0.2</span>
+                <span class="ver-date">22 дек 2026</span>
+              </div>
+              <p class="ver-desc">Исправления запуска и стабильности, чтобы всё корректно включалось на Windows и Linux.</p>
+            </div>
+            <a class="btn btn-sm ver-link" href="https://github.com/nikter/ObxodUltimate/releases/tag/v2.0.2">Релиз</a>
+          </article>
 
-      <details>
-        <summary>Нужно ли закрывать старый zapret или TgWsProxy?</summary>
-        <p>Да, они могут мешать друг другу. При запуске Obxod Ultimate сам проверит, не включены ли другие программы обхода или прокси для Telegram, и предложит закрыть их и убрать из автозапуска.</p>
-      </details>
+          <article class="ver-card">
+            <div>
+              <div class="ver-head">
+                <span class="ver-num">v2.0.1</span>
+                <span class="ver-date">21 дек 2026</span>
+              </div>
+              <p class="ver-desc">Исправлены ошибки в режиме предпросмотра тем и недочёт с начислением монет.</p>
+            </div>
+            <a class="btn btn-sm ver-link" href="https://github.com/nikter/ObxodUltimate/releases/tag/v2.0.1">Релиз</a>
+          </article>
 
-      <details>
-        <summary>Что делать, если пропал интернет или сайты глючат?</summary>
-        <p>Нажмите <strong>Аварийный сброс</strong> в правом нижнем углу окна. Программа остановит обход и вернёт сетевые правила в исходное состояние.</p>
-      </details>
+          <article class="ver-card">
+            <div>
+              <div class="ver-head">
+                <span class="ver-num">v2.0.0</span>
+                <span class="ver-date">21 дек 2026</span>
+                <span class="ver-tag major">Крупное</span>
+              </div>
+              <p class="ver-desc">Полный перезапуск программы с нуля: намного быстрее, добавлены Linux и встроенный Telegram Proxy, полный английский язык, обновлённые стратегии и 24 темы оформления.</p>
+            </div>
+            <a class="btn btn-sm ver-link" href="https://github.com/nikter/ObxodUltimate/releases/tag/v2.0.0">Релиз</a>
+          </article>
 
-      <details>
-        <summary>Сохранятся ли мои темы и монеты при обновлении?</summary>
-        <p>Да! Со всех обновлений 2.0.0 и выше монеты, рекорды и купленные темы сохраняются полностью.</p>
-      </details>
-    </section>
+          <article class="ver-card">
+            <div>
+              <div class="ver-head">
+                <span class="ver-num">1.1.3</span>
+                <span class="ver-date">31 авг 2026</span>
+              </div>
+              <p class="ver-desc">Звуковое обновление интерфейса и игр, исправление накопившихся ошибок.</p>
+            </div>
+            <a class="btn btn-sm ver-link" href="https://github.com/nikter/ObxodUltimate/releases/tag/1.1.3">Релиз</a>
+          </article>
+
+          <article class="ver-card">
+            <div>
+              <div class="ver-head">
+                <span class="ver-num">1.1.2</span>
+                <span class="ver-date">29 авг 2026</span>
+              </div>
+              <p class="ver-desc">Добавлены и доработаны новые темы оформления, расширен набор встроенных мини-игр.</p>
+            </div>
+            <a class="btn btn-sm ver-link" href="https://github.com/nikter/ObxodUltimate/releases/tag/1.1.2">Релиз</a>
+          </article>
+
+          <article class="ver-card">
+            <div>
+              <div class="ver-head">
+                <span class="ver-num">1.1.1</span>
+                <span class="ver-date">26 авг 2026</span>
+              </div>
+              <p class="ver-desc">Небольшое обновление и правки по итогам первых запусков.</p>
+            </div>
+            <a class="btn btn-sm ver-link" href="https://github.com/nikter/ObxodUltimate/releases/tag/1.1.1">Релиз</a>
+          </article>
+
+          <article class="ver-card">
+            <div>
+              <div class="ver-head">
+                <span class="ver-num">1.1.0</span>
+                <span class="ver-date">26 авг 2026</span>
+              </div>
+              <p class="ver-desc">Обновлённая версия обхода с улучшениями работы.</p>
+            </div>
+            <a class="btn btn-sm ver-link" href="https://github.com/nikter/ObxodUltimate/releases/tag/1.1.0">Релиз</a>
+          </article>
+
+          <article class="ver-card">
+            <div>
+              <div class="ver-head">
+                <span class="ver-num">v1.0.0</span>
+                <span class="ver-date">25 авг 2026</span>
+              </div>
+              <p class="ver-desc">Самый первый релиз Obxod Ultimate.</p>
+            </div>
+            <a class="btn btn-sm ver-link" href="https://github.com/nikter/ObxodUltimate/releases/tag/v1.0.0">Релиз</a>
+          </article>
+        </div>
+      </section>
+    </div>
 
     <footer>
-      <span>Obxod Ultimate 2.0.3 · автор: <a href="https://github.com/nikter">nikter</a></span>
+      <span>Obxod Ultimate 2.0.4 · автор: <a href="https://github.com/nikter">nikter</a></span>
       <span>На базе <a href="https://github.com/bol-van/zapret2">bol-van/zapret2</a> и <a href="https://github.com/Flowseal/zapret-discord-youtube">Flowseal</a></span>
     </footer>
 
   </main>
 
   <script>
-    // --- Install tabs (Windows default first) ---
+    // --- Top-level page tabs (Home / Download / Version History) ---
+    const pageTabs = document.querySelectorAll('.page-tab');
+    const pageViews = document.querySelectorAll('.page-view');
+    function openPage(name, pushHash) {
+      if (!['home', 'install', 'versions'].includes(name)) name = 'home';
+      pageTabs.forEach(t => t.classList.toggle('active', t.dataset.page === name));
+      pageViews.forEach(v => v.classList.toggle('active', v.id === 'page-' + name));
+      if (pushHash) history.replaceState(null, '', '#' + name);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      drifts = [];
+      setTimeout(refreshSnowLedges, 60);
+    }
+    pageTabs.forEach(t => t.addEventListener('click', () => openPage(t.dataset.page, true)));
+    document.querySelectorAll('[data-goto]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPage(el.dataset.goto, true);
+      });
+    });
+    if (location.hash) {
+      const h = location.hash.replace('#', '');
+      if (['home', 'install', 'versions'].includes(h)) openPage(h, false);
+    }
+
+    // --- Install OS tabs (Windows default first) ---
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
     tabBtns.forEach(btn => {
@@ -961,19 +1133,16 @@ sudo systemctl enable --now obxod-helper.service</pre>
       if (on) {
         demoSecs = 0;
         dUp.textContent = '00:00:00';
-        dPing.textContent = 'Пинг: ' + (42 + Math.floor(Math.random() * 48)) + ' мс';
+        dPing.textContent = 'Пинг: ' + (38 + Math.floor(Math.random() * 44)) + ' мс';
         demoTimer = setInterval(() => { demoSecs++; dUp.textContent = fmtTime(demoSecs); }, 1000);
-        addLog('Обход включён — всё работает без консоли.');
+        addLog('Обход включён — всё работает плавно.');
       } else {
         dPing.textContent = 'Пинг: —';
         dUp.textContent = '00:00:00';
         addLog('Обход остановлен (демо).');
       }
     }
-    reactor.addEventListener('click', () => {
-      if (demoTuning) return;
-      setDemoOn(!demoOn);
-    });
+    reactor.addEventListener('click', () => { if (!demoTuning) setDemoOn(!demoOn); });
     dTg.addEventListener('click', () => {
       demoTg = !demoTg;
       dTg.textContent = demoTg ? 'Telegram: вкл' : 'Telegram: выкл';
@@ -1007,13 +1176,13 @@ sudo systemctl enable --now obxod-helper.service</pre>
           setTimeout(() => { dProg.style.display = 'none'; }, 500);
           setDemoOn(true);
         }
-      }, 280);
+      }, 240);
     });
 
-    // --- 3-layer Accumulating Winter Snow with 6-point crystals ---
+    // --- Smooth delta-time 3-layer Winter Snow ---
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
-    let W = 0, H = 0, windTime = 0;
+    let W = 0, H = 0, windTime = 0, lastTs = performance.now();
     let flakes = [], drifts = [], ledges = [];
     let mouse = { x: -999, y: -999, vx: 0, vy: 0 };
 
@@ -1025,10 +1194,11 @@ sudo systemctl enable --now obxod-helper.service</pre>
 
     function refreshSnowLedges() {
       ledges = [];
-      const sels = '.btn, .tab-btn, .demo-card, .new-card, .feat, .steps li, details, .table-wrap, .win-dl-box';
+      const sels = '.btn, .tab-btn, .demo-card, .new-card, .feat, details, .table-wrap, .win-dl-box, .ver-card';
       document.querySelectorAll(sels).forEach(el => {
+        if (el.offsetParent === null) return;
         const r = el.getBoundingClientRect();
-        if (r.width >= 44 && r.height >= 18 && r.top > 60 && r.top < H - 8) {
+        if (r.width >= 44 && r.height >= 18 && r.top > 64 && r.top < H - 8) {
           ledges.push({ left: r.left + 6, right: r.right - 6, y: r.top + 1 });
         }
       });
@@ -1055,13 +1225,13 @@ sudo systemctl enable --now obxod-helper.service</pre>
       refreshSnowLedges();
       drifts = [];
       for (const l of ledges) {
-        const count = Math.min(20, Math.max(3, Math.floor((l.right - l.left) / 24)));
+        const count = Math.min(18, Math.max(3, Math.floor((l.right - l.left) / 28)));
         for (let i = 0; i < count; i++) {
-          if (drifts.length >= 280) break;
+          if (drifts.length >= 260) break;
           drifts.push({
             x: l.left + Math.random() * (l.right - l.left),
             y: l.y + (Math.random() - 0.5) * 2,
-            r: 2.8 + Math.random() * 3.6,
+            r: 2.8 + Math.random() * 3.4,
             a: 0.78 + Math.random() * 0.2,
             vx: 0, vy: 0, flying: false, life: 1.0
           });
@@ -1104,31 +1274,34 @@ sudo systemctl enable --now obxod-helper.service</pre>
         const dist = Math.hypot(dx, dy);
         if (dist < 46) {
           d.flying = true;
-          d.vx = (dx / (dist + 1)) * 2.6 + mouse.vx * 0.25 + (Math.random() - 0.5) * 1.6;
-          d.vy = -1.9 - Math.random() * 2.4;
+          d.vx = (dx / (dist + 1)) * 2.6 + mouse.vx * 0.22 + (Math.random() - 0.5) * 1.4;
+          d.vy = -1.9 - Math.random() * 2.2;
         }
       }
     });
 
     resizeSnow();
-    for (let i = 0; i < 110; i++) flakes.push(makeFlake(true));
+    for (let i = 0; i < 105; i++) flakes.push(makeFlake(true));
     seedSnowDrifts();
 
     let scanTick = 0;
-    function snowLoop() {
+    function snowLoop(ts) {
+      const dt = Math.min(0.05, Math.max(0.004, (ts - lastTs) / 1000));
+      lastTs = ts;
+      const f = dt * 60;
       scanTick++;
-      windTime += 0.015;
-      const wind = Math.sin(windTime) * 0.42;
-      if (scanTick % 45 === 0) refreshSnowLedges();
+      windTime += 0.015 * f;
+      const wind = Math.sin(windTime) * 0.4;
+      if (scanTick % 120 === 0) refreshSnowLedges();
       ctx.clearRect(0, 0, W, H);
 
       for (let i = drifts.length - 1; i >= 0; i--) {
         const d = drifts[i];
         if (d.flying) {
-          d.x += d.vx;
-          d.y += d.vy;
-          d.vy += 0.14;
-          d.life -= 0.025;
+          d.x += d.vx * f;
+          d.y += d.vy * f;
+          d.vy += 0.14 * f;
+          d.life -= 0.025 * f;
           if (d.life <= 0 || d.y > H + 20) { drifts.splice(i, 1); continue; }
         }
         const alpha = d.flying ? d.a * d.life : d.a;
@@ -1143,29 +1316,29 @@ sudo systemctl enable --now obxod-helper.service</pre>
       }
 
       for (let i = 0; i < flakes.length; i++) {
-        const f = flakes[i];
-        f.phase += 0.025;
-        f.rot += f.rotSpd;
-        const prevY = f.y;
-        f.x += f.vx + wind + Math.sin(f.phase) * 0.35;
-        f.y += f.vy;
+        const fl = flakes[i];
+        fl.phase += 0.025 * f;
+        fl.rot += fl.rotSpd * f;
+        const prevY = fl.y;
+        fl.x += (fl.vx + wind + Math.sin(fl.phase) * 0.34) * f;
+        fl.y += fl.vy * f;
 
-        const dx = f.x - mouse.x;
-        const dy = f.y - mouse.y;
+        const dx = fl.x - mouse.x;
+        const dy = fl.y - mouse.y;
         const dist = Math.hypot(dx, dy);
         if (dist < 90 && dist > 1) {
-          const push = (90 - dist) / 90;
-          f.x += (dx / dist) * push * 2.2;
-          f.y += (dy / dist) * push * 0.6;
+          const push = ((90 - dist) / 90) * f;
+          fl.x += (dx / dist) * push * 2.0;
+          fl.y += (dy / dist) * push * 0.55;
         }
 
-        if (f.layer > 0 && drifts.length < 320 && f.vy > 0) {
+        if (fl.layer > 0 && drifts.length < 280 && fl.vy > 0) {
           for (let j = 0; j < ledges.length; j++) {
             const l = ledges[j];
-            if (f.x >= l.left && f.x <= l.right && prevY <= l.y + 2 && f.y >= l.y - 1) {
+            if (fl.x >= l.left && fl.x <= l.right && prevY <= l.y + 2 && fl.y >= l.y - 1) {
               drifts.push({
-                x: f.x, y: l.y + (Math.random() - 0.5) * 1.6,
-                r: Math.min(5.6, f.r * 0.85 + 1.4),
+                x: fl.x, y: l.y + (Math.random() - 0.5) * 1.6,
+                r: Math.min(5.4, fl.r * 0.85 + 1.4),
                 a: 0.88, vx: 0, vy: 0, flying: false, life: 1.0
               });
               flakes[i] = makeFlake(false);
@@ -1174,29 +1347,29 @@ sudo systemctl enable --now obxod-helper.service</pre>
           }
         }
 
-        if (f.y > H + 16) flakes[i] = makeFlake(false);
-        if (f.x < -16) f.x = W + 12;
-        if (f.x > W + 16) f.x = -12;
+        if (fl.y > H + 16) flakes[i] = makeFlake(false);
+        if (fl.x < -16) fl.x = W + 12;
+        if (fl.x > W + 16) fl.x = -12;
 
-        if (f.layer === 2) {
-          drawCrystal(f.x, f.y, f.r, f.rot, f.a);
+        if (fl.layer === 2) {
+          drawCrystal(fl.x, fl.y, fl.r, fl.rot, fl.a);
         } else {
-          ctx.fillStyle = 'rgba(224, 242, 254, ' + (f.a * 0.30).toFixed(2) + ')';
+          ctx.fillStyle = 'rgba(224, 242, 254, ' + (fl.a * 0.30).toFixed(2) + ')';
           ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r * 1.55, 0, Math.PI * 2);
+          ctx.arc(fl.x, fl.y, fl.r * 1.55, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = 'rgba(248, 252, 255, ' + f.a.toFixed(2) + ')';
+          ctx.fillStyle = 'rgba(248, 252, 255, ' + fl.a.toFixed(2) + ')';
           ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r * 0.82, 0, Math.PI * 2);
+          ctx.arc(fl.x, fl.y, fl.r * 0.82, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      mouse.vx *= 0.8;
-      mouse.vy *= 0.8;
+      mouse.vx *= Math.pow(0.8, f);
+      mouse.vy *= Math.pow(0.8, f);
       requestAnimationFrame(snowLoop);
     }
-    snowLoop();
+    requestAnimationFrame(snowLoop);
   </script>
 </body>
 </html>
