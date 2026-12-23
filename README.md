@@ -2,123 +2,71 @@
 
 <img src="assets/media/icon.png" alt="Obxod Ultimate" width="88" />
 
-# Obxod Ultimate 2.0.7
+# Obxod Ultimate 2.1.0
 
 Простая программа с удобным окном для обхода блокировок **YouTube, Discord, Roblox, X и Telegram**.  
 Работает на **Windows 10/11** и **Linux** без консоли и пачки батников.
 
-[![Версия](https://img.shields.io/badge/version-2.0.7-38bdf8?style=flat-square)](https://github.com/nikter/ObxodUltimate/releases/latest)
+[![Версия](https://img.shields.io/badge/version-2.1.0-38bdf8?style=flat-square)](https://github.com/nikter/ObxodUltimate/releases/latest)
 [![Системы](https://img.shields.io/badge/OS-Windows%2010%2F11%20%7C%20Linux-7dd3fc?style=flat-square)](https://github.com/nikter/ObxodUltimate/releases/latest)
-[![Подарок](https://img.shields.io/badge/Зимняя%20тема-бесплатно-34d399?style=flat-square)](#что-нового-в-207)
-[![Сайт](https://img.shields.io/badge/сайт-живое%20демо%20%2B%20версии-0ea5e9?style=flat-square)](https://nikter.github.io/ObxodUltimate/)
+[![Сайт](https://img.shields.io/badge/сайт-скриншоты%20%2B%20версии-0ea5e9?style=flat-square)](https://nikter.github.io/ObxodUltimate/)
 
-**[Скачать для Windows (.exe)](https://github.com/nikter/ObxodUltimate/releases/download/v2.0.7/ObxodUltimate-2.0.7.exe)** · **[История версий](https://nikter.github.io/ObxodUltimate/#versions)** · **[Все файлы релиза](https://github.com/nikter/ObxodUltimate/releases/latest)**
+**[Скачать для Windows (.exe)](https://github.com/nikter/ObxodUltimate/releases/download/v2.1.0/ObxodUltimate-2.1.0.exe)** · **[Сайт](https://nikter.github.io/ObxodUltimate/)** · **[История версий](https://nikter.github.io/ObxodUltimate/#versions)**
 
 </div>
 
 ---
 
-## Что нового в 2.0.7
+## Скриншоты
 
-- **Исправлено меню по ПКМ в трее на Linux** — теперь меню стабильно открывается и закрывается на KDE и Wayland, без пропадания.
-- **Полностью обновлённая вкладка «Стратегии»** — аккуратные карточки со встроенной звёздочкой избранного, ровным выравниванием показателей, спокойным оформлением и чистым меню действий.
-- **Меньше нагрузки в фоне** — при сворачивании в трей анимации полностью ставятся на паузу.
+<div align="center">
+  <img src="assets/screenshots/dash-winter.png" alt="Главное окно Obxod Ultimate 2.1.0" width="49%" />
+  <img src="assets/screenshots/onboarding-tour.png" alt="Обучение при первом запуске" width="49%" />
+  <img src="assets/screenshots/themes-achievements.png" alt="Темы за достижения" width="49%" />
+  <img src="assets/screenshots/constructor-palette.png" alt="Конструктор темы" width="49%" />
+</div>
+
+---
+
+## Что нового в 2.1.0
+
+- **Зима по умолчанию** — «Зимний Снегопад» теперь основная и бесплатная тема. Все кнопки скруглены под активную тему (квадратные остаются только в терминальных темах).
+- **Автопроверка на главной** — сервисы обновляются сами, пинг показывает качество, а эффективность дополнена шкалой и счётчиком.
+- **7 новых тем за достижения** — открываются только за выполнение достижений в мини-играх, за монеты не продаются.
+- **Конструктор с прогрессом** — цвета и формы частиц открываются по мере покупки тем. Полная палитра открывается после покупки всех тем, а новые пресеты стоят 5 000 монет.
+- **Обучение при первом запуске** — интерактивный гайд подсвечивает элементы прямо в окне и ведёт по шагам.
+- **Telegram API и диагностика** — Telegram API не влияет на эффективность при выключенном прокси; добавлена проверка 8 сервисов, смена DNS, очистка кэшей и архив `.zip`.
+- **Чистый интерфейс** — убраны лишние пасхалки (осталась одна на 5 кликов по иконке слева сверху с необязательной мини-игрой под музыку) и упрощены тексты.
+- **Плавность и исправления** — убраны микрофризы при автоподборе и смене стратегий, исправлены запуск `nfqws2`, меню в трее на Linux, коллизии в мини-играх и точная выплата выигрыша в «Колесе» и «21».
 
 ---
 
 ## Установка
 
-### Windows 10 и 11 (64-bit) — основной способ
+### Windows 10 / 11 (64-bit)
 
-Нужен **только один `.exe` файл**:
+**[Скачать ObxodUltimate-2.1.0.exe](https://github.com/nikter/ObxodUltimate/releases/download/v2.1.0/ObxodUltimate-2.1.0.exe)** — тихо установится, создаст ярлык и появится в Поиске Windows.
 
-> **[Скачать ObxodUltimate-2.0.7.exe](https://github.com/nikter/ObxodUltimate/releases/download/v2.0.7/ObxodUltimate-2.0.7.exe)**
-
-Просто запустите его: программа сама тихо установится, создаст ярлык на рабочем столе, появится в **Меню Пуск и Поиске Windows**, сразу откроется и аккуратно удалит установочный файл. Дальше обновляется сама.
-
-### CachyOS / Arch Linux
-
-Скачайте `obxod-ultimate-2.0.7-1-x86_64.pkg.tar.zst` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest):
+### Linux (Arch / CachyOS)
 
 ```bash
-sudo pacman -U obxod-ultimate-2.0.7-1-x86_64.pkg.tar.zst
+sudo pacman -U obxod-ultimate-2.1.0-1-x86_64.pkg.tar.zst
 sudo systemctl enable --now obxod-helper.service
 ```
 
-Запуск из меню приложений или командой `obxod-ultimate`.
-
-### Debian / Ubuntu / Linux Mint
-
-Скачайте `obxod-ultimate_2.0.7_amd64.deb` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest):
+### Linux (Debian / Ubuntu)
 
 ```bash
-sudo dpkg -i obxod-ultimate_2.0.7_amd64.deb
+sudo dpkg -i obxod-ultimate_2.1.0_amd64.deb
 sudo apt -f install
 sudo systemctl enable --now obxod-helper.service
 ```
-
-### Другой Linux (архив)
-
-Скачайте `obxod-ultimate-2.0.7-linux-x86_64.tar.gz` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest):
-
-```bash
-sudo tar -xzf obxod-ultimate-2.0.7-linux-x86_64.tar.gz -C /
-sudo systemctl daemon-reload
-sudo systemctl enable --now obxod-helper.service
-```
-
----
-
-## Чем отличается от обычного zapret
-
-Под капотом та же проверенная основа, но вместо консоли и 20+ `.bat`-файлов — одно понятное окно:
-
-| | Обычный zapret | Obxod Ultimate |
-|---|---|---|
-| Интерфейс | Консоль и куча `.bat`-файлов | Обычное окно, одна кнопка, значок в трее |
-| Поиск стратегии | Перебирать и проверять руками | Сам проверяет сайты в фоне без лагов |
-| Системы | Только Windows | Windows 10/11 и Linux (CachyOS, Arch, Debian, Ubuntu) |
-| Telegram | Не работает | Встроенный прокси во вкладке «Инструменты» |
-| Обновления | Качать архив и переносить заново | Быстро замечает выход, сам качает и перезапускается |
-| Конфликты | Легко забыть старый процесс | Сам находит другой zapret/прокси и предлагает закрыть |
-| Автозапуск | Ручная настройка | Галочки в настройках: окно, обход и Telegram |
-
----
-
-## Что внутри
-
-- **24 готовые стратегии** на базе свежего zapret 2 (bol-van и Flowseal).
-- **Быстрый неблокирующий автоподбор** — проверяет YouTube, Discord, Roblox, X и Steam, запоминает результат для вашей сети и не тормозит интерфейс.
-- **Быстрое фоновое автообновление** — почти мгновенно замечает новую версию без нагрузки на систему и качает в фоне без отключения обхода. Покупки и игры на время обновления ставятся на паузу; перезапуск по уведомлению, кнопке сверху или автоматически через 5 минут бездействия.
-- **Встроенный прокси для Telegram** — «Инструменты → Telegram Proxy», включается одной кнопкой и сразу добавляется в Telegram.
-- **Картинки в Roblox** — галочка в настройках, чтобы нормально загружались превью и изображения.
-- **24 темы в плавных 60 FPS** — ❄️ «Зимний Снегопад» бесплатен к Новому году! Снежинки-кристаллы, лепестки сакуры, золотая пыльца, лопающиеся пузыри, молнии, созвездия и конструктор своей темы.
-- **7 честных мини-игр** — Колесо, Bird, Арканоид, Змейка, Раннер, 21 Очко и Сапёр. Одинаковый заработок по времени в каждой игре и защита баланса от подкрутки. Скрытые игры полностью спят и не нагружают ПК.
-- **Трей, два языка и Discord** — меню трея в цвет темы, переключение RU/EN без перезапуска, статус в Discord.
-
----
-
-## История версий (кратко)
-
-Полный список с удобным просмотром — на сайте: **[nikter.github.io/ObxodUltimate/#versions](https://nikter.github.io/ObxodUltimate/#versions)**
-
-- **2.0.7** — Исправлено меню по ПКМ в трее на Linux, переделана вкладка «Стратегии», пауза анимаций в фоне.
-- **2.0.6** — Исправлено быстрое переключение обхода, новый трей на Windows и Linux с иконками и эффектами под тему, фиксированный размер окна, свои ставки (150–10 000), избранные стратегии, фильтры журнала и десятки улучшений.
-- **2.0.5** — Цветное меню и иконка в трее под активную тему, честный баланс и защита монет, быстрое автообновление и автоочистка старого автозапуска.
-- **2.0.4** — Оптимизация автоподбора, игр и плавных 60 FPS частиц, проверка обновлений каждую минуту, вкладка версий на сайте.
-- **2.0.3** — Умное автообновление в фоне, тихая установка на Windows, бесплатная зимняя тема и живые эффекты во всех темах.
-- **2.0.2** — Исправления запуска и стабильности.
-- **2.0.1** — Исправления предпросмотра тем и баланса монет.
-- **2.0.0** — Полный перезапуск: быстрее, кроссплатформенность, английский язык, новые темы и стратегии.
-- **1.1.3** — Звуковое обновление и исправление ошибок.
-- **1.1.2** — Новые темы и улучшения игр.
-- **1.1.1 / 1.1.0 / 1.0.0** — Первые версии программы.
 
 ---
 
 <div align="center">
 
 В основе обхода — [bol-van/zapret2](https://github.com/bol-van/zapret2) и стратегии [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube).  
-Автор: **[nikter](https://github.com/nikter)** · Сообщить о проблеме: **[Issues](https://github.com/nikter/ObxodUltimate/issues)**
+Автор: **[nikter](https://github.com/nikter)** · **[Issues](https://github.com/nikter/ObxodUltimate/issues)**
 
 </div>
