@@ -2,28 +2,28 @@
 
 <img src="assets/media/icon.png" alt="Obxod Ultimate" width="88" />
 
-# Obxod Ultimate 2.0.5
+# Obxod Ultimate 2.0.6
 
 Простая программа с удобным окном для обхода блокировок **YouTube, Discord, Roblox, X и Telegram**.  
 Работает на **Windows 10/11** и **Linux** без консоли и пачки батников.
 
-[![Версия](https://img.shields.io/badge/version-2.0.5-38bdf8?style=flat-square)](https://github.com/nikter/ObxodUltimate/releases/latest)
+[![Версия](https://img.shields.io/badge/version-2.0.6-38bdf8?style=flat-square)](https://github.com/nikter/ObxodUltimate/releases/latest)
 [![Системы](https://img.shields.io/badge/OS-Windows%2010%2F11%20%7C%20Linux-7dd3fc?style=flat-square)](https://github.com/nikter/ObxodUltimate/releases/latest)
-[![Подарок](https://img.shields.io/badge/Зимняя%20тема-бесплатно-34d399?style=flat-square)](#что-нового-в-205)
+[![Подарок](https://img.shields.io/badge/Зимняя%20тема-бесплатно-34d399?style=flat-square)](#что-нового-в-206)
 [![Сайт](https://img.shields.io/badge/сайт-живое%20демо%20%2B%20версии-0ea5e9?style=flat-square)](https://nikter.github.io/ObxodUltimate/)
 
-**[Скачать для Windows (.exe)](https://github.com/nikter/ObxodUltimate/releases/download/v2.0.5/ObxodUltimate-2.0.5.exe)** · **[История версий](https://nikter.github.io/ObxodUltimate/#versions)** · **[Все файлы релиза](https://github.com/nikter/ObxodUltimate/releases/latest)**
+**[Скачать для Windows (.exe)](https://github.com/nikter/ObxodUltimate/releases/download/v2.0.6/ObxodUltimate-2.0.6.exe)** · **[История версий](https://nikter.github.io/ObxodUltimate/#versions)** · **[Все файлы релиза](https://github.com/nikter/ObxodUltimate/releases/latest)**
 
 </div>
 
 ---
 
-## Что нового в 2.0.5
+## Что нового в 2.0.6
 
-- **Меню и иконка в трее под вашу тему** — нажатие по значку в трее теперь открывает удобное цветное меню в стиле активной темы, а сама иконка тоже меняет цвет.
-- **Честный баланс и защита монет** — во всех 7 мини-играх монеты теперь зарабатываются с одинаковой скоростью по времени игры, а баланс и купленные темы защищены от подкрутки и ручной правки файлов.
-- **Почти мгновенные обновления** — программа замечает новую версию за считанные секунды без нагрузки на ПК и сразу начинает фоновую загрузку.
-- **Автоочистка старого автозапуска** — при обновлении автоматически отключает автозапуск старых версий до `2.0.0`, чтобы они не мешали работе.
+- **Исправлено быстрое переключение обхода** — частые нажатия вкл/выкл больше не ломают работу обхода на Windows.
+- **Новый трей на Windows и Linux** — левый клик открывает окно, правый открывает аккуратное меню в цвет темы с лёгкими эффектами и тематической иконкой.
+- **Фиксированный размер окна** — аккуратный вид без растягивания; компактный виджет убран.
+- **Свои ставки в играх и улучшения** — в Колесе и 21 Очке можно вводить свою ставку от 150 до 10 000, плюс избранные стратегии, сортировка, фильтры журнала, горячие клавиши и экономный режим.
 
 ---
 
@@ -33,16 +33,16 @@
 
 Нужен **только один `.exe` файл**:
 
-> **[Скачать ObxodUltimate-2.0.5.exe](https://github.com/nikter/ObxodUltimate/releases/download/v2.0.5/ObxodUltimate-2.0.5.exe)**
+> **[Скачать ObxodUltimate-2.0.6.exe](https://github.com/nikter/ObxodUltimate/releases/download/v2.0.6/ObxodUltimate-2.0.6.exe)**
 
 Просто запустите его: программа сама тихо установится, создаст ярлык на рабочем столе, появится в **Меню Пуск и Поиске Windows**, сразу откроется и аккуратно удалит установочный файл. Дальше обновляется сама.
 
 ### CachyOS / Arch Linux
 
-Скачайте `obxod-ultimate-2.0.5-1-x86_64.pkg.tar.zst` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest):
+Скачайте `obxod-ultimate-2.0.6-1-x86_64.pkg.tar.zst` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest):
 
 ```bash
-sudo pacman -U obxod-ultimate-2.0.5-1-x86_64.pkg.tar.zst
+sudo pacman -U obxod-ultimate-2.0.6-1-x86_64.pkg.tar.zst
 sudo systemctl enable --now obxod-helper.service
 ```
 
@@ -50,20 +50,20 @@ sudo systemctl enable --now obxod-helper.service
 
 ### Debian / Ubuntu / Linux Mint
 
-Скачайте `obxod-ultimate_2.0.5_amd64.deb` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest):
+Скачайте `obxod-ultimate_2.0.6_amd64.deb` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest):
 
 ```bash
-sudo dpkg -i obxod-ultimate_2.0.5_amd64.deb
+sudo dpkg -i obxod-ultimate_2.0.6_amd64.deb
 sudo apt -f install
 sudo systemctl enable --now obxod-helper.service
 ```
 
 ### Другой Linux (архив)
 
-Скачайте `obxod-ultimate-2.0.5-linux-x86_64.tar.gz` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest):
+Скачайте `obxod-ultimate-2.0.6-linux-x86_64.tar.gz` из [Releases](https://github.com/nikter/ObxodUltimate/releases/latest):
 
 ```bash
-sudo tar -xzf obxod-ultimate-2.0.5-linux-x86_64.tar.gz -C /
+sudo tar -xzf obxod-ultimate-2.0.6-linux-x86_64.tar.gz -C /
 sudo systemctl daemon-reload
 sudo systemctl enable --now obxod-helper.service
 ```
@@ -103,6 +103,7 @@ sudo systemctl enable --now obxod-helper.service
 
 Полный список с удобным просмотром — на сайте: **[nikter.github.io/ObxodUltimate/#versions](https://nikter.github.io/ObxodUltimate/#versions)**
 
+- **2.0.6** — Исправлено быстрое переключение обхода, новый трей на Windows и Linux с иконками и эффектами под тему, фиксированный размер окна, свои ставки (150–10 000), избранные стратегии, фильтры журнала и десятки улучшений.
 - **2.0.5** — Цветное меню и иконка в трее под активную тему, честный баланс и защита монет, быстрое автообновление и автоочистка старого автозапуска.
 - **2.0.4** — Оптимизация автоподбора, игр и плавных 60 FPS частиц, проверка обновлений каждую минуту, вкладка версий на сайте.
 - **2.0.3** — Умное автообновление в фоне, тихая установка на Windows, бесплатная зимняя тема и живые эффекты во всех темах.
